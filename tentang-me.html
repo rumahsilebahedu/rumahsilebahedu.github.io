@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>Tentang Me</title>
+	<link href="https://fonts.googleapis.com" rel="preconnect"/>
+	<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+	<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+	<style type="text/tailwindcss">
+		html { font-family: 'Plus Jakarta Sans', sans-serif; }
+	</style>
+</head>
+<body class="bg-gradient-to-b from-blue-900 to-blue-800 min-h-screen flex flex-col">
+	<header class="sticky top-0 z-10 bg-white/80 backdrop-blur-sm border-b">
+		<div class="flex items-center p-4 max-w-screen-xl mx-auto">
+			<button class="rounded-full p-2 hover:bg-gray-100" onclick="redirectWithLoading('profil.html')">
+				<span class="material-symbols-outlined text-2xl">arrow_back</span>
+			</button>
+			<h1 class="text-gray-900 text-xl font-extrabold flex-1 text-center">Tentang Me</h1>
+			<div class="w-10"></div>
+		</div>
+	</header>
+	<main class="flex-grow p-4 max-w-screen-md mx-auto">
+		<!-- Banner bergaya sama dengan kartu profil -->
+		<section class="bg-gradient-to-br from-purple-400 to-indigo-500 text-white rounded-2xl shadow-lg p-6 mb-4">
+			<div class="flex items-start gap-3">
+				<span class="material-symbols-outlined text-3xl">robot_2</span>
+				<div>
+					<h2 class="text-xl font-extrabold">Rumah SiLebah EDU</h2>
+					<p class="text-sm opacity-90">Rumah Untuk Media Digital Interaktif</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Deskripsi utama dengan padding yang nyaman dan ikon -->
+		<section class="bg-white rounded-2xl shadow-md p-6 space-y-4">
+			<p class="text-gray-800 text-sm leading-relaxed flex items-start gap-2">
+				<span class="material-symbols-outlined text-purple-600">diversity_3</span>
+				<span>
+					Aplikasi ini dikembangkan untuk <span class="font-semibold">semua siswa</span>, baik <span class="font-semibold">reguler</span> maupun <span class="font-semibold">inklusi</span>, sehingga setiap anak mendapatkan pengalaman belajar yang adil dan menyenangkan.
+				</span>
+			</p>
+			<p class="text-gray-800 text-sm leading-relaxed flex items-start gap-2">
+				<span class="material-symbols-outlined text-indigo-600">kid_star</span>
+				<span>
+					Di dalamnya tersedia <span class="font-semibold">media pembelajaran digital interaktif</span> yang membantu <span class="font-semibold">anak</span> belajar di rumah, didampingi <span class="font-semibold">orang tua</span>, dengan cara yang sederhana dan menarik.
+				</span>
+			</p>
+			<p class="text-gray-800 text-sm leading-relaxed flex items-start gap-2">
+				<span class="material-symbols-outlined text-blue-600">school</span>
+				<span>
+					Mendukung <span class="font-semibold">Bapak/Ibu Guru Kabupaten Madiun</span> memakai media pembelajaran berbasis digital, baik yang <span class="font-semibold">paham IT</span> maupun yang <span class="font-semibold">belum paham IT</span>.
+				</span>
+			</p>
+
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+				<div class="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
+					<span class="material-symbols-outlined text-green-600">auto_stories</span>
+					<div>
+						<p class="text-sm font-semibold text-gray-900">Konten Interaktif</p>
+						<p class="text-xs text-gray-600">Video, kuis, dan materi yang memudahkan pemahaman.</p>
+					</div>
+				</div>
+				<div class="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
+					<span class="material-symbols-outlined text-amber-600">devices</span>
+					<div>
+						<p class="text-sm font-semibold text-gray-900">Akses Multi Perangkat</p>
+						<p class="text-xs text-gray-600">Dapat digunakan lewat ponsel, tablet, dan laptop.</p>
+					</div>
+				</div>
+				<div class="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
+					<span class="material-symbols-outlined text-rose-600">favorite</span>
+					<div>
+						<p class="text-sm font-semibold text-gray-900">Ramah Orang Tua</p>
+						<p class="text-xs text-gray-600">Panduan sederhana agar pendampingan belajar lebih nyaman.</p>
+					</div>
+				</div>
+				<div class="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
+					<span class="material-symbols-outlined text-cyan-600">support_agent</span>
+					<div>
+						<p class="text-sm font-semibold text-gray-900">Dukungan Guru</p>
+						<p class="text-xs text-gray-600">Memudahkan guru menyiapkan pembelajaran berbasis digital.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Overlay Loading -->
+	<div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+		<div class="flex flex-col items-center">
+			<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+				<circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+				<rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+				<rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+				<circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+				<circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+				<rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+				<rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+				<rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+				<rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+			</svg>
+			<p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+			<p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+		</div>
+	</div>
+
+	<script>
+		function showLoading(){ document.getElementById('loading-overlay').classList.remove('hidden'); }
+		function hideLoading(){ document.getElementById('loading-overlay').classList.add('hidden'); }
+		window.addEventListener('pageshow', function() { hideLoading(); });
+		window.addEventListener('popstate', function() { hideLoading(); });
+		function redirectWithLoading(url){ showLoading(); window.location.href = url; }
+	</script>
+</body>
+</html> 

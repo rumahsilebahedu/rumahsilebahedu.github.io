@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Materi Kesulitan Belajar / Learning disability/LD - Inklusi</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    :root {
+      --primary-color: #3b82f6;
+      --primary-darker: #2563eb;
+      --secondary-color: #10b981;
+      --secondary-darker: #059669;
+      --background-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border-color: #e2e8f0;
+      --primary-color-md: #ff6b6b;
+      --secondary-color-md: #fff2f2;
+      --text-primary-md: #333333;
+      --text-secondary-md: #555555;
+      --background-color-md: #fff9f9;
+      --card-background-md: #ffffff;
+      --accent-color-md: #4ecdc4;
+      --highlight-color-md: #ffd166;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 1rem;
+      }
+      .text-2xl {
+        font-size: 1.5rem;
+      }
+      .text-xl {
+        font-size: 1.25rem;
+      }
+      .p-6 {
+        padding: 1rem;
+      }
+      .gap-4 {
+        gap: 0.75rem;
+      }
+      .flex-1 {
+        min-width: 0;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .container {
+        padding: 0 2rem;
+      }
+      .grid-cols-2 {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .grid-cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .interactive-element {
+      min-height: 44px;
+      min-width: 44px;
+      touch-action: manipulation;
+    }
+
+    button {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hover\:-translate-y-1:hover {
+      transform: translateY(-4px);
+    }
+
+    .transition-all {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bg-bhs-indo {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .bg-math {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .bg-ipas {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .bg-pkn {
+      background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+
+    .shadow-lg {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (max-width: 640px) {
+      .pb-24 {
+        padding-bottom: 6rem;
+      }
+      .p-4 {
+        padding: 1rem;
+      }
+      .mb-6 {
+        margin-bottom: 1.5rem;
+      }
+      .space-y-4 > * + * {
+        margin-top: 1rem;
+      }
+      .space-y-2 > * + * {
+        margin-top: 0.5rem;
+      }
+    }
+
+    .text-sm {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .leading-relaxed {
+      line-height: 1.7;
+    }
+
+    .list-disc {
+      list-style-type: disc;
+    }
+
+    .list-decimal {
+      list-style-type: decimal;
+    }
+
+    .list-inside {
+      list-style-position: inside;
+    }
+
+    button:focus,
+    input:focus {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background-color: #0f172a;
+        --card-bg: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --border-color: #334155;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .text-lg {
+        font-size: 1rem;
+      }
+      .p-4 {
+        padding: 0.75rem;
+      }
+      .gap-4 {
+        gap: 0.5rem;
+      }
+      .rounded-xl {
+        border-radius: 0.75rem;
+      }
+      .shadow-lg {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      .grid-cols-1.sm\:grid-cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 769px) {
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .grid-cols-1.sm\:grid-cols-2 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .interactive-element {
+      min-height: 48px;
+      min-width: 48px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .group:hover .group-hover\:scale-105 {
+      transform: scale(1.02);
+    }
+
+    .text-white {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .focus\:ring-0:focus {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .interactive-element {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .subject-pkn { background-color: #ef4444; }
+    .subject-bindo { background-color: #3b82f6; }
+    .subject-ipas { background-color: #10b981; }
+    .subject-math { background-color: #f97316; }
+  </style>
+</head>
+<body class="bg-purple-500">
+  <div class="flex-grow max-w-screen-xl mx-auto min-h-full bg-purple-500">
+    <header class="sticky top-0 z-10 flex items-center justify-between bg-white/50 px-4 py-2 backdrop-blur-sm">
+      <button class="rounded-full p-2 hover:bg-gray-100" onclick="redirectWithLoading('pilih-mapel-inklusi.html')">
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </button>
+      <h1 class="text-xl font-bold text-gray-800">Media Digital Kesulitan Belajar / Learning disability/LD - Inklusi</h1>
+    </header>
+    
+    <div class="p-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-400 cursor-pointer" onclick="openMediaWithLoading('https://wampiurutkangka.netlify.app/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">sort</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">ANGKA PINTAR MATEMATIKA</h3>
+            <p class="text-sm text-gray-600 mb-3">Aplikasi mengurutkan angka</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif untuk melatih kemampuan mengurutkan angka</p>
+          </div>
+        </div>
+        <!-- Hitung Ceria Anakku -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-400 cursor-pointer" onclick="openMediaWithLoading('https://hitung-ceria-anakku.lovable.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">calculate</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Hitung Ceria Anakku</h3>
+            <p class="text-sm text-gray-600 mb-3">Untuk Kesulitan Belajar</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif untuk belajar berhitung dengan ceria.</p>
+          </div>
+        </div>
+        <!-- Mengenal Huruf -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-400 cursor-pointer" onclick="openMediaWithLoading('https://profilgurupembelajaran-mengenalhuruf.my.canva.site/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">abc</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Mengenal Huruf</h3>
+            <p class="text-sm text-gray-600 mb-3">Untuk Kesulitan Belajar</p>
+            <p class="text-xs text-gray-500">Media interaktif untuk mengenal huruf.</p>
+          </div>
+        </div>
+        <!-- Pengenalan Abdjad Dengan Gambar -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-400 cursor-pointer" onclick="openMediaWithLoading('https://hasil-kekulusansdnmunggut03.my.canva.site/aplikasi-interaktif-pengenalan-abjad-dengan-gambar-menarik')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">image</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-red-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Pengenalan Abdjad Dengan Gambar</h3>
+            <p class="text-sm text-gray-600 mb-3">Untuk Kesulitan Belajar</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif pengenalan abjad dengan gambar menarik.</p>
+          </div>
+        </div>
+        <!-- Belajar Huruf Dan Warna -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-400 cursor-pointer" onclick="openMediaWithLoading('https://belajar-huruf-dan-warna.my.canva.site/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">color_lens</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Belajar Huruf Dan Warna</h3>
+            <p class="text-sm text-gray-600 mb-3">Untuk Kesulitan Belajar</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif untuk belajar huruf dan warna.</p>
+          </div>
+        </div>
+        <!-- Aplikasi Membaca Interaktif -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-400 cursor-pointer" onclick="openMediaWithLoading('https://mediapembelajaraninteraktifabk84.my.canva.site/aplikasi-pembelajaran-interaktif-untuk-anak-inklusi')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">menu_book</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Aplikasi Membaca Interaktif</h3>
+            <p class="text-sm text-gray-600 mb-3">Untuk Kesulitan Belajar</p>
+            <p class="text-xs text-gray-500">Aplikasi pembelajaran interaktif untuk anak inklusi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Overlay Loading Robot -->
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <!-- SVG Animasi Robot Lucu -->
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+        <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+        <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+      </svg>
+      <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+    </div>
+  </div>
+
+  <script>
+    // Fungsi untuk menampilkan dan menyembunyikan loading overlay
+    function showLoading() {
+      document.getElementById('loading-overlay').classList.remove('hidden');
+    }
+    function hideLoading() {
+      document.getElementById('loading-overlay').classList.add('hidden');
+    }
+    window.addEventListener('pageshow', function() { hideLoading(); });
+    window.addEventListener('popstate', function() { hideLoading(); });
+    // Fungsi helper untuk redirect dengan loading
+    function redirectWithLoading(url) {
+      showLoading();
+      window.location.href = url;
+    }
+    // Fungsi helper untuk membuka media di tab baru dengan loading
+    function openMediaWithLoading(url) {
+      showLoading();
+      setTimeout(() => {
+        window.open(url, '_blank');
+        hideLoading(); // Sembunyikan loading setelah membuka tab baru
+      }, 800); // durasi loading bisa diubah
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Update all navigation links and media links to use loading functions
+      document.querySelector('button[onclick*="window.history.back()"]').onclick = function() { redirectWithLoading('pilih-mapel-inklusi.html'); };
+      document.querySelector('div[onclick*="https://wampiurutkangka.netlify.app/"]').onclick = function() { openMediaWithLoading('https://wampiurutkangka.netlify.app/'); };
+      document.querySelector('div[onclick*="https://hitung-ceria-anakku.lovable.app"]').onclick = function() { openMediaWithLoading('https://hitung-ceria-anakku.lovable.app'); };
+      document.querySelector('div[onclick*="https://profilgurupembelajaran-mengenalhuruf.my.canva.site/"]').onclick = function() { openMediaWithLoading('https://profilgurupembelajaran-mengenalhuruf.my.canva.site/'); };
+      document.querySelector('div[onclick*="https://hasil-kekulusansdnmunggut03.my.canva.site/aplikasi-interaktif-pengenalan-abjad-dengan-gambar-menarik"]').onclick = function() { openMediaWithLoading('https://hasil-kekulusansdnmunggut03.my.canva.site/aplikasi-interaktif-pengenalan-abjad-dengan-gambar-menarik'); };
+      document.querySelector('div[onclick*="https://belajar-huruf-dan-warna.my.canva.site/"]').onclick = function() { openMediaWithLoading('https://belajar-huruf-dan-warna.my.canva.site/'); };
+      document.querySelector('div[onclick*="https://mediapembelajaraninteraktifabk84.my.canva.site/aplikasi-pembelajaran-interaktif-untuk-anak-inklusi"]').onclick = function() { openMediaWithLoading('https://mediapembelajaraninteraktifabk84.my.canva.site/aplikasi-pembelajaran-interaktif-untuk-anak-inklusi'); };
+    });
+  </script>
+</body>
+</html> 

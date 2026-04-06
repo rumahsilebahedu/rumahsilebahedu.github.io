@@ -1,0 +1,116 @@
+$card_belajar_membaca_v1 = @"
+        <!-- Belajar Membaca v1 -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-blue-300 cursor-pointer" onclick="openMediaWithLoading('https://belajarmembacav1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">menu_book</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Literasi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR MEMBACA V1</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Mempelajari literasi dasar dan suku kata secara interaktif.</p>
+          </div>
+        </div>
+"@
+
+$card_abjad_seru_v1 = @"
+        <!-- Belajar Abjad Seru v1 -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-yellow-300 cursor-pointer" onclick="openMediaWithLoading('https://belajarabjadv1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">sort_by_alpha</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Abjad</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR ABJAD SERU V1</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Pengenalan huruf dasar dengan konsep seru dan interaktif.</p>
+          </div>
+        </div>
+"@
+
+$card_abjad_seru_v2 = @"
+        <!-- Belajar Abjad Seru v2 -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-orange-300 cursor-pointer" onclick="openMediaWithLoading('https://belajarabjadv1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">text_format</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-red-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Abjad</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR ABJAD SERU V2</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Lanjutan pengenalan huruf dasar dengan konsep interaktif tingkat kedua.</p>
+          </div>
+        </div>
+"@
+
+$card_berhitung_dasar = @"
+        <!-- Berhitung Dasar (Apel) -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-red-300 cursor-pointer" onclick="openMediaWithLoading('https://berhitungdasar.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-red-400 to-pink-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">calculate</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-pink-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Numerasi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BERHITUNG DASAR (APEL)</h3>
+            <p class="text-sm text-gray-600 mb-3">Matematika Dasar</p>
+            <p class="text-xs text-gray-500">Numerasi visual konkret dengan objek apel yang membantu visualisasi.</p>
+          </div>
+        </div>
+"@
+
+$card_belajar_huruf_dasar = @"
+        <!-- Belajar Huruf Dasar -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-green-300 cursor-pointer" onclick="openMediaWithLoading('https://belajarhurufv1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">record_voice_over</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Multisensori</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR HURUF DASAR</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Literasi multisensori dengan simulasi audio visual untuk pengenalan huruf.</p>
+          </div>
+        </div>
+"@
+
+$files = @{
+    "digitalkelasilkusi-autisme-asd.html" = @($card_berhitung_dasar, $card_belajar_huruf_dasar)
+    "digitalkelasilkusi-adhd.html" = @($card_abjad_seru_v1, $card_abjad_seru_v2, $card_belajar_huruf_dasar)
+    "digitalkelasilkusi-kesulitan-belajar-ld.html" = @($card_belajar_membaca_v1, $card_berhitung_dasar, $card_belajar_huruf_dasar)
+    "digitalkelasilkusi-slow-learner.html" = @($card_belajar_membaca_v1, $card_abjad_seru_v1, $card_abjad_seru_v2, $card_berhitung_dasar)
+}
+
+$regex = "(?s)(.*?)(      </div>\s*</div>\s*</div>\s*<!-- Overlay Loading Robot -->.*)"
+$regex2 = "(?s)(.*?)(      </div>\s*</div>\s*</div>\s*<script>.*)"
+
+foreach ($key in $files.Keys) {
+    if (Test-Path $key) {
+        $content = Get-Content $key -Raw
+        $cards = $files[$key]
+        $insertStr = "`r`n" + ($cards -join "`r`n") + "`r`n"
+        
+        if ($content -match $regex) {
+            $newContent = $matches[1] + $insertStr + $matches[2]
+            Set-Content -Path $key -Value $newContent -Encoding UTF8
+            Write-Host "Updated $key successfully using regex 1."
+        }
+        elseif ($content -match $regex2) {
+            $newContent = $matches[1] + $insertStr + $matches[2]
+            Set-Content -Path $key -Value $newContent -Encoding UTF8
+            Write-Host "Updated $key successfully using regex 2."
+        }
+        else {
+            Write-Host "Regex did not match in file $key"
+        }
+    }
+}

@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital PPKn - Kelas 4</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    html {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .size-20 {
+      width: 5rem;
+      height: 5rem;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+  <div class="flex-grow max-w-screen-xl mx-auto min-h-full bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+    <header class="sticky top-0 z-10 flex items-center justify-between bg-white/50 px-4 py-2 backdrop-blur-sm">
+      <button class="rounded-full p-2 hover:bg-gray-100" onclick="redirectWithLoading('pilih-mapel-kelas4.html')">
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </button>
+      <h1 class="text-xl font-bold text-gray-800">Media Digital PPKn - Kelas 4</h1>
+    </header>
+    
+    <div class="p-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- MERUBAH (MENGENAL RUMAH DAN BAJU ADAT) -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" onclick="openMediaWithLoading('https://istiadatadat.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-red-400 to-pink-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">home</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-pink-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MERUBAH</h3>
+            <p class="text-sm text-gray-600 mb-3">RUMAH DAN BAJU ADAT</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang rumah dan baju adat Indonesia</p>
+          </div>
+        </div>
+
+        <!-- TENTANG ASEAN -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" onclick="openMediaWithLoading('https://badrusspd02.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">public</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">TENTANG ASEAN</h3>
+            <p class="text-sm text-gray-600 mb-3">Organisasi Negara Asia Tenggara</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang ASEAN</p>
+          </div>
+        </div>
+
+        <!-- NORMA DAN KONSTITUSI -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" onclick="openMediaWithLoading('https://winduka.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-violet-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">gavel</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-violet-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">NORMA DAN</h3>
+            <p class="text-sm text-gray-600 mb-3">KONSTITUSI</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang norma dan konstitusi</p>
+          </div>
+        </div>
+
+        <!-- GOTONG ROYONG -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" onclick="openMediaWithLoading('https://gotongroyongki.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">group</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">GOTONG ROYONG</h3>
+            <p class="text-sm text-gray-600 mb-3">Kebersamaan dan Kerjasama</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang gotong royong</p>
+          </div>
+        </div>
+
+        <!-- PANCASILA SEBAGAI NILAI KEHIDUPAN -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" onclick="openMediaWithLoading('https://basori82.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">star</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PANCASILA</h3>
+            <p class="text-sm text-gray-600 mb-3">SEBAGAI NILAI KEHIDUPAN</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang Pancasila</p>
+          </div>
+        </div>
+
+        <!-- MERAMAL (RAMBU RAMBU LALU LINTAS) -->
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" onclick="openMediaWithLoading('https://chusnul0903.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-red-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">traffic</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MERAMAL</h3>
+            <p class="text-sm text-gray-600 mb-3">RAMBU RAMBU LALU LINTAS</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang rambu lalu lintas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Overlay Loading Robot -->
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <!-- SVG Animasi Robot Lucu -->
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+        <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+        <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+      </svg>
+      <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+    </div>
+  </div>
+
+  <script>
+    // Fungsi untuk menampilkan dan menyembunyikan loading overlay
+    function showLoading() {
+      document.getElementById('loading-overlay').classList.remove('hidden');
+    }
+    function hideLoading() {
+      document.getElementById('loading-overlay').classList.add('hidden');
+    }
+    window.addEventListener('pageshow', function() { hideLoading(); });
+    window.addEventListener('popstate', function() { hideLoading(); });
+    // Fungsi helper untuk redirect dengan loading
+    function redirectWithLoading(url) {
+      showLoading();
+      window.location.href = url;
+    }
+    // Fungsi helper untuk membuka media di tab baru dengan loading
+    function openMediaWithLoading(url) {
+      showLoading();
+      setTimeout(() => {
+        window.open(url, '_blank');
+        hideLoading(); // Sembunyikan loading setelah membuka tab baru
+      }, 800); // durasi loading bisa diubah
+    }
+    // Script untuk halaman digital media
+    document.addEventListener('DOMContentLoaded', function() {
+      // Halaman digital media siap
+    });
+  </script>
+</body>
+</html> 

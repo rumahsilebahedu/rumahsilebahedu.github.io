@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital PPKn - Fase A (Kelas 1 Dan Kelas 2)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    html {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .size-20 {
+      width: 5rem;
+      height: 5rem;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+  <div class="flex-grow max-w-screen-xl mx-auto min-h-full bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+    <!-- Header: tinggi TETAP, tidak berubah saat search dibuka -->
+    <header class="sticky top-0 z-20 bg-white/50 px-4 py-2 backdrop-blur-sm" style="height:52px; overflow:visible;">
+      <div class="flex items-center justify-between gap-2 h-full">
+        <button class="rounded-full p-2 hover:bg-gray-100 flex-shrink-0" onclick="redirectWithLoading('pilih-mapel-fasea.html')">
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h1 id="header-title" class="text-base md:text-xl font-bold text-gray-800 flex-1 truncate transition-all duration-200">Media Digital PPKn - Fase A (Kelas 1 Dan Kelas 2)</h1>
+        <button id="search-toggle" onclick="toggleSearch()" class="rounded-full p-2 hover:bg-purple-100 transition-colors flex-shrink-0" title="Cari aplikasi">
+          <span id="search-icon" class="material-symbols-outlined text-2xl text-purple-600">search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Overlay: muncul di bawah header tanpa menggeser header -->
+    <div id="search-bar"
+      class="hidden sticky z-10 bg-white/80 backdrop-blur-md border-b border-purple-100 shadow-md px-4 py-2"
+      style="top:52px;">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-purple-400 text-xl">search</span>
+        <input id="search-input" type="text" placeholder="Cari nama atau kategori aplikasi..."
+          oninput="filterKartu(this.value)"
+          class="w-full pl-10 pr-10 py-2 rounded-xl border-2 border-purple-200 bg-white text-sm font-medium focus:outline-none focus:border-purple-500 transition-colors shadow-sm"/>
+        <button onclick="clearSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <p id="search-count" class="text-xs text-purple-500 font-semibold mt-1 ml-1 hidden"></p>
+    </div>
+    
+    <div class="p-6">
+      <!-- Daftar Aplikasi Inklusi PKn -->
+      <!-- Pesan tidak ditemukan -->
+      <div id="not-found" class="hidden mb-6 text-center py-12">
+        <span class="material-symbols-outlined text-5xl text-white/60">search_off</span>
+        <p class="text-white font-bold text-lg mt-2">Aplikasi tidak ditemukan</p>
+        <p class="text-white/70 text-sm">Coba kata kunci lain</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8" id="kartu-grid">
+        
+        <!-- ===== FASE A ===== -->
+        <!-- PKn Kelas 1 Semester 1 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-pink-200 cursor-pointer" data-name="PKn Kelas 1 Semester 1" data-desc="ppkn kelas 1 sem 1 fase a" onclick="openMediaWithLoading('https://pancasilakls1sms1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-red-400 to-pink-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">star</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-pink-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1 - Sem 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PKn KELAS 1</h3>
+            <p class="text-sm text-gray-600 mb-3">Semester 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif PPKn Kelas 1 Semester 1.</p>
+          </div>
+        </div>
+
+        <!-- PKn Kelas 1 Semester 2 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-indigo-200 cursor-pointer" data-name="PKn Kelas 1 Semester 2" data-desc="ppkn kelas 1 sem 2 fase a" onclick="openMediaWithLoading('https://pknkls1sms2.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">flag</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1 - Sem 2</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PKn KELAS 1</h3>
+            <p class="text-sm text-gray-600 mb-3">Semester 2</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif PPKn Kelas 1 Semester 2.</p>
+          </div>
+        </div>
+
+        <!-- PKn Kelas 2 Semester 1 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-green-200 cursor-pointer" data-name="PKn Kelas 2 Semester 1" data-desc="ppkn kelas 2 sem 1 fase a" onclick="openMediaWithLoading('https://pknkls2sms1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">star</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 2 - Sem 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PKn KELAS 2</h3>
+            <p class="text-sm text-gray-600 mb-3">Semester 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif PPKn Kelas 2 Semester 1.</p>
+          </div>
+        </div>
+
+        <!-- PKn Kelas 2 Semester 2 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-purple-200 cursor-pointer" data-name="PKn Kelas 2 Semester 2" data-desc="ppkn kelas 2 sem 2 fase a" onclick="openMediaWithLoading('https://pknkls2sms2.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-violet-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">flag</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-violet-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 2 - Sem 2</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PKn KELAS 2</h3>
+            <p class="text-sm text-gray-600 mb-3">Semester 2</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif PPKn Kelas 2 Semester 2.</p>
+          </div>
+        </div>
+
+        <!-- ===== KELAS 4 (Fase A) ===== -->
+        <!-- POETRY PANTUN NASIHAT -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-pink-200 cursor-pointer" data-name="Poetry Pantun Nasihat Aturan Perilaku UUD" data-desc="poetry pantun nasihat aturan pedoman perilaku uud 1945 elemen" onclick="openMediaWithLoading('https://suprihaditesis.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-red-400 to-pink-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">auto_stories</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-pink-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Elemen UUD 1945</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">POETRY PANTUN NASIHAT</h3>
+            <p class="text-sm text-gray-600 mb-3">Aturan & Pedoman Perilaku</p>
+            <p class="text-xs text-gray-500">Media pembelajaran pantun nasihat terkait pemahaman perilaku sehari-hari.</p>
+          </div>
+        </div>
+
+        <!-- BATUTA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-purple-200 cursor-pointer" data-name="BATUTA Bagian Tubuh Identitas Diri Bhinneka" data-desc="batuta bagian tubuh identitas diri ciri fisik bhinneka tunggal ika" onclick="openMediaWithLoading('https://batutampi.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">person</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-purple-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Elemen Bhinneka</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BATUTA (BAGIAN TUBUH)</h3>
+            <p class="text-sm text-gray-600 mb-3">Identitas Diri & Ciri Fisik</p>
+            <p class="text-xs text-gray-500">Mempelajari identitas fisik diri dan menghargai keberagaman fisik (Bhinneka Tunggal Ika).</p>
+          </div>
+        </div>
+
+        <!-- Mengenal Propinsi di Pulau Jawa -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-indigo-200 cursor-pointer" data-name="Mengenal Provinsi Pulau Jawa NKRI Geografi" data-desc="mengenal propinsi pulau jawa karakteristik fisik wilayah nkri geografi" onclick="openMediaWithLoading('https://propinsijawa.my.canva.site/aplikasi-mengenal-provinsi-di-pulau-jawa-untuk-kelas-5-sd')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">map</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Elemen NKRI</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MENGENAL PROPINSI </h3>
+            <p class="text-sm text-gray-600 mb-3">Karakteristik Fisik Wilayah</p>
+            <p class="text-xs text-gray-500">Mengenal lingkungan dan karakteristik lingkungan wilayah NKRI.</p>
+          </div>
+        </div>
+
+        <!-- Jago Kebersihan -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-green-300 cursor-pointer" data-name="Jago Kebersihan Bina Diri IPAS" data-desc="jago kebersihan bina diri ipas lingkungan" onclick="openMediaWithLoading('https://jagokebersihan.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">cleaning_services</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Bina Diri</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">JAGO KEBERSIHAN</h3>
+            <p class="text-sm text-gray-600 mb-3">Bina Diri / IPAS</p>
+            <p class="text-xs text-gray-500">Membantu mengajarkan kebersihan diri dan lingkungan melalui metode interaktif.</p>
+          </div>
+        </div>
+        <!-- Aku Anak Indonesia -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-orange-400 cursor-pointer" data-name="Aku Anak Indonesia Identitas Kebangsaan" data-desc="aku anak indonesia identitas kebangsaan interaktif" onclick="openMediaWithLoading('https://nora69-tech.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">person</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Aku Anak Indonesia</h3>
+            <p class="text-sm text-gray-600 mb-3">Identitas & Kebangsaan</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang identitas & kebangsaan</p>
+          </div>
+        </div>
+        <!-- MERAMAL -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-orange-400 cursor-pointer" data-name="MERAMAL Rambu Lalu Lintas" data-desc="meramal rambu lalu lintas interaktif" onclick="openMediaWithLoading('https://chusnul0903.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">traffic</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MERAMAL</h3>
+            <p class="text-sm text-gray-600 mb-3">Rambu Lalu Lintas</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang rambu lalu lintas</p>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+  <!-- Overlay Loading Robot -->
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <!-- SVG Animasi Robot Lucu -->
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+        <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+        <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+      </svg>
+      <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+    </div>
+  </div>
+
+  <script>
+    // Fungsi untuk menampilkan dan menyembunyikan loading overlay
+    function showLoading() {
+      document.getElementById('loading-overlay').classList.remove('hidden');
+    }
+    function hideLoading() {
+      document.getElementById('loading-overlay').classList.add('hidden');
+    }
+    window.addEventListener('pageshow', function() { hideLoading(); });
+    window.addEventListener('popstate', function() { hideLoading(); });
+    // Fungsi helper untuk redirect dengan loading
+    function redirectWithLoading(url) {
+      showLoading();
+      window.location.href = url;
+    }
+    // Fungsi helper untuk membuka media di tab baru dengan loading
+    function openMediaWithLoading(url) {
+      showLoading();
+      
+      try {
+        const card = document.querySelector(`[onclick*="${url}"]`);
+        let appName = 'Media Pembelajaran';
+        let subjectAndPhase = document.title;
+        
+        if (card) {
+          const titleEl = card.querySelector('h3');
+          if (titleEl) appName = titleEl.innerText;
+        }
+        
+        const h1El = document.querySelector('h1');
+        if (h1El) subjectAndPhase = h1El.innerText.replace('Media Digital ', '');
+        
+        const activityDesc = `Membuka Media: ${appName} (${subjectAndPhase})`;
+        
+        const activityHistory = JSON.parse(localStorage.getItem('activity_history')) || [];
+        const now = new Date();
+        const timestamp = now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        
+        activityHistory.unshift({ timestamp: timestamp, type: 'media_digital', description: activityDesc, xp: 5 });
+        if (activityHistory.length > 10) activityHistory.pop();
+        localStorage.setItem('activity_history', JSON.stringify(activityHistory));
+      } catch (e) {
+        console.error('Error logging activity:', e);
+      }
+
+      setTimeout(() => {
+        window.open(url, '_blank');
+        hideLoading(); // Sembunyikan loading setelah membuka tab baru
+      }, 800); // durasi loading bisa diubah
+    }
+    // ===== SEARCH FUNCTIONALITY =====
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      const input = document.getElementById('search-input');
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        setTimeout(() => input.focus(), 100);
+      } else {
+        bar.classList.add('hidden');
+        clearSearch();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      filterKartu('');
+    }
+
+    function filterKartu(query) {
+      const q = query.trim().toLowerCase();
+      const kartu = document.querySelectorAll('.kartu-item');
+      let found = 0;
+
+      kartu.forEach(k => {
+        const name = (k.dataset.name || '').toLowerCase();
+        const desc = (k.dataset.desc || '').toLowerCase();
+        const match = !q || name.includes(q) || desc.includes(q);
+        k.style.display = match ? '' : 'none';
+        if (match) found++;
+      });
+
+      const notFound = document.getElementById('not-found');
+      const countEl  = document.getElementById('search-count');
+      const grid     = document.getElementById('kartu-grid');
+
+      if (q) {
+        countEl.textContent = `Menampilkan ${found} dari ${kartu.length} aplikasi`;
+        countEl.classList.remove('hidden');
+        notFound.style.display = found === 0 ? '' : 'none';
+        grid.style.display = found === 0 ? 'none' : '';
+      } else {
+        countEl.classList.add('hidden');
+        notFound.style.display = 'none';
+        grid.style.display = '';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Tutup search jika tekan Escape
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          document.getElementById('search-bar').classList.add('hidden');
+          clearSearch();
+        }
+      });
+    });
+  </script>
+</body>
+</html> 
+
+
+
+

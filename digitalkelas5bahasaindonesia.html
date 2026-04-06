@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital Bahasa Indonesia - Fase B (Kelas 3 Dan Kelas 4)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    html { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+  <div class="flex-grow max-w-screen-xl mx-auto min-h-full bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+    <!-- Header Tetap (52px) -->
+    <header class="sticky top-0 z-20 bg-white/50 px-4 py-2 backdrop-blur-sm" style="height:52px; overflow:visible;">
+      <div class="flex items-center justify-between gap-2 h-full">
+        <button class="rounded-full p-2 hover:bg-gray-100 flex-shrink-0" onclick="redirectWithLoading('pilih-mapel-faseb.html')">
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h1 class="text-base md:text-xl font-bold text-gray-800 flex-1 truncate">Media Digital Bahasa Indonesia - Fase B (Kelas 3 Dan Kelas 4)</h1>
+        <button onclick="toggleSearch()" class="rounded-full p-2 hover:bg-blue-100 transition-colors flex-shrink-0" title="Cari aplikasi">
+          <span id="search-icon" class="material-symbols-outlined text-2xl text-blue-600">search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Overlay Sticky -->
+    <div id="search-bar" class="hidden sticky z-10 bg-white/80 backdrop-blur-md border-b border-blue-100 shadow-md px-4 py-2" style="top:52px;">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 text-xl">search</span>
+        <input id="search-input" type="text" placeholder="Cari materi Bahasa Indonesia..."
+          oninput="filterKartu(this.value)"
+          class="w-full pl-10 pr-10 py-2 rounded-xl border-2 border-blue-200 bg-white text-sm font-medium focus:outline-none focus:border-blue-500 transition-colors shadow-sm"/>
+        <button onclick="clearSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <p id="search-count" class="text-xs text-blue-500 font-semibold mt-1 ml-1 hidden"></p>
+    </div>
+    <div class="p-6">
+      <!-- Pesan Tidak Ditemukan -->
+      <div id="not-found" class="hidden mb-6 text-center py-12">
+        <span class="material-symbols-outlined text-5xl text-white/60">search_off</span>
+        <p class="text-white font-bold text-lg mt-2">Materi tidak ditemukan</p>
+        <p class="text-white/70 text-sm">Coba kata kunci lain</p>
+      </div>
+      <div id="kartu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- UNSUR INSTRINSIK DALAM CERITA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" data-name="UNSUR INSTRINSIK DALAM CERITA" data-desc="unsur intrinsik cerita fiksi sastra bahasa indonesia interaktif" onclick="openMediaWithLoading('https://mpibahasaindov1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">book</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">UNSUR INSTRINSIK</h3>
+            <p class="text-sm text-gray-600 mb-3">DALAM CERITA</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang unsur intrinsik dalam cerita</p>
+          </div>
+        </div>
+
+        <!-- KALIMAT TRANSITIF DAN INTRANSITIF -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" data-name="KALIMAT TRANSITIF DAN INTRANSITIF" data-desc="kalimat transitif intransitif tata bahasa indonesia interaktif" onclick="openMediaWithLoading('https://agusbaidowi53.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">translate</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-pink-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">KALIMAT TRANSITIF</h3>
+            <p class="text-sm text-gray-600 mb-3">DAN INTRANSITIF</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang kalimat transitif dan intransitif</p>
+          </div>
+        </div>
+
+        <!-- PERTAMINI (PERPUSTAKAAN MINI) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" data-name="PERTAMINI PERPUSTAKAAN MINI Literasi" data-desc="pertamini perpustakaan mini literasi baca bahasa indonesia" onclick="openMediaWithLoading('https://bambangsutrina.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">library_books</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Literasi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PERTAMINI</h3>
+            <p class="text-sm text-gray-600 mb-3">PERPUSTAKAAN MINI</p>
+            <p class="text-xs text-gray-500">Media pembelajaran literasi dan perpustakaan mini</p>
+          </div>
+        </div>
+
+        <!-- Unsur Intrinsik 1 (Kartu Baru dari file aktif) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-blue-400 cursor-pointer" data-name="Unsur Intrinsik 1 Analisis Cerita" data-desc="unsur intrinsik analisis cerita bahasa indonesia interaktif" onclick="openMediaWithLoading('https://rinthypooh.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">auto_stories</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Unsur Intrinsik 1</h3>
+            <p class="text-sm text-gray-600 mb-3">Analisis Cerita</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang analisis cerita</p>
+          </div>
+        </div>
+
+        <!-- LINGOFUN -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" data-name="LINGOFUN Bahasa Kosakata" data-desc="lingofun bahasa kosakata perbendaharaan kata diksi" onclick="openMediaWithLoading('https://lingofun.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-teal-400 to-green-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">record_voice_over</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-green-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kosakata</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">LINGOFUN</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa</p>
+            <p class="text-xs text-gray-500">Aplikasi menyenangkan untuk meningkatkan perbendaharaan kosakata.</p>
+          </div>
+        </div>
+
+        <!-- TTS ROBOT WAMPI -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-indigo-400 cursor-pointer" data-name="TTS ROBOT WAMPI Teka Teki Belajar" data-desc="tts robot wampi teka teki silang akomodasi belajar bahasa" onclick="openMediaWithLoading('https://ttsrobotwampi.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">grid_on</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Teka Teki</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">TTS ROBOT WAMPI</h3>
+            <p class="text-sm text-gray-600 mb-3">Akomodasi Belajar</p>
+            <p class="text-xs text-gray-500">Belajar bahasa lewat teka-teki silang.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+        <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+        <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+      </svg>
+      <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+    </div>
+  </div>
+  <script>
+    // ===== FUNGSI SEARCH =====
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      const inp = document.getElementById('search-input');
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        setTimeout(() => inp.focus(), 100);
+      } else {
+        bar.classList.add('hidden');
+        clearSearch();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      filterKartu('');
+    }
+
+    function filterKartu(query) {
+      const q = query.trim().toLowerCase();
+      const kartu = document.querySelectorAll('.kartu-item');
+      let found = 0;
+
+      kartu.forEach(k => {
+        const name = k.getAttribute('data-name').toLowerCase();
+        const desc = k.getAttribute('data-desc').toLowerCase();
+        const isMatch = name.includes(q) || desc.includes(q);
+        
+        k.style.display = isMatch ? 'flex' : 'none';
+        if (isMatch) found++;
+      });
+
+      const nf = document.getElementById('not-found');
+      const ct = document.getElementById('search-count');
+      const gr = document.getElementById('kartu-grid');
+
+      if (q === '') {
+        ct.classList.add('hidden');
+        nf.classList.add('hidden');
+        gr.classList.remove('hidden');
+      } else {
+        ct.textContent = `Menampilkan ${found} dari ${kartu.length} materi`;
+        ct.classList.remove('hidden');
+        if (found === 0) {
+          nf.classList.remove('hidden');
+          gr.classList.add('hidden');
+        } else {
+          nf.classList.add('hidden');
+          gr.classList.remove('hidden');
+        }
+      }
+    }
+
+    // Menangani tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const bar = document.getElementById('search-bar');
+        if (!bar.classList.contains('hidden')) {
+          bar.classList.add('hidden');
+          clearSearch();
+        }
+      }
+    });
+
+    function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+    window.addEventListener('pageshow', function() { hideLoading(); });
+    window.addEventListener('popstate', function() { hideLoading(); });
+    function redirectWithLoading(url) { showLoading(); window.location.href = url; }
+    function openMediaWithLoading(url) {
+      showLoading();
+      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+    }
+  </script>
+</body>
+</html>

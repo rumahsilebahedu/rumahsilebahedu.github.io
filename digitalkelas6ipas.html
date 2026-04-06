@@ -1,0 +1,452 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital IPA - Fase C (Kelas 5 Dan Kelas 6)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    html { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-teal-400 via-cyan-400 to-blue-500">
+  <div class="flex-grow max-w-screen-xl mx-auto min-h-full bg-gradient-to-br from-teal-400 via-cyan-400 to-blue-500">
+    <!-- Header Tetap (52px) -->
+    <header class="sticky top-0 z-20 bg-white/50 px-4 py-2 backdrop-blur-sm" style="height:52px; overflow:visible;">
+      <div class="flex items-center justify-between gap-2 h-full">
+        <button class="rounded-full p-2 hover:bg-gray-100 flex-shrink-0" onclick="redirectWithLoading('pilih-mapel-fasec.html')">
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h1 class="text-base md:text-xl font-bold text-gray-800 flex-1 truncate">Media Digital IPAS - Fase C (Kelas 5 Dan Kelas 6)</h1>
+        <button onclick="toggleSearch()" class="rounded-full p-2 hover:bg-blue-100 transition-colors flex-shrink-0" title="Cari aplikasi">
+          <span id="search-icon" class="material-symbols-outlined text-2xl text-blue-600">search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Overlay Sticky -->
+    <div id="search-bar" class="hidden sticky z-10 bg-white/80 backdrop-blur-md border-b border-blue-100 shadow-md px-4 py-2" style="top:52px;">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 text-xl">search</span>
+        <input id="search-input" type="text" placeholder="Cari materi IPAS..."
+          oninput="filterKartu(this.value)"
+          class="w-full pl-10 pr-10 py-2 rounded-xl border-2 border-blue-200 bg-white text-sm font-medium focus:outline-none focus:border-blue-500 transition-colors shadow-sm"/>
+        <button onclick="clearSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <p id="search-count" class="text-xs text-blue-500 font-semibold mt-1 ml-1 hidden"></p>
+    </div>
+    <div class="p-6">
+      <!-- Pesan Tidak Ditemukan -->
+      <div id="not-found" class="hidden mb-6 text-center py-12">
+        <span class="material-symbols-outlined text-5xl text-white/60">search_off</span>
+        <p class="text-white font-bold text-lg mt-2">Materi tidak ditemukan</p>
+        <p class="text-white/70 text-sm">Coba kata kunci lain</p>
+      </div>
+      <div id="kartu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- MEDIA BIBIT BELAJAR BAGIAN BAGIAN TUMBUHAN -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="MEDIA BIBIT BELAJAR BAGIAN BAGIAN TUMBUHAN" data-desc="media bibit belajar bagian tumbuhan vegetasi ipas interaktif" onclick="openMediaWithLoading('https://ramaipas.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">eco</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MEDIA BIBIT BELAJAR</h3>
+            <p class="text-sm text-gray-600 mb-3">BAGIAN BAGIAN TUMBUHAN</p>
+            <p class="text-xs text-gray-500">Media belajar interaktif bagian-bagian tumbuhan</p>
+          </div>
+        </div>
+
+        <!-- OPA JAWA (ORGAN PERNAPASAN) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="OPA JAWA ORGAN PERNAPASAN" data-desc="opa jawa organ pernapasan paru-paru manusia ipas interaktif" onclick="openMediaWithLoading('https://opajawa.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">air</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-cyan-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">OPA JAWA</h3>
+            <p class="text-sm text-gray-600 mb-3">ORGAN PERNAPASAN</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang sistem pernapasan manusia</p>
+          </div>
+        </div>
+
+        <!-- BAGMI (BAGIAN BAGIAN BUMI) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="BAGMI BAGIAN BAGIAN BUMI" data-desc="bagmi bagian bumi struktur planet geologi ipas interaktif" onclick="openMediaWithLoading('https://membagi1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">public</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BAGMI</h3>
+            <p class="text-sm text-gray-600 mb-3">BAGIAN BAGIAN BUMI</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang struktur dan bagian-bagian bumi</p>
+          </div>
+        </div>
+
+        <!-- SISTIM PENCERNAAN MANUSIA (Game) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="SISTIM PENCERNAAN MANUSIA" data-desc="sistem pencernaan manusia organ tubuh biologi ipas game interaktif" onclick="openMediaWithLoading('https://mediapembelajaranipas.itch.io/sistem-pencernaan-manusia')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">restaurant</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-red-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Game</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">SISTIM PENCERNAAN</h3>
+            <p class="text-sm text-gray-600 mb-3">MANUSIA</p>
+            <p class="text-xs text-gray-500">Game pembelajaran interaktif tentang sistem pencernaan manusia</p>
+          </div>
+        </div>
+
+        <!-- HARMONI DALAM EKOSISTEM -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="HARMONI DALAM EKOSISTEM" data-desc="harmoni ekosistem lingkungan alam biologi ipas interaktif" onclick="openMediaWithLoading('https://pury03.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">eco</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-teal-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">HARMONI DALAM</h3>
+            <p class="text-sm text-gray-600 mb-3">EKOSISTEM</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang harmoni dalam ekosistem</p>
+          </div>
+        </div>
+
+        <!-- TATA SURYA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="TATA SURYA Sistem Tata Surya" data-desc="tata surya planet luar angkasa astronomi ipas interaktif" onclick="openMediaWithLoading('https://anrachma45.github.io/TataSuryaku/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">public</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">TATA SURYA</h3>
+            <p class="text-sm text-gray-600 mb-3">Sistem Tata Surya</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang tata surya</p>
+          </div>
+        </div>
+
+        <!-- RANMA (RANTAI MAKANAN) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="RANMA RANTAI MAKANAN" data-desc="ranma rantai makanan ekosistem biologi ipas interaktif" onclick="openMediaWithLoading('https://rantaima.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">restaurant_menu</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">RANMA</h3>
+            <p class="text-sm text-gray-600 mb-3">RANTAI MAKANAN</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang rantai makanan</p>
+          </div>
+        </div>
+
+        <!-- JARING JARING MAKANAN -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="JARING JARING MAKANAN" data-desc="jaring jaring makanan ekosistem biologi ipas interaktif" onclick="openMediaWithLoading('https://mediadigitalmadiu.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">hub</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-cyan-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">JARING JARING</h3>
+            <p class="text-sm text-gray-600 mb-3">MAKANAN</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang jaring-jaring makanan</p>
+          </div>
+        </div>
+
+        <!-- IPAS MATERI DAN PERUBAHANYA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="IPAS MATERI DAN PERUBAHANYA" data-desc="materi perubahan wujud zat kimia fisika ipas interaktif" onclick="openMediaWithLoading('https://auliarohmah.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">science</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">IPAS MATERI</h3>
+            <p class="text-sm text-gray-600 mb-3">DAN PERUBAHANYA</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang materi dan perubahannya</p>
+          </div>
+        </div>
+
+        <!-- EKOSISTIM LAUT -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="EKOSISTIM LAUT Marine Ecosystem" data-desc="ekosistem laut air biologi ipas interaktif" onclick="openMediaWithLoading('https://ekosistemlaut.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">water</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">EKOSISTIM LAUT</h3>
+            <p class="text-sm text-gray-600 mb-3">Marine Ecosystem</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang ekosistem laut</p>
+          </div>
+        </div>
+
+        <!-- MENGENAL HEWAN DISEKITAR KITA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="MENGENAL HEWAN DISEKITAR KITA" data-desc="hewan sekitar kita biologi hewan ipas interaktif" onclick="openMediaWithLoading('https://stroryline1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">pets</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-red-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MENGENAL HEWAN</h3>
+            <p class="text-sm text-gray-600 mb-3">DISEKITAR KITA</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang hewan di sekitar kita</p>
+          </div>
+        </div>
+
+        <!-- EKOSISTEM SEKITAR KITA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="EKOSISTEM SEKITAR KITA" data-desc="ekosistem sekitar kita alam biologi ipas interaktif" onclick="openMediaWithLoading('https://farahhanif.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">nature</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-teal-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">EKOSISTEM SEKITAR</h3>
+            <p class="text-sm text-gray-600 mb-3">KITA</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang ekosistem di sekitar kita</p>
+          </div>
+        </div>
+
+        <!-- CAHAYA DAN SIFAT SIFATNYA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="CAHAYA DAN SIFAT SIFATNYA" data-desc="cahaya sifat cahaya optik fisika ipas interaktif" onclick="openMediaWithLoading('https://sdnkaliabu03.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">lightbulb</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">CAHAYA DAN SIFAT</h3>
+            <p class="text-sm text-gray-600 mb-3">SIFATNYA</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang cahaya dan sifat-sifatnya</p>
+          </div>
+        </div>
+
+        <!-- KERANGKA MANUSIA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-300 cursor-pointer" data-name="KERANGKA MANUSIA IPAS Biologi" data-desc="kerangka manusia anatomi tulang tubuh ipas detail informatif" onclick="openMediaWithLoading('https://namakerangkav1.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-red-400 to-rose-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">accessibility_new</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-rose-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Biologi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">KERANGKA MANUSIA</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS (Ilmu Pengetahuan)</p>
+            <p class="text-xs text-gray-500">Visualisasi struktur dan anatomi kerangka menusia secara detail dan informatif.</p>
+          </div>
+        </div>
+
+        <!-- MENGENAL 38 PROVINSI -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-indigo-300 cursor-pointer" data-name="MENGENAL 38 PROVINSI Geografi" data-desc="mengenal 38 provinsi peta indonesia geografi nusantara ipas audio visual" onclick="openMediaWithLoading('https://mengenalprovinsi.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">public</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Geografi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MENGENAL 38 PROVINSI</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS (Geografi Terapan)</p>
+            <p class="text-xs text-gray-500">Belajar peta geografi nusantara dari 38 Provinsi dengan panduan audio visual.</p>
+          </div>
+        </div>
+
+        <!-- WAMPI CERIA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-300 cursor-pointer" data-name="WAMPI CERIA Anatomi Organ" data-desc="wampi ceria anatomi organ tubuh sistem pencernaan ipas ceria" onclick="openMediaWithLoading('https://wampiceria.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-red-400 to-rose-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">monitor_heart</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-rose-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Anatomi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">WAMPI CERIA</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS / Organ</p>
+            <p class="text-xs text-gray-500">Media pembelajaran anatomi dan sistem pencernaan manusia ceria.</p>
+          </div>
+        </div>
+
+        <!-- WAMPI PENCERNAAN -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-orange-300 cursor-pointer" data-name="WAMPI PENCERNAAN Biologi Organ" data-desc="wampi pencernaan organ tubuh sistem pencernaan ipas visual" onclick="openMediaWithLoading('https://wampipencernaan.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">body_system</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-amber-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Biologi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">WAMPI PENCERNAAN</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS / Organ Tubuh</p>
+            <p class="text-xs text-gray-500">Mempelajari fungsi setiap organ dalam sistem pencernaan secara visual.</p>
+          </div>
+        </div>
+
+        <!-- BELAJAR TATA SURYA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="BELAJAR TATA SURYA" data-desc="belajar tata surya planet astronomi ipas interaktif" onclick="openMediaWithLoading('https://tesisanna.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">public</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-purple-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR TATA</h3>
+            <p class="text-sm text-gray-600 mb-3">SURYA</p>
+            <p class="text-xs text-gray-500">Media belajar mengenal tata surya secara interaktif.</p>
+          </div>
+        </div>
+
+        <!-- SISTEM PENCERNAAN (SICERIA) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-teal-400 cursor-pointer" data-name="SISTEM PENCERNAAN SICERIA" data-desc="sistem pencernaan siceria organ tubuh ipas interaktif" onclick="openMediaWithLoading('https://siceria.netlify.app/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">restaurant</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-teal-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">SISTEM PENCERNAAN</h3>
+            <p class="text-sm text-gray-600 mb-3">(SICERIA)</p>
+            <p class="text-xs text-gray-500">Media belajar sistem pencernaan manusia secara interaktif.</p>
+          </div>
+        </div>
+
+        <!-- NEGARA ASEAN -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-indigo-400 cursor-pointer" data-name="NEGARA ASEAN IPS Geografi" data-desc="negara asean bendera geografi ips ipas interaktif" onclick="openMediaWithLoading('https://negaraasean.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">public</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Geografi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">NEGARA ASEAN</h3>
+            <p class="text-sm text-gray-600 mb-3">IPS / Geografi</p>
+            <p class="text-xs text-gray-500">Belajar interaktif dan mengenal bendera negara-negara ASEAN.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+        <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+        <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+      </svg>
+      <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+    </div>
+  </div>
+  <script>
+    // ===== FUNGSI SEARCH =====
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      const inp = document.getElementById('search-input');
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        setTimeout(() => inp.focus(), 100);
+      } else {
+        bar.classList.add('hidden');
+        clearSearch();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      filterKartu('');
+    }
+
+    function filterKartu(query) {
+      const q = query.trim().toLowerCase();
+      const kartu = document.querySelectorAll('.kartu-item');
+      let found = 0;
+
+      kartu.forEach(k => {
+        const name = k.getAttribute('data-name').toLowerCase();
+        const desc = k.getAttribute('data-desc').toLowerCase();
+        const isMatch = name.includes(q) || desc.includes(q);
+        
+        k.style.display = isMatch ? 'flex' : 'none';
+        if (isMatch) found++;
+      });
+
+      const nf = document.getElementById('not-found');
+      const ct = document.getElementById('search-count');
+      const gr = document.getElementById('kartu-grid');
+
+      if (q === '') {
+        ct.classList.add('hidden');
+        nf.classList.add('hidden');
+        gr.classList.remove('hidden');
+      } else {
+        ct.textContent = `Menampilkan ${found} dari ${kartu.length} materi`;
+        ct.classList.remove('hidden');
+        if (found === 0) {
+          nf.classList.remove('hidden');
+          gr.classList.add('hidden');
+        } else {
+          nf.classList.add('hidden');
+          gr.classList.remove('hidden');
+        }
+      }
+    }
+
+    // Menangani tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const bar = document.getElementById('search-bar');
+        if (!bar.classList.contains('hidden')) {
+          bar.classList.add('hidden');
+          clearSearch();
+        }
+      }
+    });
+
+    function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+    window.addEventListener('pageshow', function() { hideLoading(); });
+    window.addEventListener('popstate', function() { hideLoading(); });
+    function redirectWithLoading(url) { showLoading(); window.location.href = url; }
+    function openMediaWithLoading(url) {
+      showLoading();
+      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+    }
+  </script>
+</body>
+</html>

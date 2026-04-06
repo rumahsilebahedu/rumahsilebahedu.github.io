@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Digital Bahasa Indonesia - Fase A (Kelas 1 Dan Kelas 2)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    html {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+  <div class="flex-grow max-w-screen-xl mx-auto min-h-full bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+    <!-- Header tetap ada, tinggi TIDAK berubah -->
+    <header class="sticky top-0 z-20 bg-white/50 px-4 py-2 backdrop-blur-sm" style="height:52px; overflow:visible;">
+      <div class="flex items-center justify-between gap-2 h-full">
+        <button class="rounded-full p-2 hover:bg-gray-100 flex-shrink-0" onclick="redirectWithLoading('pilih-mapel-fasea.html')">
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h1 class="text-base md:text-xl font-bold text-gray-800 flex-1 truncate">Media Digital Bahasa Indonesia - Fase A (Kelas 1 Dan Kelas 2)</h1>
+        <button onclick="toggleSearch()" class="rounded-full p-2 hover:bg-blue-100 transition-colors flex-shrink-0" title="Cari aplikasi">
+          <span class="material-symbols-outlined text-2xl text-blue-600">search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Overlay: tidak menggeser header -->
+    <div id="search-bar" class="hidden sticky z-10 bg-white/80 backdrop-blur-md border-b border-blue-100 shadow-md px-4 py-2" style="top:52px;">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 text-xl">search</span>
+        <input id="search-input" type="text" placeholder="Cari nama atau topik aplikasi..."
+          oninput="filterKartu(this.value)"
+          class="w-full pl-10 pr-10 py-2 rounded-xl border-2 border-blue-200 bg-white text-sm font-medium focus:outline-none focus:border-blue-500 transition-colors shadow-sm"/>
+        <button onclick="clearSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <p id="search-count" class="text-xs text-blue-500 font-semibold mt-1 ml-1 hidden"></p>
+    </div>
+
+    <div class="p-6">
+      <div id="not-found" class="hidden mb-6 text-center py-12">
+        <span class="material-symbols-outlined text-5xl text-white/60">search_off</span>
+        <p class="text-white font-bold text-lg mt-2">Aplikasi tidak ditemukan</p>
+        <p class="text-white/70 text-sm">Coba kata kunci lain</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="kartu-grid">
+
+        <!-- SI HUKA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-blue-400 cursor-pointer" data-name="SI HUKA Mengenal Huruf dan Angka" data-desc="si huka huruf angka interaktif" onclick="openMediaWithLoading('https://sihuka1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">menu_book</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">SI HUKA</h3>
+            <p class="text-sm text-gray-600 mb-3">Mengenal Huruf dan Angka</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang mengenal huruf dan angka</p>
+          </div>
+        </div>
+
+        <!-- Mengenal Huruf Vokal -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-blue-400 cursor-pointer" data-name="Mengenal Huruf Vokal Literasi Dasar" data-desc="mengenal huruf vokal literasi dasar interaktif" onclick="openMediaWithLoading('https://vokalkelas1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">spellcheck</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Mengenal Huruf Vokal</h3>
+            <p class="text-sm text-gray-600 mb-3">Literasi Dasar (Vokal)</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang literasi dasar (vokal)</p>
+          </div>
+        </div>
+
+        <!-- BATUTA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" data-name="BATUTA Bagian Tubuh Kita Sains" data-desc="batuta bagian tubuh kita sains" onclick="openMediaWithLoading('https://batutampi.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">accessibility_new</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-green-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Sains</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BATUTA</h3>
+            <p class="text-sm text-gray-600 mb-3">Bagian Tubuh Kita</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang bagian tubuh kita</p>
+          </div>
+        </div>
+
+        <!-- Mengenal Hewan -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-400 cursor-pointer" data-name="Mengenal Hewan di Sekitar Kita" data-desc="mengenal hewan sains" onclick="openMediaWithLoading('https://stroryline1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">pets</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-green-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Sains</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Mengenal Hewan</h3>
+            <p class="text-sm text-gray-600 mb-3">Hewan di Sekitar Kita</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif tentang hewan di sekitar kita</p>
+          </div>
+        </div>
+
+        <!-- Membaca Menulis & Permainan -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-blue-300 cursor-pointer" data-name="Membaca Menulis dan Permainan Gamifikasi" data-desc="membaca menulis permainan gamifikasi bahasa indonesia" onclick="openMediaWithLoading('https://membacamenulis.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">videogame_asset</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Gamifikasi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MEMBACA MENULIS & PERMAINAN</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Mempelajari cara membaca dan menulis dasar dengan sentuhan gamifikasi interaktif.</p>
+          </div>
+        </div>
+
+        <!-- Vokal Suku Kata -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-pink-300 cursor-pointer" data-name="Vokal Suku Kata Literasi" data-desc="vokal suku kata literasi bahasa indonesia" onclick="openMediaWithLoading('https://vokalsukukata.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">record_voice_over</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-rose-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Literasi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">VOKAL SUKU KATA</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Pelatihan dasar literasi dan pemenggalan suku kata bahasa secara interaktif.</p>
+          </div>
+        </div>
+
+        <!-- Belajar Vokal v1 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-300 cursor-pointer" data-name="Belajar Vokal V1 Pengenalan Huruf" data-desc="belajar vokal v1 audio visual pengenalan huruf" onclick="openMediaWithLoading('https://belajarvokalv1.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-fuchsia-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">keyboard_voice</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-fuchsia-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Vokal</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR VOKAL V1</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Aplikasi stimulasi audio visual dan pengenalan huruf vokal pada tahap baca mula.</p>
+          </div>
+        </div>
+
+        <!-- Belajar Abjad Seru v3 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-yellow-300 cursor-pointer" data-name="Belajar Abjad Seru V3" data-desc="belajar abjad seru v3 huruf dinamis" onclick="openMediaWithLoading('https://belajarabjadv3.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">text_format</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Abjad</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR ABJAD SERU V3</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Lanjutan pengenalan huruf secara dinamis untuk mencegah kebosanan membaca.</p>
+          </div>
+        </div>
+
+        <!-- Huruf dan Kata -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-300 cursor-pointer" data-name="Huruf dan Kata Membaca" data-desc="huruf dan kata membaca permulaan" onclick="openMediaWithLoading('https://hurufdankata.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">format_shapes</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Membaca</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">HURUF DAN KATA</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Membantu proses kelancaran membaca permulaan dari penggabungan huruf ke kata utuh.</p>
+          </div>
+        </div>
+
+        <!-- Aksara Cinta Anak Membaca -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-pink-300 cursor-pointer" data-name="Aksara Cinta Anak Membaca Literasi" data-desc="aksara cinta anak membaca literasi terapan" onclick="openMediaWithLoading('https://aksaramembaca.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-pink-400 to-fuchsia-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">favorite</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-fuchsia-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Literasi Terapan</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">AKSARA CINTA ANAK MEMBACA</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif yang dirancang khusus untuk meningkatkan minat baca permulaan.</p>
+          </div>
+        </div>
+
+        <!-- Mengenal Huruf v2 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-yellow-300 cursor-pointer" data-name="Mengenal Huruf V2 Identifikasi" data-desc="mengenal huruf v2 identifikasi evaluasi" onclick="openMediaWithLoading('https://mengenalhurufv2.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">abc</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-amber-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Identifikasi Huruf</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MENGENAL HURUF V2</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Evaluasi identifikasi huruf tingkat lanjut yang disesuaikan untuk kebutuhan khusus.</p>
+          </div>
+        </div>
+
+        <!-- Belajar Abjad v4 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-orange-300 cursor-pointer" data-name="Belajar Abjad V4 Interaktif" data-desc="belajar abjad v4 abjad interaktif visual suara" onclick="openMediaWithLoading('https://belajarabjadv4.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">sort_by_alpha</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-red-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Abjad Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR ABJAD V4</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Pengenalan abjad dengan visual dan suara atraktif tinggi untuk mengikat atensi.</p>
+          </div>
+        </div>
+
+        <!-- Huruf Warna -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-emerald-300 cursor-pointer" data-name="Huruf Warna Kognitif Visual" data-desc="huruf warna kognitif visual memori" onclick="openMediaWithLoading('https://hurufwarna.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">palette</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-teal-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kognitif Visual</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">HURUF WARNA</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Stimulasi memori berdasarkan pelabelan kelompok warna untuk meningkatkan fokus otak.</p>
+          </div>
+        </div>
+
+        <!-- Baca Bersama -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-blue-300 cursor-pointer" data-name="Baca Bersama Literasi Terarah" data-desc="baca bersama literasi terarah mendengar menyimak" onclick="openMediaWithLoading('https://bacabersama.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">menu_book</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Literasi Terarah</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BACA BERSAMA</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Konsep mendengarkan, menyimak, dan mengulangi cara baca bersama-sama.</p>
+          </div>
+        </div>
+
+        <!-- Menulis Huruf Kalimat -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-teal-300 cursor-pointer" data-name="Menulis Huruf Kalimat Calistung" data-desc="menulis huruf kalimat calistung bahasa literasi" onclick="openMediaWithLoading('https://menulishurufkalimat.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">draw</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Calistung</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MENULIS HURUF KALIMAT</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa / Literasi</p>
+            <p class="text-xs text-gray-500">Tingkatkan kemampuan merangkai huruf dan menulis kalimat sederhana.</p>
+          </div>
+        </div>
+
+        <!-- MEMBACA PERMULAAN METODE MONTESSORI -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-green-300 cursor-pointer" data-name="Membaca Permulaan Metode Montessori" data-desc="membaca permulaan montessori interaktif" onclick="openMediaWithLoading('https://fudakmontessori.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">auto_stories</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-teal-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MEMBACA PERMULAAN</h3>
+            <p class="text-sm text-gray-600 mb-3">METODE MONTESSORI</p>
+            <p class="text-xs text-gray-500">Pendekatan membaca permulaan menggunakan metode Montessori yang terarah dan menyenangkan.</p>
+          </div>
+        </div>
+
+        <!-- BUKU DIGITAL INTERAKTIF -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-indigo-300 cursor-pointer" data-name="Buku Digital Interaktif Inklusi" data-desc="buku digital interaktif bahasa indonesia inklusi" onclick="openMediaWithLoading('https://moniktesis.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">record_voice_over</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BUKU DIGITAL INTERAKTIF</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia Inklusi</p>
+            <p class="text-xs text-gray-500">Buku digital berbasis suara dan visual untuk mendukung literasi inklusi anak berkebutuhan khusus.</p>
+          </div>
+        </div>
+
+        <!-- BELCA FONIK -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-rose-300 cursor-pointer" data-name="Belca Fonik Membaca Fonik" data-desc="belca fonik belajar membaca fonik bunyi huruf" onclick="openMediaWithLoading('https://rintitesis.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-rose-400 to-red-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">edit</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-red-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELCA FONIK</h3>
+            <p class="text-sm text-gray-600 mb-3">BELAJAR MEMBACA FONIK</p>
+            <p class="text-xs text-gray-500">Metode fonik interaktif untuk membantu anak belajar membaca melalui bunyi huruf dan suku kata.</p>
+          </div>
+        </div>
+
+        <!-- BELAJAR MENULIS HURUF -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-amber-300 cursor-pointer" data-name="Belajar Menulis Huruf Tinta Ajaib" data-desc="belajar menulis huruf tinta ajaib interaktif" onclick="openMediaWithLoading('https://tesisuswatun.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">create</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-yellow-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR MENULIS HURUF</h3>
+            <p class="text-sm text-gray-600 mb-3">Tinta Ajaib</p>
+            <p class="text-xs text-gray-500">Latihan menulis huruf secara interaktif seperti menelusuri jejak "tinta ajaib" di layar.</p>
+          </div>
+        </div>
+
+        <!-- BELAJAR MENULIS & MEMBACA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-300 cursor-pointer" data-name="Belajar Menulis dan Membaca Motorik Halus" data-desc="belajar menulis membaca kombinasi motorik halus" onclick="openMediaWithLoading('https://wampimenebali.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-violet-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">gesture</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-violet-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Belajar Menulis & Membaca</h3>
+            <p class="text-sm text-gray-600 mb-3">Kombinasi Motorik Halus</p>
+            <p class="text-xs text-gray-500">Kombinasi latihan motorik halus melalui aktivitas menulis dan membaca secara bersamaan.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay Loading Robot -->
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <!-- SVG Animasi Robot Lucu -->
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6" />
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb" />
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff" />
+        <circle cx="43" cy="45" r="5" fill="#3b82f6" />
+        <circle cx="57" cy="45" r="5" fill="#3b82f6" />
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6" />
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb" />
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb" />
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb" />
+      </svg>
+      <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+    </div>
+  </div>
+
+  <script>
+    function showLoading() {
+      document.getElementById('loading-overlay').classList.remove('hidden');
+    }
+    function hideLoading() {
+      document.getElementById('loading-overlay').classList.add('hidden');
+    }
+    window.addEventListener('pageshow', function () { hideLoading(); });
+    window.addEventListener('popstate', function () { hideLoading(); });
+    function redirectWithLoading(url) {
+      showLoading();
+      window.location.href = url;
+    }
+    function openMediaWithLoading(url) {
+      showLoading();
+      setTimeout(() => {
+        window.open(url, '_blank');
+        hideLoading();
+      }, 800);
+    }
+    // ===== SEARCH =====
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      const inp = document.getElementById('search-input');
+      if (bar.classList.contains('hidden')) { bar.classList.remove('hidden'); setTimeout(() => inp.focus(), 100); }
+      else { bar.classList.add('hidden'); clearSearch(); }
+    }
+    function clearSearch() { document.getElementById('search-input').value = ''; filterKartu(''); }
+    function filterKartu(query) {
+      const q = query.trim().toLowerCase();
+      const kartu = document.querySelectorAll('.kartu-item');
+      let found = 0;
+      kartu.forEach(k => {
+        const match = !q || (k.dataset.name||'').toLowerCase().includes(q) || (k.dataset.desc||'').toLowerCase().includes(q);
+        k.style.display = match ? '' : 'none';
+        if (match) found++;
+      });
+      const nf = document.getElementById('not-found'), ct = document.getElementById('search-count'), gr = document.getElementById('kartu-grid');
+      if (q) { ct.textContent = `Menampilkan ${found} dari ${kartu.length} aplikasi`; ct.classList.remove('hidden'); nf.style.display = found===0?'':'none'; gr.style.display = found===0?'none':''; }
+      else { ct.classList.add('hidden'); nf.style.display='none'; gr.style.display=''; }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('keydown', e => { if(e.key==='Escape'){ document.getElementById('search-bar').classList.add('hidden'); clearSearch(); } });
+    });
+  </script>
+</body>
+</html>

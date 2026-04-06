@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital Slow Learner - Inklusi</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; }
+    .subject-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .subject-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.22); }
+    .app-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .app-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,0.15); }
+    .view-enter { animation: fadeSlideIn 0.3s ease forwards; }
+    @keyframes fadeSlideIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+</head>
+<body class="bg-purple-500">
+  <div class="max-w-screen-xl mx-auto min-h-screen flex flex-col bg-purple-500">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 flex items-center gap-3 bg-white/60 px-4 py-3 backdrop-blur-md shadow-sm">
+      <button onclick="handleBack()" class="rounded-full p-2 hover:bg-purple-100 transition-colors flex-shrink-0">
+        <span class="material-symbols-outlined text-2xl text-gray-700">arrow_back</span>
+      </button>
+      <div class="min-w-0">
+        <h1 id="page-title" class="text-base md:text-lg font-extrabold text-gray-800 leading-tight truncate">Media Digital Slow Learner - Inklusi</h1>
+        <p id="page-subtitle" class="text-xs text-purple-600 font-semibold mt-0.5">Pilih kategori belajar</p>
+      </div>
+    </header>
+
+    <!-- MAIN VIEW -->
+    <div id="main-view" class="flex-1 p-4 md:p-6">
+      <!-- Welcome Banner -->
+      <div class="mb-5 bg-white/20 backdrop-blur-md rounded-2xl p-5 text-white">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 flex-shrink-0 drop-shadow-lg">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <circle cx="50" cy="50" r="42" fill="#22c55e"/>
+              <circle cx="50" cy="50" r="34" fill="#4ade80"/>
+              <polygon points="50,20 56,38 76,38 60,50 66,68 50,57 34,68 40,50 24,38 44,38" fill="#fef08a" stroke="#fbbf24" stroke-width="1"/>
+              <path d="M50,72 L50,85 M44,79 L50,72 L56,79" stroke="#166534" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold">Selamat Datang! 🌱</h2>
+            <p class="text-sm text-white/80">Media belajar bertahap & konkret untuk siswa Slow Learner</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prinsip Belajar Slow Learner -->
+      <div class="mb-4 bg-white/15 rounded-2xl p-4 text-white text-xs space-y-1.5">
+        <p class="font-extrabold text-sm mb-2">📌 Prinsip Belajar Slow Learner</p>
+        <p>🔁 <strong>Ulangi materi</strong> beberapa kali sebelum lanjut</p>
+        <p>🧩 Mulai dari yang <strong>paling konkret & sederhana</strong></p>
+        <p>🚫 <strong>Hindari</strong> timer, kompetisi, dan instruksi panjang</p>
+        <p>✅ Gunakan <strong>pujian & pengulangan positif</strong> setiap langkah</p>
+      </div>
+
+      <!-- Level Legend -->
+      <div class="mb-4 flex flex-wrap gap-2">
+        <div class="flex items-center gap-1.5 bg-green-500/80 rounded-full px-3 py-1.5 text-white text-xs font-bold">
+          🟢 Level 1 — Slow Learner Dasar (Aman)
+        </div>
+        <div class="flex items-center gap-1.5 bg-yellow-400/80 rounded-full px-3 py-1.5 text-white text-xs font-bold">
+          🟡 Level 2 — Perlu Pendampingan
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4" id="subject-grid"></div>
+    </div>
+
+    <!-- DETAIL VIEW -->
+    <div id="detail-view" class="flex-1 p-4 md:p-6 hidden">
+      <div id="subject-banner" class="mb-5 rounded-2xl p-5 text-white"></div>
+      <div id="sl-tip" class="mb-4 hidden"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="apps-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white/80 backdrop-blur-sm z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <svg width="90" height="90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#a855f7"/><rect x="30" y="60" width="40" height="20" rx="8" fill="#9333ea"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/><circle cx="43" cy="45" r="5" fill="#a855f7"/>
+        <circle cx="57" cy="45" r="5" fill="#a855f7"/><rect x="45" y="55" width="10" height="4" rx="2" fill="#a855f7"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#9333ea"/><rect x="22" y="40" width="6" height="16" rx="3" fill="#9333ea"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#9333ea"/>
+      </svg>
+      <p class="mt-4 text-lg font-extrabold text-purple-600">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat, mohon tunggu...</p>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // DATA — Khusus Slow Learner
+    // level: 1 → 🟢 Slow Learner Dasar (aman)
+    // level: 2 → 🟡 Perlu Pendampingan (hati-hati)
+    // caution: "teks" → tampilkan peringatan pada kartu
+    // ============================================================
+    const subjects = [
+      {
+        id: 1,
+        title: "Literasi Dasar",
+        subtitle: "Membaca & Pengenalan Huruf",
+        focus: "Fokus: pengenalan huruf perlahan, berulang, dan bertahap",
+        icon: "menu_book",
+        gradient: "from-green-400 to-emerald-600",
+        tip: "💡 Ulangi setiap aplikasi minimal 2–3 kali sebelum pindah. Anak butuh repetisi untuk memahami huruf.",
+        tipColor: "bg-green-50 border-green-200 text-green-800",
+        apps: [
+          { name: "BELAJAR ABJAD", cat: "Literasi", sub: "Bahasa Indonesia", desc: "Pengenalan huruf abjad secara multisensori. Lambat dan berulang — sangat cocok untuk slow learner.", url: "https://belajarabjad.netlify.app", icon: "sort_by_alpha", grad: "from-yellow-400 to-orange-500", badge: "bg-orange-500", level: 1 },
+          { name: "BELAJAR ABJAD V4", cat: "Abjad Interaktif", sub: "Bahasa Indonesia", desc: "Visual menarik + suara. Stimulus berulang membantu memori jangka panjang slow learner.", url: "https://belajarabjadv4.github.io", icon: "sort_by_alpha", grad: "from-orange-400 to-red-500", badge: "bg-red-500", level: 1 },
+          { name: "BELAJAR HURUF DASAR", cat: "Multisensori", sub: "Bahasa Indonesia", desc: "Audio + visual untuk pengenalan huruf. Mendukung gaya belajar kinestetik dan auditori.", url: "https://belajarhurufv1.github.io/index.html", icon: "record_voice_over", grad: "from-green-400 to-emerald-500", badge: "bg-emerald-500", level: 1 },
+          { name: "BELCA FONIK", cat: "Fonik", sub: "Belajar Membaca Fonik", desc: "Metode fonik bertahap. Cocok karena membangun kemampuan membaca dari bunyi yang paling dasar.", url: "https://rintitesis.github.io/index.html", icon: "edit", grad: "from-green-400 to-emerald-500", badge: "bg-emerald-500", level: 1 },
+          { name: "MEMBACA PERMULAAN", cat: "Literasi", sub: "Metode Montessori", desc: "Metode Montessori: konkret, bertahap, tanpa tekanan. Ideal untuk slow learner tahap awal.", url: "https://fudakmontessori.github.io/index.html", icon: "menu_book", grad: "from-red-400 to-rose-500", badge: "bg-rose-500", level: 1 },
+          { name: "BUKU DIGITAL INTERAKTIF", cat: "Literasi", sub: "Bahasa Indonesia Inklusi", desc: "Buku dengan suara dan visual. Tidak terburu-buru, bisa diulang sesuka hati.", url: "https://moniktesis.github.io/index.html", icon: "record_voice_over", grad: "from-blue-400 to-indigo-500", badge: "bg-indigo-500", level: 1 },
+          { name: "WAMPI ULD (Membaca)", cat: "Literasi Dasar", sub: "Baca Tulis", desc: "Aplikasi membaca khusus kebutuhan literasi dasar. Perlahan dan terstruktur.", url: "#", icon: "chrome_reader_mode", grad: "from-violet-400 to-purple-500", badge: "bg-purple-500", level: 1 },
+        ]
+      },
+      {
+        id: 2,
+        title: "Menulis & Motorik Halus",
+        subtitle: "Koordinasi Tangan",
+        focus: "Fokus: gerakan tangan bertahap, koordinasi visual-motorik",
+        icon: "draw",
+        gradient: "from-teal-400 to-cyan-600",
+        tip: "✋ Bimbing posisi tangan anak saat pertama kali mencoba. Lakukan perlahan dan puji setiap kemajuan kecil.",
+        tipColor: "bg-teal-50 border-teal-200 text-teal-800",
+        apps: [
+          { name: "WAMPI MENEBALI", cat: "Pra Menulis", sub: "Motorik Halus", desc: "Menebali huruf dan angka secara bertahap. Melatih koordinasi tangan tanpa tekanan waktu.", url: "https://wampimenebali.netlify.app", icon: "draw", grad: "from-teal-400 to-emerald-500", badge: "bg-emerald-500", level: 1 },
+          { name: "BELAJAR MENULIS HURUF", cat: "Menulis", sub: "Bahasa Indonesia", desc: "Latihan menulis huruf terstruktur dan bertahap. Sangat cocok untuk tahap awal slow learner.", url: "#", icon: "edit_note", grad: "from-violet-400 to-purple-500", badge: "bg-purple-500", level: 1 },
+          { name: "BELAJAR MENULIS & MEMBACA", cat: "Kombinasi", sub: "Motorik + Kognitif", desc: "Kombinasi latihan menulis dan membaca. Dua aktivitas dalam satu sesi yang saling mendukung.", url: "#", icon: "gesture", grad: "from-purple-400 to-fuchsia-500", badge: "bg-fuchsia-500", level: 1 },
+          { name: "MENGGAMBAR MENULIS", cat: "Motorik Halus", sub: "Seni & Kreativitas", desc: "Menggambar bebas sebelum menulis. Melepas ketegangan dan melatih koordinasi dengan cara menyenangkan.", url: "#", icon: "brush", grad: "from-pink-400 to-rose-500", badge: "bg-rose-500", level: 1 },
+        ]
+      },
+      {
+        id: 3,
+        title: "Numerasi Dasar",
+        subtitle: "Konsep Angka Konkret",
+        focus: "Fokus: angka nyata, bisa dilihat & dipegang secara visual",
+        icon: "calculate",
+        gradient: "from-blue-400 to-indigo-600",
+        tip: "🍎 Gunakan benda nyata (kelereng, manik) sambil aplikasi dibuka. Konkret + visual = pemahaman tahan lama.",
+        tipColor: "bg-blue-50 border-blue-200 text-blue-800",
+        apps: [
+          { name: "BERHITUNG DASAR (APEL)", cat: "Numerasi Konkret", sub: "Matematika Dasar", desc: "Visual apel sangat konkret. Anak bisa 'menghitung' sambil melihat objek nyata di layar.", url: "https://berhitungdasar.github.io/index.html", icon: "calculate", grad: "from-red-400 to-pink-500", badge: "bg-pink-500", level: 1 },
+          { name: "BELANG BERHITUNG", cat: "Numerasi", sub: "Matematika Dasar", desc: "Berhitung berbasis interaksi. Langsung klik = langsung lihat hasilnya. Tidak abstrak.", url: "https://belangberhitung.netlify.app", icon: "calculate", grad: "from-green-400 to-emerald-500", badge: "bg-emerald-500", level: 1 },
+          { name: "ANGKA PINTAR", cat: "Urutan Angka", sub: "Matematika Dasar", desc: "Mengurutkan angka secara visual. Melatih logika urutan yang konkret dan tidak abstrak.", url: "https://wampiurutkangka.netlify.app", icon: "format_list_numbered", grad: "from-orange-400 to-amber-500", badge: "bg-amber-500", level: 1 },
+        ]
+      },
+      {
+        id: 4,
+        title: "Kognitif & Memori",
+        subtitle: "Daya Ingat Sederhana",
+        focus: "Fokus: memori visual sederhana tanpa tekanan waktu & kompetisi",
+        icon: "psychology",
+        gradient: "from-yellow-400 to-amber-500",
+        tip: "⚠️ Untuk kategori ini: pilih level MUDAH, matikan timer jika ada, dan jangan kompetitif. Fokus pada proses bukan kecepatan.",
+        tipColor: "bg-yellow-50 border-yellow-300 text-yellow-900",
+        apps: [
+          { name: "MEMORI ANAK", cat: "Daya Ingat", sub: "Kognitif Visual", desc: "Latihan memori visual. Gunakan level paling mudah (sedikit kartu) dan tanpa batas waktu.", url: "https://memorianak.netlify.app", icon: "psychology", grad: "from-purple-400 to-fuchsia-500", badge: "bg-fuchsia-500", level: 2, caution: "Pilih level mudah. Hindari level cepat atau banyak kartu." },
+          { name: "CERIAKU", cat: "Konsentrasi", sub: "Kognitif", desc: "Game fokus yang santai. Pastikan tidak ada timer atau kompetisi agar anak tidak stres.", url: "https://ceriaku.netlify.app", icon: "sentiment_satisfied_alt", grad: "from-yellow-400 to-orange-500", badge: "bg-orange-500", level: 2, caution: "Gunakan mode santai. Jangan paksa anak bersaing atau terburu-buru." },
+          { name: "HURUF WARNA", cat: "Kognitif Visual", sub: "Bahasa Indonesia", desc: "Asosiasi warna-huruf membantu memori visual. Warna mempercepat pengenalan pola bagi slow learner.", url: "https://hurufwarna.github.io", icon: "palette", grad: "from-emerald-400 to-teal-500", badge: "bg-teal-500", level: 1 },
+        ]
+      },
+    ];
+
+    let currentView = 'main';
+
+    // ============================================================
+    // RENDER MAIN
+    // ============================================================
+    function renderMain() {
+      document.getElementById('subject-grid').innerHTML = subjects.map((s, i) => `
+        <div onclick="showSubject(${i})"
+          class="subject-card cursor-pointer rounded-2xl bg-gradient-to-br ${s.gradient} p-4 shadow-lg ring-2 ring-white/30 flex flex-col justify-between min-h-[155px] select-none">
+          <div>
+            <div class="w-11 h-11 bg-white/25 rounded-xl flex items-center justify-center mb-3">
+              <span class="material-symbols-outlined text-2xl text-white">${s.icon}</span>
+            </div>
+            <p class="text-white/70 text-[10px] font-semibold uppercase tracking-wider mb-1">${s.id}. ${s.subtitle}</p>
+            <h3 class="text-white font-extrabold text-sm leading-snug">${s.title}</h3>
+          </div>
+          <div class="flex items-center justify-between mt-3">
+            <span class="bg-black/20 text-white text-[10px] px-2 py-0.5 rounded-full font-semibold">${s.apps.length} App</span>
+            <span class="material-symbols-outlined text-white/80 text-lg">chevron_right</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ============================================================
+    // SHOW SUBJECT DETAIL
+    // ============================================================
+    function showSubject(index) {
+      const s = subjects[index];
+      currentView = 'detail';
+
+      document.getElementById('page-title').textContent = s.title + ' — Slow Learner';
+      document.getElementById('page-subtitle').textContent = s.focus;
+
+      document.getElementById('subject-banner').className = `mb-5 rounded-2xl p-5 text-white bg-gradient-to-br ${s.gradient} shadow-lg`;
+      document.getElementById('subject-banner').innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 bg-white/25 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-4xl text-white">${s.icon}</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-extrabold">${s.title}</h2>
+            <p class="text-white/80 text-sm">${s.subtitle} &bull; ${s.apps.length} Aplikasi</p>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-white/80 bg-black/15 rounded-xl px-3 py-2 inline-block">${s.focus}</p>`;
+
+      // Tip box
+      const tipEl = document.getElementById('sl-tip');
+      if (s.tip) {
+        tipEl.className = `mb-4 border rounded-2xl px-4 py-3 text-xs font-semibold leading-relaxed ${s.tipColor}`;
+        tipEl.textContent = s.tip;
+        tipEl.classList.remove('hidden');
+      } else {
+        tipEl.classList.add('hidden');
+      }
+
+      document.getElementById('apps-grid').innerHTML = s.apps.map(app => {
+        // Level badge
+        const levelBadge = app.level === 1
+          ? `<div class="absolute top-2 left-2 bg-green-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow flex items-center gap-0.5">🟢 Level 1</div>`
+          : app.level === 2
+          ? `<div class="absolute top-2 left-2 bg-yellow-400 text-yellow-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow flex items-center gap-0.5">🟡 Level 2</div>`
+          : '';
+
+        // Caution box
+        const cautionBox = app.caution
+          ? `<div class="flex items-start gap-1.5 mt-2 bg-yellow-50 border border-yellow-200 rounded-lg px-2.5 py-1.5">
+               <span class="material-symbols-outlined text-yellow-500 text-sm mt-0.5">warning</span>
+               <span class="text-[10px] font-semibold text-yellow-700 leading-tight">${app.caution}</span>
+             </div>`
+          : '';
+
+        return `
+          <div onclick="openMediaWithLoading('${app.url}')"
+            class="app-card cursor-pointer flex flex-col rounded-2xl overflow-hidden bg-white shadow-md border-2 border-transparent hover:border-purple-300 select-none">
+            <div class="relative">
+              <div class="aspect-video bg-gradient-to-br ${app.grad} flex items-center justify-center">
+                <span class="material-symbols-outlined text-6xl text-white drop-shadow-lg">${app.icon}</span>
+              </div>
+              ${levelBadge}
+              <span class="absolute top-2 right-2 ${app.badge} text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${app.cat}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <h3 class="font-extrabold text-gray-800 text-sm leading-tight mb-1">${app.name}</h3>
+              <p class="text-xs text-gray-500 mb-2">${app.sub}</p>
+              <p class="text-[11px] text-gray-400 flex-1">${app.desc}</p>
+              ${cautionBox}
+              <div class="flex items-center gap-1.5 mt-3 pt-3 border-t border-gray-100 text-purple-600">
+                <span class="material-symbols-outlined text-base">open_in_new</span>
+                <span class="text-xs font-bold">Buka Aplikasi</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('main-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('hidden');
+      document.getElementById('detail-view').classList.add('view-enter');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================================
+    // BACK TO MAIN
+    // ============================================================
+    function showMain() {
+      currentView = 'main';
+      document.getElementById('page-title').textContent = 'Media Digital Slow Learner - Inklusi';
+      document.getElementById('page-subtitle').textContent = 'Pilih kategori belajar';
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('main-view').classList.remove('hidden');
+      document.getElementById('main-view').classList.add('view-enter');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleBack() {
+      if (currentView === 'detail') showMain();
+      else redirectWithLoading('pilih-mapel-inklusi.html');
+    }
+
+    // ============================================================
+    // LOADING & MEDIA
+    // ============================================================
+    function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+    window.addEventListener('pageshow', hideLoading);
+    window.addEventListener('popstate', hideLoading);
+
+    function redirectWithLoading(url) { showLoading(); window.location.href = url; }
+
+    function openMediaWithLoading(url) {
+      if (!url || url === '#') return;
+      showLoading();
+      try {
+        const h1 = document.querySelector('h1');
+        const phase = h1 ? h1.innerText : document.title;
+        const hist = JSON.parse(localStorage.getItem('activity_history')) || [];
+        const ts = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        hist.unshift({ timestamp: ts, type: 'media_digital', description: `Membuka Media (${phase})`, xp: 5 });
+        if (hist.length > 10) hist.pop();
+        localStorage.setItem('activity_history', JSON.stringify(hist));
+      } catch(e) {}
+      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+    }
+
+    renderMain();
+  </script>
+</body>
+</html>

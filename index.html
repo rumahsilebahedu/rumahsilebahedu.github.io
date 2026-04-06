@@ -1,0 +1,776 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Rumah SiLebah EDU</title>
+  <script>
+    // Check if the user is logged in (e.g., by checking a session variable or a token in localStorage)
+    // For demonstration, we'll assume a simple check.
+    // You might want to replace this with your actual authentication check.
+    const isLoggedIn = localStorage.getItem('isLoggedIn'); // Or check for a user token
+
+    if (!isLoggedIn) {
+      // If not logged in, redirect to the login page
+      window.location.replace('login.html');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&amp;display=swap" rel="stylesheet" />
+  <style type="text/tailwindcss">
+    @keyframes background-pan {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            background: linear-gradient(270deg, #ff7e5f, #feb47b, #86a8e7, #7f7fd5, #91eae4);
+            background-size: 1000% 1000%;
+            animation: background-pan 30s ease infinite;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px) rotate(3deg);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2);
+        }
+        .floating-robot {
+            animation: float 4s ease-in-out infinite;
+            position: absolute;
+        }
+        .spinning-gear {
+            animation: spin 10s linear infinite;
+            position: absolute;
+            opacity: 0.2;
+        }
+        h1,
+        h2,
+        h3 {
+            font-family: 'Fredoka One', cursive;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+  <div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden">
+    <span class="material-symbols-outlined spinning-gear text-9xl text-white"
+      style="top: 10%; left: 5%; animation-duration: 12s;">settings</span>
+    <span class="material-symbols-outlined spinning-gear text-8xl text-white"
+      style="top: 70%; left: 85%; animation-duration: 8s;">bolt</span>
+    <span class="material-symbols-outlined spinning-gear text-7xl text-white"
+      style="top: 80%; left: 10%;">smart_toy</span>
+    <span class="material-symbols-outlined spinning-gear text-9xl text-white"
+      style="top: 20%; right: 10%; animation-duration: 15s;">rocket_launch</span>
+  </div>
+  <div class="flex flex-col h-screen">
+    <header class="p-6 flex justify-between items-center bg-white/20 backdrop-blur-sm">
+      <div class="flex items-center space-x-4">
+        <div class="relative">
+          <img alt="logo" class="w-16 h-16 transition-transform duration-500 hover:rotate-[360deg] hover:scale-110"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1cuANLU3l_zFXnpG1fpycfJv-2UvkMNpfWFD9kk0Wd-m5Utjlyw1NVzx0sUvr7zFxJ0gv3Xs-kGSt1fsO-Fvogaw7RtwmHkh2LpYjHpm60UGf5w8DrVB6xhEDkMlhkTwOqR7GZIuYRcCcKKWzt1xWQoz2VdpmjPiaIPOes5a6fIcvmqKcWVqdPS6WOz84PAsDL-Q_y25xYxAR5t1hk561q0cKOATYr4c9pgKrn3PWBkrTZPdAG0bUi2wE3arpuTDn8PQoq4OPQeI" />
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-white drop-shadow-lg">Rumah SiLebah EDU</h1>
+          <p class="text-sm text-gray-100">Created By Fudak Winduko</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button
+          class="flex items-center gap-2 rounded-full bg-yellow-400 px-4 py-2 text-sm font-bold text-blue-900 transition-transform hover:-translate-y-1 shadow-lg hover:shadow-xl"
+          onclick="window.location.href='https://silebah.madiunkab.go.id/'">
+          <span class="material-symbols-outlined text-xl">arrow_back</span>
+          Kembali SiLebah
+        </button>
+        <button id="btn-notifications"
+          class="relative flex size-12 items-center justify-center rounded-full text-white transition-colors hover:bg-white/20 active:bg-white/30 interactive-element shadow-lg"
+          title="Notifikasi">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span id="notification-badge"
+            class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white hidden"></span>
+        </button>
+      </div>
+    </header>
+    <div id="loading-overlay"
+      class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+      <div class="flex flex-col items-center">
+        <!-- SVG Animasi Robot Lucu -->
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
+          class="animate-bounce">
+          <circle cx="50" cy="50" r="45" fill="#3b82f6" />
+          <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb" />
+          <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff" />
+          <circle cx="43" cy="45" r="5" fill="#3b82f6" />
+          <circle cx="57" cy="45" r="5" fill="#3b82f6" />
+          <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6" />
+          <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb" />
+          <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb" />
+          <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb" />
+        </svg>
+        <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+        <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+      </div>
+    </div>
+    <main id="page-dashboard" class="flex-grow p-6 md:p-12">
+      <div class="relative grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="w-full relative md:aspect-video md:overflow-hidden md:rounded-3xl">
+          <img alt="Students saluting"
+            class="rounded-3xl object-cover w-full h-full shadow-2xl border-4 border-white transform hover:rotate-[-2deg] transition-transform duration-300"
+            src="https://iili.io/FPb4k9p.png" />
+        </div>
+        <div class="space-y-6 text-center md:text-left relative">
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white drop-shadow-md">Selamat datang, <span
+              id="username-display">Abah Lala!</span></h2>
+          <p class="text-lg sm:text-xl md:text-2xl text-gray-100">Ilmu adalah kunci, dan kamu sedang membuka pintu masa
+            depanmu!</p>
+          <div class="bg-purple-600/70 p-4 rounded-2xl border-2 border-white shadow-lg">
+            <p class="font-semibold text-xl">Rumah Media Pembelajaran Interaktif</p>
+            <p class="text-sm text-purple-200">Rumah SiLebah EDU</p>
+          </div>
+          <div class="flex items-center justify-center md:justify-start space-x-3 text-white text-xl animate-pulse">
+            <span class="material-symbols-outlined text-4xl text-yellow-300">
+              school
+            </span>
+            <p>Silakan pilih kelas dan medianya</p>
+          </div>
+          <div class="my-4 mx-auto w-full max-w-lg">
+            <img
+              src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeWI3anA5djRzcGhycnF0aDF6ZGRndjVud3BqdDhpcG51dzllNXQwOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/H6tQNuEdA4fvTYX9V5/giphy.gif"
+              alt="Funny dancing robot GIF" class="w-full h-32 object-contain rounded-lg shadow-lg" />
+          </div>
+        </div>
+      </div>
+      <div class="my-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          class="bg-gradient-to-br from-cyan-400 to-blue-600 backdrop-blur-sm p-5 rounded-2xl shadow-lg border-2 border-white transform transition-transform hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl">
+          <a href="https://wampimadiun.netlify.app/" class="block h-full">
+            <div class="flex flex-col items-center justify-between gap-4 text-center h-full">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white drop-shadow-md">Media Pembelajaran IFP</h3>
+                <p class="text-blue-50 text-sm mt-2 font-medium">Silahkan Gunakan Media Pembelajaran Khusus Menggunakan
+                  Interaktif Flat Panel</p>
+              </div>
+              <div
+                class="bg-white/20 backdrop-blur-md border border-white/40 transition-all hover:bg-white/30 w-full h-16 rounded-xl flex items-center justify-center mt-auto shadow-inner">
+                <p class="text-white font-bold tracking-widest text-lg drop-shadow-sm">MP IFP</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div
+          class="bg-gradient-to-br from-emerald-400 to-teal-600 backdrop-blur-sm p-5 rounded-2xl shadow-lg border-2 border-white transform transition-transform hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl">
+          <a href="https://tegasoptimal.netlify.app/" class="block h-full">
+            <div class="flex flex-col items-center justify-between gap-4 text-center h-full">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white drop-shadow-md">Media Test Gaya Belajar Siswa</h3>
+                <p class="text-emerald-50 text-sm mt-2 font-medium">Silahkan Gunakan Media Test Gaya Belajar</p>
+              </div>
+              <div
+                class="bg-white/20 backdrop-blur-md border border-white/40 transition-all hover:bg-white/30 w-full h-16 rounded-xl flex items-center justify-center mt-auto shadow-inner">
+                <p class="text-white font-bold tracking-widest text-lg drop-shadow-sm">TEST GB</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div
+          class="bg-gradient-to-br from-fuchsia-400 to-pink-600 backdrop-blur-sm p-5 rounded-2xl shadow-lg border-2 border-white transform transition-transform hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl">
+          <a href="pilih-mapel-ai.html" class="block h-full">
+            <div class="flex flex-col items-center justify-between gap-4 text-center h-full">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white drop-shadow-md">Media Pembelajaran Berbasis AI</h3>
+                <p class="text-pink-50 text-sm mt-2 font-medium">Silahkan Gunakan Media Pembelajaran Berbasis Ai</p>
+              </div>
+              <div
+                class="bg-white/20 backdrop-blur-md border border-white/40 transition-all hover:bg-white/30 w-full h-16 rounded-xl flex items-center justify-center mt-auto shadow-inner">
+                <p class="text-white font-bold tracking-widest text-lg drop-shadow-sm">MP AI</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div
+          class="card bg-gradient-to-br from-red-400 to-yellow-400 border-2 border-white rounded-2xl overflow-hidden cursor-pointer group"
+          onclick="window.location.href='pilih-mapel-inklusi.html'">
+          <div class="relative">
+            <img alt="Inklusi classroom"
+              class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+              src="assets/index_card_inklusi.png" />
+          </div>
+          <div class="p-4 bg-white/30">
+            <h3 class="text-2xl font-semibold text-center text-white drop-shadow-md">Inklusi</h3>
+          </div>
+        </div>
+        <div
+          class="card bg-gradient-to-br from-green-400 to-blue-400 border-2 border-white rounded-2xl overflow-hidden cursor-pointer group"
+          onclick="window.location.href='pilih-mapel-fasea.html'">
+          <div class="relative">
+            <img alt="Kelas 4 classroom"
+              class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+              src="assets/index_card_fase_a.png" />
+          </div>
+          <div class="p-4 bg-white/30">
+            <h3 class="text-2xl font-semibold text-center text-white drop-shadow-md leading-tight">Fase A</h3>
+            <p class="text-sm font-medium text-center text-white mt-1 drop-shadow-sm">(Kelas 1 Dan Kelas 2)</p>
+          </div>
+        </div>
+        <div
+          class="card bg-gradient-to-br from-indigo-400 to-purple-400 border-2 border-white rounded-2xl overflow-hidden cursor-pointer group"
+          onclick="window.location.href='pilih-mapel-faseb.html'">
+          <div class="relative">
+            <img alt="Kelas 5 classroom"
+              class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+              src="assets/index_card_fase_b.png" />
+          </div>
+          <div class="p-4 bg-white/30">
+            <h3 class="text-2xl font-semibold text-center text-white drop-shadow-md leading-tight">Fase B</h3>
+            <p class="text-sm font-medium text-center text-white mt-1 drop-shadow-sm">(Kelas 3 Dan Kelas 4)</p>
+          </div>
+        </div>
+        <div
+          class="card bg-gradient-to-br from-pink-400 to-orange-400 border-2 border-white rounded-2xl overflow-hidden cursor-pointer group"
+          onclick="window.location.href='pilih-mapel-fasec.html'">
+          <div class="relative">
+            <img alt="Kelas 6 classroom"
+              class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+              src="assets/index_card_fase_c.png" />
+          </div>
+          <div class="p-4 bg-white/30">
+            <h3 class="text-2xl font-semibold text-center text-white drop-shadow-md leading-tight">Fase C</h3>
+            <p class="text-sm font-medium text-center text-white mt-1 drop-shadow-sm">(Kelas 5 Dan Kelas 6)</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="bg-white/20 backdrop-blur-sm mt-auto shadow-inner">
+      <nav class="flex justify-around items-center p-4">
+        <a class="flex flex-col items-center text-yellow-300" href="#">
+          <span class="material-symbols-outlined text-4xl transform transition hover:scale-125">home</span>
+          <span class="text-sm font-bold">Beranda</span>
+        </a>
+        <a class="flex flex-col items-center text-white hover:text-yellow-300 transition-colors"
+          href="media-digital.html">
+          <span class="material-symbols-outlined text-4xl transform transition hover:scale-125">play_circle</span>
+          <span class="text-sm">Media Digital</span>
+        </a>
+        <a class="flex flex-col items-center text-white hover:text-yellow-300 transition-colors" href="profil.html">
+          <span class="material-symbols-outlined text-4xl transform transition hover:scale-125">person</span>
+          <span class="text-sm">Profil</span>
+        </a>
+      </nav>
+    </footer>
+    <div id="notifications-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-96 overflow-y-auto flex flex-col">
+          <div class="flex items-center justify-between p-4 border-b">
+            <h3 class="text-lg font-bold text-gray-800">Notifikasi</h3>
+            <button onclick="closeNotificationsModal()" class="text-gray-500 hover:text-gray-700" aria-label="Tutup">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div id="notifications-list" class="p-4 flex-1 overflow-y-auto">
+            <!-- Notifikasi akan ditampilkan di sini -->
+          </div>
+          <div class="flex justify-end p-4 border-t">
+            <button onclick="closeNotificationsModal()"
+              class="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold"
+              aria-label="Tutup">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</body>
+
+</html>
+
+<script>
+  // Fungsi untuk menampilkan dan menyembunyikan loading overlay
+  function showLoading() {
+    document.getElementById('loading-overlay').classList.remove('hidden');
+  }
+  function hideLoading() {
+    document.getElementById('loading-overlay').classList.add('hidden');
+  }
+  window.addEventListener('pageshow', function () { hideLoading(); });
+  window.addEventListener('popstate', function () { hideLoading(); });
+  // Fungsi helper untuk redirect dengan loading
+  function redirectWithLoading(url) {
+    showLoading();
+    window.location.href = url;
+  }
+  function updateNotificationBadge() {
+    const badge = document.getElementById('notification-badge');
+    const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+    const unreadCount = notifications.filter(n => !n.read).length;
+    if (unreadCount > 0) {
+      badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  }
+  function openNotificationsModal() {
+    const modal = document.getElementById('notifications-modal');
+    const notificationsList = document.getElementById('notifications-list');
+    let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+
+    if (notifications.length === 0) {
+      notificationsList.innerHTML = '<p class="text-gray-500 text-center">Tidak ada notifikasi</p>';
+    } else {
+      notificationsList.innerHTML = notifications.map((notification, index) => `
+        <div class="mb-3 p-3 bg-gray-50 rounded-lg ${notification.read ? 'opacity-60' : ''}">
+          <h4 class="font-semibold text-gray-800">${notification.title}</h4>
+          <p class="text-sm text-gray-600">${notification.message}</p>
+          ${notification.url ? `<a href="${notification.url}" target="_blank" class="text-blue-500 text-sm hover:underline">Lihat Detail</a>` : ''}
+          <div class="text-xs text-gray-400 mt-1">${new Date(notification.timestamp).toLocaleString()}</div>
+        </div>
+      `).join('');
+    }
+    // Tandai semua notifikasi sebagai sudah dibaca
+    notifications = notifications.map(n => ({ ...n, read: true }));
+    localStorage.setItem('notifications', JSON.stringify(notifications));
+    updateNotificationBadge();
+    modal.classList.remove('hidden');
+  }
+
+  function closeNotificationsModal() {
+    const modal = document.getElementById('notifications-modal');
+    modal.classList.add('hidden');
+  }
+
+  // Fungsi untuk menambahkan notifikasi media digital baru
+  function addMediaDigitalNotification(title, subject, message, url) {
+    const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+    const newNotification = {
+      title: title,
+      message: message,
+      url: url,
+      timestamp: new Date().toISOString(),
+      read: false
+    };
+    // Cek apakah notifikasi sudah ada untuk menghindari duplikasi
+    const isDuplicate = notifications.some(n => n.message === newNotification.message);
+    if (!isDuplicate) {
+      notifications.unshift(newNotification);
+      localStorage.setItem('notifications', JSON.stringify(notifications));
+      updateNotificationBadge(); // Update badge setelah menambah notifikasi
+    }
+  }
+
+  // Tambahkan notifikasi media digital yang baru ditambahkan
+  const digitalMediaList = [
+    {
+      title: 'Belajar Membaca Bersama',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Membaca Bersama" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarmembaca123.my.canva.site/'
+    },
+    {
+      title: 'Belajar Abjad Menarik',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Abjad Menarik" untuk KELAS INKLUSI SLOW LEARNER DAN ADHD telah ditambahkan.',
+      url: 'https://belajar-abjad-menarik.my.canva.site/'
+    },
+    {
+      title: 'Buah Cerita Indonesia',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Buah Cerita Indonesia" untuk KELAS INKLUSI ADHD dan SLOW LEARNER telah ditambahkan.',
+      url: 'https://buah-cerita-indoe.lovable.app'
+    },
+    {
+      title: 'Color ABC Buddy',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Color ABC Buddy" untuk KELAS INKLUSI ADHD telah ditambahkan.',
+      url: 'https://color-abc-buddy.lovable.app'
+    },
+    {
+      title: 'Ayo Belajar Berhitung',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Ayo Belajar Berhitung" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://claude.ai/public/artifacts/013e79a3-a5ba-4568-b54e-0f5e85b4bab6'
+    },
+    {
+      title: 'Ayo Berhitung 1 - 10',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Ayo Berhitung 1 - 10" untuk KELAS INKLUSI AUTIS telah ditambahkan.',
+      url: 'https://berhitung1-10.my.canva.site/aplikasi-pembelajaran-matematika-menghitung-buah-apel-warna-warni-untuk-anak-inklusi'
+    },
+    {
+      title: 'Belajar Huruf Abdjad',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Huruf Abdjad" untuk KELAS INKLUSI AUTIS telah ditambahkan.',
+      url: 'https://belajar-huruf-abjad.my.canva.site/'
+    },
+    {
+      title: 'BELAJAR HURUF INTERAKTIF',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "BELAJAR HURUF INTERAKTIF" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarhurufinteraktif.my.canva.site/'
+    },
+    {
+      title: 'Hitung Ceria Anakku',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Hitung Ceria Anakku" untuk KELAS INKLUSI KESULITAN BELAJAR telah ditambahkan.',
+      url: 'https://hitung-ceria-anakku.lovable.app'
+    },
+    {
+      title: 'Mengenal Huruf',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Mengenal Huruf" untuk KELAS INKLUSI KESULITAN BELAJAR telah ditambahkan.',
+      url: 'https://profilgurupembelajaran-mengenalhuruf.my.canva.site/'
+    },
+    {
+      title: 'Pengenalan Abdjad Dengan Gambar',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Pengenalan Abdjad Dengan Gambar" untuk KELAS INKLUSI KESULITAN BELAJAR telah ditambahkan.',
+      url: 'https://hasil-kekulusansdnmunggut03.my.canva.site/aplikasi-interaktif-pengenalan-abjad-dengan-gambar-menarik'
+    },
+    {
+      title: 'Belajar Huruf Dan Warna',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Huruf Dan Warna" untuk KELAS INKLUSI KESULITAN BELAJAR telah ditambahkan.',
+      url: 'https://belajar-huruf-dan-warna.my.canva.site/'
+    },
+    {
+      title: 'Belajar Simbol Pancasila',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Simbol Pancasila" untuk KELAS INKLUSI ADHD telah ditambahkan.',
+      url: 'https://belajar-simbol-pancasila.my.canva.site/aplikasi-interaktif-mengenal-garis-dalam-seni-rupa'
+    },
+    {
+      title: 'Aplikasi Membaca Interaktif',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Aplikasi Membaca Interaktif" untuk KELAS INKLUSI KESULITAN BELAJAR telah ditambahkan.',
+      url: 'https://mediapembelajaraninteraktifabk84.my.canva.site/aplikasi-pembelajaran-interaktif-untuk-anak-inklusi'
+    },
+    {
+      title: 'EJA CERIA ANAK',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "EJA CERIA ANAK" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://eja-ceria-anak.lovable.app'
+    },
+    {
+      title: 'Penjumlahan Dan Pengurangan',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Penjumlahan Dan Pengurangan" untuk KELAS INKLUSI ADHD telah ditambahkan.',
+      url: 'https://belajarpenambahanpengurangankelas1.my.canva.site/aplikasi-pembelajaran-interaktif-untuk-anak-inklusi'
+    },
+    {
+      title: 'Belajar Membaca Menulis',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Membaca Menulis" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarmembacamenulis.my.canva.site/'
+    },
+    {
+      title: 'Color ABC Buddy',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Color ABC Buddy" untuk KELAS INKLUSI ADHD telah ditambahkan.',
+      url: 'https://preview--color-abc-buddy.lovable.app/'
+    },
+    {
+      title: 'Mencocokan Warna Dan Mengelompokkan Warna Dengan Jumlahnya.',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Mencocokan Warna Dan Mengelompokkan Warna Dengan Jumlahnya." untuk KELAS INKLUSI AUTIS telah ditambahkan.',
+      url: 'https://mengenalsuara.my.canva.site/aplikasi-matematika-mencocokkan-jumlah-dan-mengelompokkan-warna'
+    },
+    {
+      title: 'Belajar Fotosintesis',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Fotosintesis" untuk KELAS INKLUSI ADHD telah ditambahkan.',
+      url: 'https://belajar-fotosintesis-ceria.lovable.app'
+    },
+    {
+      title: 'Senyum Aksara Ceria',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Senyum Aksara Ceria" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://senyum-aksara-ceria.lovable.app/'
+    },
+    {
+      title: 'Nama Malaikat Dan Tugas',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Nama Malaikat Dan Tugas" untuk DISABILITAS INTELEKTUAL, SLOW LEARNER telah ditambahkan.',
+      url: 'https://lombakirstkipkn.my.canva.site/aplikasi-pembelajaran-anak-inklusi-nama-nama-malaikat-dan-tugasnya'
+    },
+    {
+      title: 'Belajar Membaca Bersama',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Membaca Bersama" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarmembacabersama.my.canva.site/'
+    },
+    {
+      title: 'Belajar Huruf Fokal',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Huruf Fokal" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarmembaca123.my.canva.site/aplikasi-media-pembelajaran-interaktif-huruf-vokal-untuk-anak-inklusi'
+    },
+    {
+      title: 'APLIKASI INTERAKTIF MEMBACA',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "APLIKASI INTERAKTIF MEMBACA" untuk KELAS INKLUSI SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajar-abjad-menarik.my.canva.site/aplikasi-interaktif-untuk-anak-disleksia'
+    },
+    {
+      title: 'Bahasa Isyarat',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Bahasa Isyarat" untuk TUNA RUNGU-WICARA telah ditambahkan.',
+      url: 'https://belajarbahasaisyarat.my.canva.site/'
+    },
+    {
+      title: 'Merangkai Kata',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Merangkai Kata" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://bentukbangundatar.my.canva.site/aplikasi-merangkai-kata-untuk-anak-inklusi-kelas-2-sd'
+    },
+    {
+      title: 'MENYUSUN KOSA KATA',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "MENYUSUN KOSA KATA" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://autie-words-fun.lovable.app/'
+    },
+    {
+      title: 'Negara ASEAN',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Negara ASEAN" untuk KELAS INKLUSI AUTIS telah ditambahkan.',
+      url: 'https://belajar-tulang-manusia.my.canva.site/negara-negara-asean'
+    },
+    {
+      title: 'Dunia Kata dan Huruf',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Dunia Kata dan Huruf" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://dunia-kata-dan-huruf.my.canva.site/aplikasi-pembelajaran-interaktif-untuk-anak-inklusi-kelas-1'
+    },
+    {
+      title: 'Rangka Manusia',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Rangka Manusia" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://rangkamanusia123445.my.canva.site/dagvxfr-hxm'
+    },
+    {
+      title: 'Belajar Huruf Vokal 123',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Huruf Vokal 123" untuk KELAS INKLUSI AUTIS telah ditambahkan.',
+      url: 'https://belajar-huruf-vokal-1234.my.canva.site/'
+    },
+    {
+      title: 'ANAK HEBAT 123',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "ANAK HEBAT 123" untuk ADHD HIPERAKTIF telah ditambahkan.',
+      url: 'https://anakhebat123.my.canva.site/'
+    },
+    {
+      title: 'Belajar Membedakan Huruf',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Membedakan Huruf" untuk KELAS INKLUSI AUTIS telah ditambahkan.',
+      url: 'https://belajar-membedakan-huruf.my.canva.site/'
+    },
+    {
+      title: 'Belajar Pecahan Seru',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Pecahan Seru" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajar-matematika-seru.my.canva.site/aplikasi-pembelajaran-bilangan-pecahan-untuk-slow-learner'
+    },
+    {
+      title: 'Belajar Suku Kata',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Suku Kata" untuk KELAS INKLUSI AUTIS telah ditambahkan.',
+      url: 'https://belajar-suku-kata.my.canva.site/'
+    },
+    {
+      title: 'Belajar Matematika',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Matematika" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://latihan-membaca.my.canva.site/dagvxrqzcm8'
+    },
+    {
+      title: 'Mengenal Propinsi di Pulau Jawa',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Mengenal Propinsi di Pulau Jawa" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://propinsijawa.my.canva.site/aplikasi-mengenal-provinsi-di-pulau-jawa-untuk-kelas-5-sd'
+    },
+    {
+      title: 'Belajar Menyenangkan',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Menyenangkan" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://happy-minds-match.lovable.app'
+    },
+    {
+      title: 'Belajar Perkalian',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Perkalian" untuk SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajar-perkalian-seru.my.canva.site/belajar-perkalian-tingkat-rendah-kelas-3'
+    },
+    {
+      title: 'Mencocokan Gambar',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Mencocokan Gambar" untuk KELAS INKLUSI ADHD telah ditambahkan.',
+      url: 'https://sound-snap-learn.lovable.app'
+    },
+    {
+      title: 'Huruf Hijaiyah',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Huruf Hijaiyah" untuk KELAS INKLUSI ADHD telah ditambahkan.',
+      url: 'https://aplikasi-huruf-hijaiyyah-untuk-inklusi.my.canva.site/'
+    },
+    {
+      title: 'Belajar Membaca v1',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Membaca v1" untuk KELAS INKLUSI KESULITAN BELAJAR DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarmembacav1.github.io/index.html'
+    },
+    {
+      title: 'Belajar Abjad Seru v1',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Abjad Seru v1" untuk KELAS INKLUSI ADHD DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarabjadv1.github.io/index.html'
+    },
+    {
+      title: 'Belajar Abjad Seru v2',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Abjad Seru v2" untuk KELAS INKLUSI ADHD DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarabjadv1.github.io/index.html'
+    },
+    {
+      title: 'Berhitung Dasar (Apel)',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Berhitung Dasar (Apel)" untuk KELAS INKLUSI KESULITAN BELAJAR, AUTIS DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://berhitungdasar.github.io/index.html'
+    },
+    {
+      title: 'Membaca Menulis & Permainan',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Membaca Menulis & Permainan" untuk KELAS INKLUSI ADHD DAN KESULITAN BELAJAR telah ditambahkan.',
+      url: 'https://membacamenulis.github.io'
+    },
+    {
+      title: 'Tugas Malaikat',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Tugas Malaikat" untuk KELAS INKLUSI AUTISME DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://tugasmalaikat.github.io'
+    },
+    {
+      title: 'Vokal Suku Kata',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Vokal Suku Kata" untuk KELAS INKLUSI KESULITAN BELAJAR DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://vokalsukukata.github.io'
+    },
+    {
+      title: 'Belajar Vokal v1',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Vokal v1" untuk KELAS INKLUSI KESULITAN BELAJAR DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarvokalv1.github.io'
+    },
+    {
+      title: 'Belajar Abjad Seru v3',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Belajar Abjad Seru v3" untuk KELAS INKLUSI ADHD DAN KESULITAN BELAJAR telah ditambahkan.',
+      url: 'https://belajarabjadv3.github.io'
+    },
+    {
+      title: 'Huruf dan Kata',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Huruf dan Kata" untuk KELAS INKLUSI KESULITAN BELAJAR DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://hurufdankata.github.io'
+    },
+    {
+      title: 'Nama Kerangka Manusia',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Nama Kerangka Manusia" untuk KELAS INKLUSI AUTISME DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://namakerangkav1.github.io'
+    },
+    {
+      title: 'Berhitung Dasar v2',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Berhitung Dasar v2" untuk KELAS INKLUSI KESULITAN BELAJAR DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://belajarberhitungdasarv2.github.io'
+    },
+    {
+      title: 'Pecahan Sederhana',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Pecahan Sederhana" untuk KELAS INKLUSI KESULITAN BELAJAR DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://bilanganpecahansederhana.github.io'
+    },
+    {
+      title: 'Mengenal 38 Provinsi',
+      subject: 'KELAS INKLUSI',
+      message: 'Media digital "Mengenal 38 Provinsi" untuk KELAS INKLUSI AUTISME, ADHD, DAN SLOW LEARNER telah ditambahkan.',
+      url: 'https://mengenalprovinsi.github.io'
+    }
+  ];
+
+  digitalMediaList.forEach(media => {
+    addMediaDigitalNotification(media.title, media.subject, media.message, media.url);
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    updateNotificationBadge();
+    var btnNotif = document.getElementById('btn-notifications');
+    if (btnNotif) {
+      btnNotif.onclick = openNotificationsModal;
+    }
+  });
+  document.getElementById('notifications-modal').addEventListener('click', function (e) {
+    if (e.target === this) {
+      closeNotificationsModal();
+    }
+  });
+
+  // Update username on dashboard
+  document.addEventListener('DOMContentLoaded', function () {
+    const usernameDisplay = document.getElementById('username-display');
+    if (usernameDisplay) {
+      const firstName = localStorage.getItem('user_nama_depan');
+      const lastName = localStorage.getItem('user_nama_belakang');
+      let fullName = '';
+
+      if (firstName && lastName) {
+        fullName = firstName + ' ' + lastName;
+      } else if (firstName) {
+        fullName = firstName;
+      } else if (lastName) {
+        fullName = lastName;
+      } else {
+        fullName = 'Pengguna'; // Default if no name found
+      }
+      usernameDisplay.textContent = fullName + '!';
+    }
+  });
+
+</script>

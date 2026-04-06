@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Digital - Rumah SiLebah EDU</title>
+  <meta name="description" content="Semua aplikasi media digital pembelajaran interaktif dari SiLebah EDU — bisa dicari dan diakses langsung dalam satu halaman.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style type="text/tailwindcss">
+    html { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { min-height: 100vh; }
+    .card-app {
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s ease;
+    }
+    .card-app:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.25);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    /* Filter chip */
+    .chip { transition: all 0.2s ease; }
+    .chip.active { background: #4f46e5; color: white; border-color: #4f46e5; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white min-h-screen">
+
+  <!-- Header Fixed -->
+  <header class="sticky top-0 z-30 bg-white/10 backdrop-blur-xl border-b border-white/10 shadow-lg" style="height:56px;">
+    <div class="flex items-center gap-3 h-full px-4 max-w-screen-xl mx-auto">
+      <button onclick="window.location.href='index.html'" class="rounded-full p-2 hover:bg-white/20 transition-colors flex-shrink-0" title="Kembali ke Dashboard">
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </button>
+      <div class="flex items-center gap-2 flex-1 min-w-0">
+        <span class="material-symbols-outlined text-indigo-300 text-xl">smart_display</span>
+        <h1 class="font-bold text-base md:text-lg truncate">Media Digital — SiLebah EDU</h1>
+      </div>
+      <span id="total-count" class="text-xs text-white/60 flex-shrink-0 hidden sm:block"></span>
+    </div>
+  </header>
+
+  <!-- Search Bar (Sticky below header) -->
+  <div class="sticky z-20 bg-slate-900/80 backdrop-blur-lg border-b border-white/10 px-4 py-3" style="top:56px;">
+    <div class="max-w-screen-xl mx-auto flex flex-col gap-2">
+      <!-- Input Search -->
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-indigo-400 text-xl">search</span>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Cari nama aplikasi, mapel, tag..."
+          oninput="filterApps()"
+          class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-white/40 text-sm font-medium focus:outline-none focus:border-indigo-400 focus:bg-white/15 transition-all"
+        />
+        <button onclick="clearSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <!-- Filter Chips -->
+      <div class="flex gap-2 overflow-x-auto pb-1 hide-scrollbar" id="filter-chips" style="-ms-overflow-style:none; scrollbar-width:none;">
+        <button class="chip active flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-indigo-400 bg-indigo-600 text-white" data-filter="semua" onclick="setFilter(this, 'semua')">Semua</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="Fase A" onclick="setFilter(this, 'Fase A')">Fase A (1 - 2)</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="Fase B" onclick="setFilter(this, 'Fase B')">Fase B (3 - 4)</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="Fase C" onclick="setFilter(this, 'Fase C')">Fase C (5 - 6)</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="Bahasa" onclick="setFilter(this, 'Bahasa')">Bahasa Indonesia</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="IPAS" onclick="setFilter(this, 'IPAS')">IPAS / Sains</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="Matematika" onclick="setFilter(this, 'Matematika')">Matematika</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="PPKn" onclick="setFilter(this, 'PPKn')">PPKn</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="Inklusi" onclick="setFilter(this, 'Inklusi')">Inklusi</button>
+        <button class="chip flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white/80" data-filter="Informatika" onclick="setFilter(this, 'Informatika')">Informatika</button>
+      </div>
+      <!-- Search count -->
+      <p id="search-count" class="text-xs text-indigo-300 font-semibold hidden"></p>
+    </div>
+  </div>
+
+  <!-- Grid Kartu App -->
+  <main class="max-w-screen-xl mx-auto px-4 py-5 pb-16">
+    <!-- Not found state -->
+    <div id="not-found" class="hidden flex flex-col items-center justify-center py-24 text-center">
+      <span class="material-symbols-outlined text-7xl text-white/20 mb-4">search_off</span>
+      <p class="text-white/60 font-bold text-xl">Aplikasi tidak ditemukan</p>
+      <p class="text-white/40 text-sm mt-1">Coba kata kunci lain atau ubah filter</p>
+    </div>
+    <div id="app-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+      <!-- Diisi oleh JavaScript -->
+    </div>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-[9999] hidden">
+    <div class="flex flex-col items-center bg-white rounded-2xl p-8 shadow-2xl">
+      <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+        <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+        <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+      </svg>
+      <p class="mt-3 text-base font-extrabold text-blue-600">Membuka aplikasi...</p>
+      <p class="text-xs text-gray-400 mt-1 animate-pulse">Mohon tunggu sebentar</p>
+    </div>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="media-digital.js"></script>
+  <script>
+    // ======= STATE =======
+    let activeFilter = 'semua';
+    let searchQuery = '';
+
+    // ======= RENDER KARTU =======
+    function renderCards() {
+      const grid = document.getElementById('app-grid');
+      const notFound = document.getElementById('not-found');
+      const searchCount = document.getElementById('search-count');
+      const q = searchQuery.toLowerCase().trim();
+
+      const filtered = allDigitalMediaList.filter(app => {
+        const matchFilter = activeFilter === 'semua' || (app.subject || '').toLowerCase().includes(activeFilter.toLowerCase()) || (app.tag || '').toLowerCase().includes(activeFilter.toLowerCase());
+        if (!matchFilter) return false;
+        if (!q) return true;
+        return (
+          (app.title || '').toLowerCase().includes(q) ||
+          (app.subject || '').toLowerCase().includes(q) ||
+          (app.message || '').toLowerCase().includes(q) ||
+          (app.tag || '').toLowerCase().includes(q)
+        );
+      });
+
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        notFound.classList.remove('hidden');
+        searchCount.classList.add('hidden');
+      } else {
+        notFound.classList.add('hidden');
+        filtered.forEach(app => {
+          const card = document.createElement('div');
+          card.className = `card-app relative rounded-xl overflow-hidden cursor-pointer bg-gradient-to-br ${app.bgColor || 'from-indigo-500 to-purple-600'} shadow-lg`;
+          card.onclick = () => openApp(app.url, app.title);
+          card.innerHTML = `
+            <div class="p-3 sm:p-4 text-white min-h-[120px] flex flex-col justify-between">
+              <div>
+                <span class="material-symbols-outlined text-3xl sm:text-4xl mb-1 block opacity-90">${app.icon || 'apps'}</span>
+                <h3 class="font-bold text-xs sm:text-sm leading-tight">${app.title}</h3>
+              </div>
+              <p class="text-[10px] sm:text-xs opacity-80 mt-1 line-clamp-2">${app.message || ''}</p>
+            </div>
+            <div class="bg-black/20 px-3 py-1.5 flex items-center justify-between gap-1">
+              <span class="text-[9px] sm:text-[10px] text-white/80 font-medium truncate">${app.subject || ''}</span>
+              ${app.tag ? `<span class="flex-shrink-0 bg-white/25 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">${app.tag}</span>` : ''}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        if (q || activeFilter !== 'semua') {
+          searchCount.textContent = `Menampilkan ${filtered.length} dari ${allDigitalMediaList.length} aplikasi`;
+          searchCount.classList.remove('hidden');
+        } else {
+          searchCount.classList.add('hidden');
+        }
+      }
+
+      // Update total count in header
+      document.getElementById('total-count').textContent = `${allDigitalMediaList.length} aplikasi tersedia`;
+      document.getElementById('total-count').classList.remove('hidden');
+    }
+
+    // ======= FILTER & SEARCH =======
+    function filterApps() {
+      searchQuery = document.getElementById('search-input').value;
+      renderCards();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchQuery = '';
+      renderCards();
+    }
+
+    function setFilter(btn, filter) {
+      activeFilter = filter;
+      // Update chip UI
+      document.querySelectorAll('.chip').forEach(c => {
+        c.classList.remove('active', 'bg-indigo-600', 'border-indigo-400');
+        c.classList.add('bg-white/10', 'border-white/30', 'text-white/80');
+      });
+      btn.classList.add('active', 'bg-indigo-600', 'border-indigo-400');
+      btn.classList.remove('bg-white/10', 'border-white/30', 'text-white/80');
+      renderCards();
+    }
+
+    // ======= BUKA APP =======
+    function openApp(url, title) {
+      if (!url) return;
+      
+      // Log riwayat aktivitas
+      if (typeof addActivity === 'function') {
+        addActivity('Media Digital', `Membuka Media: ${title}`, 5, url);
+      }
+
+      document.getElementById('loading-overlay').classList.remove('hidden');
+      setTimeout(() => {
+        window.open(url, '_blank');
+        document.getElementById('loading-overlay').classList.add('hidden');
+      }, 700);
+    }
+
+    // ======= KEYBOARD SHORTCUT =======
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') clearSearch();
+    });
+
+    // ======= INIT =======
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital ADHD - Inklusi</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; }
+    .subject-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .subject-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.22); }
+    .app-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .app-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,0.15); }
+    .view-enter { animation: fadeSlideIn 0.3s ease forwards; }
+    @keyframes fadeSlideIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+</head>
+<body class="bg-purple-500">
+  <div class="max-w-screen-xl mx-auto min-h-screen flex flex-col bg-purple-500">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 flex items-center gap-3 bg-white/60 px-4 py-3 backdrop-blur-md shadow-sm">
+      <button onclick="handleBack()" class="rounded-full p-2 hover:bg-purple-100 transition-colors flex-shrink-0">
+        <span class="material-symbols-outlined text-2xl text-gray-700">arrow_back</span>
+      </button>
+      <div class="min-w-0">
+        <h1 id="page-title" class="text-base md:text-lg font-extrabold text-gray-800 leading-tight truncate">Media Digital ADHD - Inklusi</h1>
+        <p id="page-subtitle" class="text-xs text-purple-600 font-semibold mt-0.5">Pilih kategori belajar</p>
+      </div>
+    </header>
+
+    <!-- MAIN VIEW -->
+    <div id="main-view" class="flex-1 p-4 md:p-6">
+      <!-- Welcome Banner -->
+      <div class="mb-5 bg-white/20 backdrop-blur-md rounded-2xl p-5 text-white">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 flex-shrink-0 drop-shadow-lg">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <ellipse cx="50" cy="55" rx="35" ry="30" fill="#f97316"/>
+              <ellipse cx="30" cy="45" rx="18" ry="22" fill="#fb923c"/>
+              <ellipse cx="70" cy="45" rx="18" ry="22" fill="#fb923c"/>
+              <ellipse cx="50" cy="30" rx="22" ry="20" fill="#fdba74"/>
+              <polygon points="55,15 44,42 52,42 41,65 62,35 53,35" fill="#fef08a" stroke="#fbbf24" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold">Selamat Datang! ⚡</h2>
+            <p class="text-sm text-white/80">Media belajar aktif & interaktif untuk siswa ADHD</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips ADHD -->
+      <div class="mb-4 bg-white/15 rounded-2xl p-4 text-white text-xs space-y-1.5">
+        <p class="font-extrabold text-sm mb-2">💡 Tips Penggunaan untuk Anak ADHD</p>
+        <p>⏱ Gunakan <strong>10–15 menit per sesi</strong>, lalu istirahat</p>
+        <p>🎯 Mulai dari kategori <strong>"Fokus & Konsentrasi"</strong> dulu</p>
+        <p>🏆 Berikan <strong>pujian langsung</strong> setelah selesai setiap aplikasi</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4" id="subject-grid"></div>
+    </div>
+
+    <!-- DETAIL VIEW -->
+    <div id="detail-view" class="flex-1 p-4 md:p-6 hidden">
+      <div id="subject-banner" class="mb-5 rounded-2xl p-5 text-white"></div>
+      <div id="adhd-tip" class="mb-4 hidden"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="apps-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white/80 backdrop-blur-sm z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <svg width="90" height="90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#a855f7"/><rect x="30" y="60" width="40" height="20" rx="8" fill="#9333ea"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/><circle cx="43" cy="45" r="5" fill="#a855f7"/>
+        <circle cx="57" cy="45" r="5" fill="#a855f7"/><rect x="45" y="55" width="10" height="4" rx="2" fill="#a855f7"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#9333ea"/><rect x="22" y="40" width="6" height="16" rx="3" fill="#9333ea"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#9333ea"/>
+      </svg>
+      <p class="mt-4 text-lg font-extrabold text-purple-600">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat, mohon tunggu...</p>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // DATA — Khusus ADHD
+    // wajib: true   → badge WAJIB ADA (merah)
+    // recommended: true → badge DIREKOMENDASIKAN (hijau)
+    // ============================================================
+    const subjects = [
+      {
+        id: 1,
+        title: "Fokus & Konsentrasi",
+        subtitle: "WAJIB ADA",
+        focus: "Melatih attention span yang pendek secara bertahap",
+        icon: "center_focus_strong",
+        gradient: "from-yellow-400 to-amber-500",
+        color: "yellow",
+        tip: "⏱ Mulai dari sini! Gunakan 10 menit pertama untuk kategori ini sebelum pindah ke aktivitas lain.",
+        tipColor: "bg-yellow-50 border-yellow-200 text-yellow-800",
+        apps: [
+          { name: "CERIAKU", cat: "Fokus", sub: "Game Interaktif", desc: "Game interaktif untuk melatih attention span. Cocok sebagai pembuka sesi belajar ADHD.", url: "https://ceriaku.netlify.app", icon: "sentiment_satisfied_alt", grad: "from-yellow-400 to-orange-500", badge: "bg-orange-500", wajib: true },
+          { name: "MEMORI ANAK", cat: "Daya Ingat", sub: "Kognitif Visual", desc: "Latihan daya ingat visual jangka pendek. Melatih konsentrasi dalam waktu singkat.", url: "https://memorianak.netlify.app", icon: "psychology", grad: "from-purple-400 to-fuchsia-500", badge: "bg-fuchsia-500", wajib: true },
+          { name: "ANGKA PINTAR", cat: "Fokus Berurutan", sub: "Matematika Dasar", desc: "Mengurutkan angka melatih fokus berurutan dan ketelitian. Sangat cocok untuk ADHD.", url: "https://wampiurutkangka.netlify.app", icon: "format_list_numbered", grad: "from-orange-400 to-amber-500", badge: "bg-amber-500", wajib: true },
+        ]
+      },
+      {
+        id: 2,
+        title: "Belajar Sambil Bermain",
+        subtitle: "Interaktif & Problem Solving",
+        focus: "Aktivitas langkah demi langkah agar anak tidak bosan",
+        icon: "sports_esports",
+        gradient: "from-green-400 to-emerald-600",
+        color: "green",
+        tip: "🎮 Kategori ini cocok setelah sesi fokus. Ada unsur permainan yang menjaga energi anak tetap terarah.",
+        tipColor: "bg-green-50 border-green-200 text-green-800",
+        apps: [
+          { name: "CODING SEDERHANA V2", cat: "Logika", sub: "Informatika / Problem Solving", desc: "Melatih logika dengan aktivitas langkah demi langkah. Ada unsur problem solving yang menarik untuk ADHD.", url: "https://codingsederhanav2.github.io/index.html", icon: "terminal", grad: "from-blue-400 to-cyan-500", badge: "bg-cyan-500", recommended: true },
+          { name: "BERHITUNG DASAR (APEL)", cat: "Numerasi", sub: "Matematika Visual", desc: "Visual konkret + interaktif. Anak tidak bosan karena ada objek nyata yang bisa dipegang secara visual.", url: "https://berhitungdasar.github.io/index.html", icon: "calculate", grad: "from-red-400 to-pink-500", badge: "bg-pink-500", recommended: true },
+          { name: "BELANG BERHITUNG", cat: "Numerasi", sub: "Matematika Dasar", desc: "Aktivitas numerasi berbasis interaksi yang menjaga keterlibatan anak ADHD.", url: "https://belangberhitung.netlify.app", icon: "calculate", grad: "from-green-400 to-emerald-500", badge: "bg-emerald-500", recommended: true },
+        ]
+      },
+      {
+        id: 3,
+        title: "Multisensori",
+        subtitle: "SANGAT DIREKOMENDASIKAN",
+        focus: "Audio + visual menjaga perhatian anak ADHD lebih lama",
+        icon: "hearing",
+        gradient: "from-blue-400 to-indigo-600",
+        color: "blue",
+        tip: "🔊 Gunakan headset/speaker untuk pengalaman multisensori terbaik. Audio + visual = perhatian lebih tahan lama!",
+        tipColor: "bg-blue-50 border-blue-200 text-blue-800",
+        apps: [
+          { name: "BELAJAR HURUF DASAR", cat: "Multisensori", sub: "Bahasa Indonesia", desc: "Audio + visual menjaga perhatian anak ADHD. Stimulus ganda membantu otak tetap aktif.", url: "https://belajarhurufv1.github.io/index.html", icon: "record_voice_over", grad: "from-green-400 to-emerald-500", badge: "bg-emerald-500", recommended: true },
+          { name: "BELAJAR ABJAD", cat: "Literasi", sub: "Bahasa Indonesia", desc: "Visual menarik + suara membantu mempertahankan fokus. Singkat dan langsung ke poin.", url: "https://belajarabjad.netlify.app", icon: "sort_by_alpha", grad: "from-yellow-400 to-orange-500", badge: "bg-orange-500" },
+          { name: "BELAJAR ABJAD V4", cat: "Abjad Interaktif", sub: "Bahasa Indonesia", desc: "Visual atraktif + suara tinggi. Stimulasi visual kuat membantu anak ADHD tetap terlibat.", url: "https://belajarabjadv4.github.io", icon: "sort_by_alpha", grad: "from-orange-400 to-red-500", badge: "bg-red-500" },
+          { name: "HURUF WARNA", cat: "Kognitif Visual", sub: "Bahasa Indonesia", desc: "Warna membantu fokus otak ADHD. Pelabelan warna mempercepat asosiasi memori visual.", url: "https://hurufwarna.github.io", icon: "palette", grad: "from-emerald-400 to-teal-500", badge: "bg-teal-500", recommended: true },
+        ]
+      },
+      {
+        id: 4,
+        title: "Aktivitas Motorik",
+        subtitle: "Menyalurkan Energi ADHD",
+        focus: "Gerakan fisik membantu anak ADHD mengarahkan energinya",
+        icon: "draw",
+        gradient: "from-violet-500 to-purple-600",
+        color: "purple",
+        tip: "✋ Kegiatan motorik membantu menyalurkan energi berlebih. Lakukan setelah duduk terlalu lama.",
+        tipColor: "bg-violet-50 border-violet-200 text-violet-800",
+        apps: [
+          { name: "WAMPI MENEBALI", cat: "Motorik Halus", sub: "Pra Menulis", desc: "Melatih motorik halus sambil fokus. Aktivitas tangan membantu menenangkan anak ADHD.", url: "https://wampimenebali.netlify.app", icon: "draw", grad: "from-teal-400 to-emerald-500", badge: "bg-emerald-500" },
+          { name: "MENGGAMBAR MENULIS", cat: "Motorik Halus", sub: "Seni & Kreativitas", desc: "Menyalurkan energi anak ADHD melalui aktivitas menggambar dan menulis yang bebas.", url: "#", icon: "brush", grad: "from-pink-400 to-rose-500", badge: "bg-rose-500" },
+          { name: "BELAJAR MENULIS & MEMBACA", cat: "Kombinasi", sub: "Kognitif + Motorik", desc: "Kombinasi gerak + kognitif. Dua aktivitas sekaligus cocok untuk anak yang butuh variasi.", url: "#", icon: "gesture", grad: "from-purple-400 to-fuchsia-500", badge: "bg-fuchsia-500" },
+        ]
+      },
+      {
+        id: 5,
+        title: "Literasi Ringan",
+        subtitle: "Tidak Membosankan",
+        focus: "Konten singkat & menantang agar anak tidak jenuh",
+        icon: "menu_book",
+        gradient: "from-orange-400 to-red-500",
+        color: "orange",
+        tip: "📖 Gunakan kategori ini di akhir sesi sebagai penutup. Durasi singkat, tantangan ringan.",
+        tipColor: "bg-orange-50 border-orange-200 text-orange-800",
+        apps: [
+          { name: "TTS ROBOT WAMPI", cat: "Teka-teki", sub: "Akomodasi Belajar", desc: "Teka-teki silang yang menantang dan tidak monoton. Cocok untuk anak ADHD yang butuh tantangan.", url: "https://ttsrobotwampi.netlify.app", icon: "grid_on", grad: "from-indigo-400 to-blue-500", badge: "bg-blue-500" },
+          { name: "BUKU DIGITAL INTERAKTIF", cat: "Literasi", sub: "Bahasa Indonesia Inklusi", desc: "Ada suara dan visual → tidak cepat bosan. Konten singkat yang bisa diulang sesuka hati.", url: "https://moniktesis.github.io/index.html", icon: "record_voice_over", grad: "from-blue-400 to-indigo-500", badge: "bg-indigo-500" },
+        ]
+      },
+    ];
+
+    let currentView = 'main';
+
+    // ============================================================
+    // RENDER MAIN
+    // ============================================================
+    function renderMain() {
+      document.getElementById('subject-grid').innerHTML = subjects.map((s, i) => `
+        <div onclick="showSubject(${i})"
+          class="subject-card cursor-pointer rounded-2xl bg-gradient-to-br ${s.gradient} p-4 shadow-lg ring-2 ring-white/30 flex flex-col justify-between min-h-[155px] select-none">
+          <div>
+            <div class="w-11 h-11 bg-white/25 rounded-xl flex items-center justify-center mb-3">
+              <span class="material-symbols-outlined text-2xl text-white">${s.icon}</span>
+            </div>
+            <p class="text-white/70 text-[10px] font-semibold uppercase tracking-wider mb-1">${s.id}. ${s.subtitle}</p>
+            <h3 class="text-white font-extrabold text-sm leading-snug">${s.title}</h3>
+          </div>
+          <div class="flex items-center justify-between mt-3">
+            <span class="bg-black/20 text-white text-[10px] px-2 py-0.5 rounded-full font-semibold">${s.apps.length} App</span>
+            <span class="material-symbols-outlined text-white/80 text-lg">chevron_right</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ============================================================
+    // SHOW SUBJECT DETAIL
+    // ============================================================
+    function showSubject(index) {
+      const s = subjects[index];
+      currentView = 'detail';
+
+      document.getElementById('page-title').textContent = s.title + ' — ADHD';
+      document.getElementById('page-subtitle').textContent = s.focus;
+
+      document.getElementById('subject-banner').className = `mb-5 rounded-2xl p-5 text-white bg-gradient-to-br ${s.gradient} shadow-lg`;
+      document.getElementById('subject-banner').innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 bg-white/25 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-4xl text-white">${s.icon}</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-extrabold">${s.title}</h2>
+            <p class="text-white/80 text-sm">${s.subtitle} &bull; ${s.apps.length} Aplikasi</p>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-white/80 bg-black/15 rounded-xl px-3 py-2 inline-block">${s.focus}</p>`;
+
+      // Tip box
+      const tipEl = document.getElementById('adhd-tip');
+      if (s.tip) {
+        tipEl.className = `mb-4 border rounded-2xl px-4 py-3 text-xs font-semibold ${s.tipColor}`;
+        tipEl.textContent = s.tip;
+        tipEl.classList.remove('hidden');
+      } else {
+        tipEl.classList.add('hidden');
+      }
+
+      document.getElementById('apps-grid').innerHTML = s.apps.map(app => {
+        const wajibBadge = app.wajib
+          ? `<div class="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">🎯 WAJIB</div>`
+          : '';
+        const recBadge = app.recommended
+          ? `<div class="absolute top-2 left-2 bg-green-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">✅ Direkomendasikan</div>`
+          : '';
+        return `
+          <div onclick="openMediaWithLoading('${app.url}')"
+            class="app-card cursor-pointer flex flex-col rounded-2xl overflow-hidden bg-white shadow-md border-2 border-transparent hover:border-purple-300 select-none">
+            <div class="relative">
+              <div class="aspect-video bg-gradient-to-br ${app.grad} flex items-center justify-center">
+                <span class="material-symbols-outlined text-6xl text-white drop-shadow-lg">${app.icon}</span>
+              </div>
+              ${wajibBadge}${recBadge}
+              <span class="absolute top-2 right-2 ${app.badge} text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${app.cat}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <h3 class="font-extrabold text-gray-800 text-sm leading-tight mb-1">${app.name}</h3>
+              <p class="text-xs text-gray-500 mb-2">${app.sub}</p>
+              <p class="text-[11px] text-gray-400 flex-1">${app.desc}</p>
+              <div class="flex items-center gap-1.5 mt-3 pt-3 border-t border-gray-100 text-purple-600">
+                <span class="material-symbols-outlined text-base">open_in_new</span>
+                <span class="text-xs font-bold">Buka Aplikasi</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('main-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('hidden');
+      document.getElementById('detail-view').classList.add('view-enter');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================================
+    // BACK TO MAIN
+    // ============================================================
+    function showMain() {
+      currentView = 'main';
+      document.getElementById('page-title').textContent = 'Media Digital ADHD - Inklusi';
+      document.getElementById('page-subtitle').textContent = 'Pilih kategori belajar';
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('main-view').classList.remove('hidden');
+      document.getElementById('main-view').classList.add('view-enter');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleBack() {
+      if (currentView === 'detail') showMain();
+      else redirectWithLoading('pilih-mapel-inklusi.html');
+    }
+
+    // ============================================================
+    // LOADING & MEDIA
+    // ============================================================
+    function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+    window.addEventListener('pageshow', hideLoading);
+    window.addEventListener('popstate', hideLoading);
+
+    function redirectWithLoading(url) { showLoading(); window.location.href = url; }
+
+    function openMediaWithLoading(url) {
+      if (!url || url === '#') return;
+      showLoading();
+      try {
+        const h1 = document.querySelector('h1');
+        const phase = h1 ? h1.innerText : document.title;
+        const hist = JSON.parse(localStorage.getItem('activity_history')) || [];
+        const ts = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        hist.unshift({ timestamp: ts, type: 'media_digital', description: `Membuka Media (${phase})`, xp: 5 });
+        if (hist.length > 10) hist.pop();
+        localStorage.setItem('activity_history', JSON.stringify(hist));
+      } catch(e) {}
+      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+    }
+
+    renderMain();
+  </script>
+</body>
+</html>

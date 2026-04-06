@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>About Me</title>
+	<link href="https://fonts.googleapis.com" rel="preconnect"/>
+	<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+	<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+	<style type="text/tailwindcss">
+		html { font-family: 'Plus Jakarta Sans', sans-serif; }
+	</style>
+</head>
+<body class="bg-gradient-to-b from-blue-900 to-blue-800 min-h-screen flex flex-col">
+	<header class="sticky top-0 z-10 bg-white/80 backdrop-blur-sm border-b">
+		<div class="flex items-center p-4 max-w-screen-xl mx-auto">
+			<button class="rounded-full p-2 hover:bg-gray-100" onclick="redirectWithLoading('profil.html')">
+				<span class="material-symbols-outlined text-2xl">arrow_back</span>
+			</button>
+			<h1 class="text-gray-900 text-xl font-extrabold flex-1 text-center">About Me</h1>
+			<div class="w-10"></div>
+		</div>
+	</header>
+	<main class="flex-grow p-6 md:p-8 max-w-screen-lg mx-auto">
+		<!-- Banner agar konsisten dengan Tentang Me -->
+		<section class="bg-gradient-to-br from-purple-400 to-indigo-500 text-white rounded-2xl shadow-lg p-6 mb-4">
+			<div class="flex items-start gap-3">
+				<span class="material-symbols-outlined text-3xl">person</span>
+				<div>
+					<h2 class="text-xl font-extrabold">About Me</h2>
+					<p class="text-sm opacity-90">Kontak dan Informasi</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-white rounded-2xl shadow-md p-8 space-y-4">
+			<h2 class="text-xl font-bold text-gray-900">Kontak Kami</h2>
+			<p class="text-gray-800 text-sm"><span class="font-semibold">Created by:</span> Fudak Winduko</p>
+			<p class="text-gray-800 text-sm">
+				<span class="font-semibold">Nomor WhatsApp:</span>
+				<a class="text-blue-300 hover:text-blue-500 hover:underline" href="https://api.whatsapp.com/send/?phone=6282142107586&text=Asalamualaikum%20Saya%20Adalah%20Pengguna%20Rumah%20Robot%20Wampi%20Ingin%20mengirimkan%20kritik%20dan%20saran&type=phone_number&app_absent=0" target="_blank" rel="noopener">0821 4210 7586</a>
+			</p>
+			<p class="text-gray-800 text-sm"><span class="font-semibold">Email:</span> fudakwinduko93@guru.sd.belajar.id</p>
+
+			<div class="pt-4">
+				<h3 class="text-sm font-semibold text-gray-900 mb-2">Media Sosial</h3>
+				<div class="flex flex-wrap gap-3">
+					<a href="https://instagram.com/kata_windu" target="_blank" rel="noopener" class="inline-flex items-center justify-center size-11 rounded-full bg-gradient-to-br from-pink-500 to-yellow-500 shadow hover:opacity-90 active:scale-95 transition" aria-label="Instagram">
+						<img src="https://cdn.simpleicons.org/instagram/ffffff" alt="Instagram" class="h-5 w-5"/>
+					</a>
+					<a href="https://facebook.com/winduka" target="_blank" rel="noopener" class="inline-flex items-center justify-center size-11 rounded-full bg-[#1877F2] shadow hover:opacity-90 active:scale-95 transition" aria-label="Facebook">
+						<img src="https://cdn.simpleicons.org/facebook/ffffff" alt="Facebook" class="h-5 w-5"/>
+					</a>
+					<a href="https://tiktok.com/@winduka" target="_blank" rel="noopener" class="inline-flex items-center justify-center size-11 rounded-full bg-black shadow hover:opacity-90 active:scale-95 transition" aria-label="TikTok">
+						<img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok" class="h-5 w-5"/>
+					</a>
+					<a href="https://www.youtube.com/SDNNGADIREJO03?sub_confirmation=1" target="_blank" rel="noopener" class="inline-flex items-center justify-center size-11 rounded-full bg-[#FF0000] shadow hover:opacity-90 active:scale-95 transition" aria-label="YouTube">
+						<img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube" class="h-5 w-5"/>
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Overlay Loading -->
+	<div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+		<div class="flex flex-col items-center">
+			<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+				<circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+				<rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+				<rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+				<circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+				<circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+				<rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+				<rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+				<rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+				<rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+			</svg>
+			<p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+			<p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+		</div>
+	</div>
+
+	<script>
+		function showLoading(){ document.getElementById('loading-overlay').classList.remove('hidden'); }
+		function hideLoading(){ document.getElementById('loading-overlay').classList.add('hidden'); }
+		window.addEventListener('pageshow', function() { hideLoading(); });
+		window.addEventListener('popstate', function() { hideLoading(); });
+		function redirectWithLoading(url){ showLoading(); window.location.href = url; }
+	</script>
+</body>
+</html> 

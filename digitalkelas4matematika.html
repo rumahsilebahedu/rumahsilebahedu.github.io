@@ -1,0 +1,388 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital Matematika - Fase A (Kelas 1 Dan Kelas 2)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    html { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-orange-400 via-red-400 to-pink-500">
+  <div class="flex-grow max-w-screen-xl mx-auto min-h-full bg-gradient-to-br from-orange-400 via-red-400 to-pink-500">
+    <!-- Header tetap, tinggi TIDAK berubah -->
+    <header class="sticky top-0 z-20 bg-white/50 px-4 py-2 backdrop-blur-sm" style="height:52px; overflow:visible;">
+      <div class="flex items-center justify-between gap-2 h-full">
+        <button class="rounded-full p-2 hover:bg-gray-100 flex-shrink-0" onclick="redirectWithLoading('pilih-mapel-fasea.html')">
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h1 class="text-base md:text-xl font-bold text-gray-800 flex-1 truncate">Media Digital Matematika - Fase A (Kelas 1 Dan Kelas 2)</h1>
+        <button onclick="toggleSearch()" class="rounded-full p-2 hover:bg-orange-100 transition-colors flex-shrink-0" title="Cari aplikasi">
+          <span class="material-symbols-outlined text-2xl text-orange-600">search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div id="search-bar" class="hidden sticky z-10 bg-white/80 backdrop-blur-md border-b border-orange-100 shadow-md px-4 py-2" style="top:52px;">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-orange-400 text-xl">search</span>
+        <input id="search-input" type="text" placeholder="Cari nama atau topik matematika..."
+          oninput="filterKartu(this.value)"
+          class="w-full pl-10 pr-10 py-2 rounded-xl border-2 border-orange-200 bg-white text-sm font-medium focus:outline-none focus:border-orange-500 transition-colors shadow-sm"/>
+        <button onclick="clearSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <p id="search-count" class="text-xs text-orange-500 font-semibold mt-1 ml-1 hidden"></p>
+    </div>
+    <div class="p-6">
+      <div id="not-found" class="hidden mb-6 text-center py-12">
+        <span class="material-symbols-outlined text-5xl text-white/60">search_off</span>
+        <p class="text-white font-bold text-lg mt-2">Aplikasi tidak ditemukan</p>
+        <p class="text-white/70 text-sm">Coba kata kunci lain</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="kartu-grid">
+
+        <!-- ===== FASE A ===== -->
+        <!-- Matematika Kelas 1 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Matematika Kelas 1" data-desc="matematika kelas 1 fase a" onclick="openMediaWithLoading('https://matematikakls1.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">calculate</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MATEMATIKA KELAS 1</h3>
+            <p class="text-sm text-gray-600 mb-3">Fase A</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif Matematika untuk Kelas 1 SD.</p>
+          </div>
+        </div>
+
+        <!-- Matematika Kelas 2 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Matematika Kelas 2" data-desc="matematika kelas 2 fase a" onclick="openMediaWithLoading('https://matematikakls2.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">calculate</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-pink-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 2</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MATEMATIKA KELAS 2</h3>
+            <p class="text-sm text-gray-600 mb-3">Fase A</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif Matematika untuk Kelas 2 SD.</p>
+          </div>
+        </div>
+
+        <!-- PECAHAN -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Pecahan Konsep Bilangan" data-desc="pecahan bilangan konsep interaktif" onclick="openMediaWithLoading('https://ariesanggoro84.github.io/index.html')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">calculate</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PECAHAN</h3>
+            <p class="text-sm text-gray-600 mb-3">Belajar konsep pecahan dengan cara yang menyenangkan!</p>
+          </div>
+        </div>
+
+        <!-- Operasi Hitung -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Operasi Hitung Penjumlahan Pengurangan" data-desc="operasi hitung dasar penjumlahan pengurangan" onclick="openMediaWithLoading('https://example.com/operasi-hitung')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">functions</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-cyan-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Operasi Hitung</h3>
+            <p class="text-sm text-gray-600 mb-3">Latihan operasi hitung dasar yang interaktif.</p>
+          </div>
+        </div>
+
+        <!-- Geometri -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Geometri Bangun Datar" data-desc="geometri bangun datar bentuk" onclick="openMediaWithLoading('https://example.com/geometri')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">shapes</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-teal-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Geometri</h3>
+            <p class="text-sm text-gray-600 mb-3">Mengenal bentuk dan bangun datar.</p>
+          </div>
+        </div>
+
+        <!-- Pengukuran -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Pengukuran Panjang Berat Waktu" data-desc="pengukuran panjang berat waktu" onclick="openMediaWithLoading('https://example.com/pengukuran')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">straighten</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Pengukuran</h3>
+            <p class="text-sm text-gray-600 mb-3">Belajar mengukur panjang, berat, dan waktu.</p>
+          </div>
+        </div>
+
+        <!-- Statistika -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Statistika Data" data-desc="statistika mengolah menyajikan data" onclick="openMediaWithLoading('https://example.com/statistika')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">bar_chart</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-rose-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Statistika</h3>
+            <p class="text-sm text-gray-600 mb-3">Mengolah dan menyajikan data.</p>
+          </div>
+        </div>
+
+        <!-- Pola Bilangan -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Pola Bilangan" data-desc="pola bilangan mengenal melanjutkan" onclick="openMediaWithLoading('https://example.com/pola-bilangan')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">pattern</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-purple-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Pola Bilangan</h3>
+            <p class="text-sm text-gray-600 mb-3">Mengenal dan melanjutkan pola bilangan.</p>
+          </div>
+        </div>
+
+        <!-- Wampi Urutkan Angka -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-blue-400 cursor-pointer" data-name="Wampi Urutkan Angka Numerasi" data-desc="wampi urutkan angka numerasi dasar" onclick="openMediaWithLoading('https://wampiurutkangka.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">format_list_numbered</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Numerasi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Wampi Urutkan Angka</h3>
+            <p class="text-sm text-gray-600 mb-3">Numerasi Dasar</p>
+            <p class="text-xs text-gray-500">Membantu anak memahami urutan angka dan nilai tempat dari terkecil ke terbesar.</p>
+          </div>
+        </div>
+
+        <!-- Wampi Bangun Datar -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-purple-400 cursor-pointer" data-name="Wampi Bangun Datar Geometri" data-desc="wampi bangun datar geometri dasar" onclick="openMediaWithLoading('https://wampibangundatar.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">category</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-purple-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Geometri</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Wampi Bangun Datar</h3>
+            <p class="text-sm text-gray-600 mb-3">Geometri Dasar</p>
+            <p class="text-xs text-gray-500">Ketahui sifat dan mengelompokkan berbagai bentuk bangun datar geometri.</p>
+          </div>
+        </div>
+
+        <!-- Berhitung Dasar V2 -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-teal-400 cursor-pointer" data-name="Berhitung Dasar V2 Penjumlahan Pengurangan" data-desc="berhitung dasar v2 penjumlahan pengurangan matematika" onclick="openMediaWithLoading('https://belajarberhitungdasarv2.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">functions</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Matematika</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BERHITUNG DASAR V2</h3>
+            <p class="text-sm text-gray-600 mb-3">Matematika</p>
+            <p class="text-xs text-gray-500">Mempelajari konsep penjumlahan dan pengurangan untuk kelancaran perhitungan.</p>
+          </div>
+        </div>
+
+        <!-- ANGKA PINTAR MATEMATIKA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Angka Pintar Matematika Mengurutkan" data-desc="angka pintar matematika urutkan angka interaktif" onclick="openMediaWithLoading('https://wampiurutkangka.netlify.app/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">sort</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-orange-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">ANGKA PINTAR MATEMATIKA</h3>
+            <p class="text-sm text-gray-600 mb-3">Aplikasi mengurutkan angka</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif untuk melatih kemampuan mengurutkan angka sampai 100.</p>
+          </div>
+        </div>
+
+        <!-- Hitung Ceria Anakku -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Hitung Ceria Anakku Berhitung" data-desc="hitung ceria anakku belajar berhitung operasi hitung" onclick="openMediaWithLoading('https://hitung-ceria-anakku.lovable.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">calculate</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-indigo-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Hitung Ceria Anakku</h3>
+            <p class="text-sm text-gray-600 mb-3">Belajar Berhitung</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif untuk belajar operasi hitung dasar dengan ceria.</p>
+          </div>
+        </div>
+
+        <!-- Menghitung Buah Apel -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Menghitung Buah Apel 1-10" data-desc="menghitung buah apel berhitung 1 10" onclick="openMediaWithLoading('https://berhitung1-10.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-red-400 to-orange-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">nutrition</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-red-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Menghitung Buah Apel</h3>
+            <p class="text-sm text-gray-600 mb-3">Belajar Berhitung 1-10</p>
+            <p class="text-xs text-gray-500">Aplikasi matematika menggunakan objek konkret (buah apel) untuk menghitung.</p>
+          </div>
+        </div>
+
+        <!-- Bilangan Pecahan Dasar -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Bilangan Pecahan Dasar Sederhana" data-desc="bilangan pecahan dasar sederhana 1/2 1/4" onclick="openMediaWithLoading('https://bilanganpecahansederhana.github.io')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">pie_chart</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-amber-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Bilangan Pecahan Dasar</h3>
+            <p class="text-sm text-gray-600 mb-3">Mengenal Pecahan (1/2, 1/4)</p>
+            <p class="text-xs text-gray-500">Aplikasi untuk mengenal konsep pecahan sederhana secara memvisualisasi.</p>
+          </div>
+        </div>
+
+        <!-- BELANG BERHITUNG -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Belang Berhitung Numerasi" data-desc="belang berhitung numerasi dasar angka" onclick="openMediaWithLoading('https://belangberhitung.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">123</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELANG BERHITUNG</h3>
+            <p class="text-sm text-gray-600 mb-3">Numerasi Dasar</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif belajar berhitung dan pengenalan angka dasar.</p>
+          </div>
+        </div>
+
+        <!-- RUMAH ANGKA -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Rumah Angka Nilai Tempat" data-desc="rumah angka nilai tempat matematika" onclick="openMediaWithLoading('https://rumahangka.netlify.app')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">calculate</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-cyan-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">RUMAH ANGKA</h3>
+            <p class="text-sm text-gray-600 mb-3">Nilai Tempat</p>
+            <p class="text-xs text-gray-500">Aplikasi matematika interaktif yang memfokuskan pada pemahaman tentang nilai tempat.</p>
+          </div>
+        </div>
+
+        <!-- Mencocokkan & Mengelompokkan -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Mencocokkan Mengelompokkan Warna Jumlah" data-desc="mencocokkan mengelompokkan warna jumlah matematika" onclick="openMediaWithLoading('https://mengenalsuara.my.canva.site/aplikasi-matematika-mencocokkan-jumlah-dan-mengelompokkan-warna')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">category</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-purple-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Mencocokkan & Mengelompokkan</h3>
+            <p class="text-sm text-gray-600 mb-3">Mengumpulkan dan Menyortir Dasar</p>
+            <p class="text-xs text-gray-500">Aplikasi untuk mengelompokkan benda berdasarkan kriteria jumlah dan warna.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+        <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+        <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+      </svg>
+      <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+    </div>
+  </div>
+  <script>
+    function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+    window.addEventListener('pageshow', function() { hideLoading(); });
+    window.addEventListener('popstate', function() { hideLoading(); });
+    function redirectWithLoading(url) { showLoading(); window.location.href = url; }
+    function openMediaWithLoading(url) {
+      showLoading();
+      try {
+        const card = document.querySelector(`[onclick*="${url}"]`);
+        let appName = 'Media Pembelajaran';
+        if (card) { const t = card.querySelector('h3'); if (t) appName = t.innerText; }
+        const h1El = document.querySelector('h1');
+        const subjectAndPhase = h1El ? h1El.innerText.replace('Media Digital ', '') : document.title;
+        const activityHistory = JSON.parse(localStorage.getItem('activity_history')) || [];
+        const timestamp = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        activityHistory.unshift({ timestamp, type: 'media_digital', description: `Membuka Media: ${appName} (${subjectAndPhase})`, xp: 5 });
+        if (activityHistory.length > 10) activityHistory.pop();
+        localStorage.setItem('activity_history', JSON.stringify(activityHistory));
+      } catch (e) { console.error('Error logging activity:', e); }
+      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+    }
+    // ===== SEARCH =====
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      const inp = document.getElementById('search-input');
+      if (bar.classList.contains('hidden')) { bar.classList.remove('hidden'); setTimeout(() => inp.focus(), 100); }
+      else { bar.classList.add('hidden'); clearSearch(); }
+    }
+    function clearSearch() { document.getElementById('search-input').value = ''; filterKartu(''); }
+    function filterKartu(query) {
+      const q = query.trim().toLowerCase();
+      const kartu = document.querySelectorAll('.kartu-item');
+      let found = 0;
+      kartu.forEach(k => {
+        const match = !q || (k.dataset.name||'').toLowerCase().includes(q) || (k.dataset.desc||'').toLowerCase().includes(q);
+        k.style.display = match ? '' : 'none';
+        if (match) found++;
+      });
+      const nf = document.getElementById('not-found'), ct = document.getElementById('search-count'), gr = document.getElementById('kartu-grid');
+      if (q) { ct.textContent = `Menampilkan ${found} dari ${kartu.length} aplikasi`; ct.classList.remove('hidden'); nf.style.display = found===0?'':'none'; gr.style.display = found===0?'none':''; }
+      else { ct.classList.add('hidden'); nf.style.display='none'; gr.style.display=''; }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('keydown', e => { if(e.key==='Escape'){ document.getElementById('search-bar').classList.add('hidden'); clearSearch(); } });
+    });
+  </script>
+</body>
+</html>

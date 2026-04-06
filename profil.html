@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - Rumah SiLebah EDU</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-color': '#4F46E5', // Indigo-600
+                        'accent-color': '#F87171', // Red-400
+                        'background-color': '#F3F4F6', // Gray-100
+                        'card-bg': '#FFFFFF', // White
+                        'text-primary': '#1F2937', // Gray-900
+                        'text-secondary': '#4B5563', // Gray-600
+                        'border-color': '#E5E7EB', // Gray-200
+                    },
+                    spacing: {
+                        'safe-area-bottom': 'env(safe-area-inset-bottom)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        @keyframes background-pan {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(270deg, #ff7e5f, #feb47b, #86a8e7, #7f7fd5, #91eae4); /* Colorful gradient */
+            background-size: 1000% 1000%; /* Ensure animation covers full background */
+            animation: background-pan 30s ease infinite; /* Apply background animation */
+            color: var(--text-primary);
+            /* Ensure full height for sticky footer */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--background-color);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; /* Gray-300 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; /* Gray-400 */
+        }
+        /* Hide scrollbar for elements with specific class */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Custom styles for selected states */
+        .avatar-selected, .color-selected {
+            border-color: #3b82f6 !important; /* Blue-500 */
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <!-- Modal Edit Profil -->
+    <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm">
+        <div class="flex min-h-full items-start sm:items-center justify-center p-2 sm:p-6 lg:p-8 pt-4 sm:pt-6 lg:pt-8 pb-4 sm:pb-6 lg:pb-8">
+            <div class="w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-xl rounded-2xl bg-white shadow-2xl max-h-[75vh] sm:max-h-[80vh] lg:max-h-[85vh] overflow-hidden mt-4 sm:mt-0">
+                <div class="flex items-center justify-between p-4 sm:p-6 lg:p-8 border-b border-gray-200">
+                    <h2 class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">Edit Profil</h2>
+                    <button id="close-edit-modal" class="flex size-8 sm:size-10 lg:size-12 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 transition-colors">
+                        <span class="material-symbols-outlined text-lg sm:text-xl lg:text-2xl">close</span>
+                    </button>
+                </div>
+                
+                <div class="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 lg:space-y-8 overflow-y-auto max-h-[calc(75vh-200px)] sm:max-h-[calc(80vh-220px)] lg:max-h-[calc(85vh-240px)]">
+                    <!-- Pilihan Avatar -->
+                    <div>
+                        <h3 class="text-base sm:text-lg lg:text-xl font-semibold text-gray-900 mb-3 sm:mb-4 lg:mb-6">Pilih Avatar</h3>
+                        <div id="avatar-grid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 lg:gap-4">
+                            <!-- Avatar options will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Pilihan Warna Background -->
+                    <div>
+                        <h3 class="text-base sm:text-lg lg:text-xl font-semibold text-gray-900 mb-3 sm:mb-4 lg:mb-6">Warna Background</h3>
+                        <div id="color-grid" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-6 gap-2 sm:gap-3 lg:gap-4">
+                            <!-- Color options will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex gap-3 sm:gap-4 lg:gap-6 p-4 sm:p-6 lg:p-8 border-t border-gray-200">
+                    <button id="cancel-edit" class="flex-1 rounded-xl bg-gray-100 px-6 sm:px-8 lg:px-10 py-4 sm:py-5 lg:py-6 text-sm sm:text-base lg:text-lg text-gray-700 font-medium hover:bg-gray-200 transition-colors">
+                        Batal
+                    </button>
+                    <button id="save-profile" class="flex-1 rounded-xl bg-blue-600 px-6 sm:px-8 lg:px-10 py-4 sm:py-5 lg:py-6 text-sm sm:text-base lg:text-lg text-white font-medium hover:bg-blue-700 transition-colors">
+                        Simpan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="page-profil" class="flex-grow pb-20">
+        <header class="sticky top-0 z-10 bg-[var(--background-color)] bg-opacity-90 backdrop-blur-sm">
+            <div class="flex items-center p-4 max-w-screen-xl mx-auto">
+                <button class="rounded-full p-2 hover:bg-gray-100" onclick="goBack()">
+                    <span class="material-symbols-outlined text-2xl">arrow_back</span>
+                </button>
+                <h1 class="text-[var(--text-primary)] text-xl font-extrabold leading-tight tracking-tight flex-1 text-center">Profil Saya</h1>
+                <div class="relative">
+                    <button id="profile-menu-button" class="rounded-full p-2 hover:bg-gray-100" aria-haspopup="true" aria-expanded="false" onclick="document.getElementById('profile-menu').classList.toggle('hidden')">
+                        <span class="material-symbols-outlined text-2xl">menu</span>
+                    </button>
+                    <div id="profile-menu" class="absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg border border-gray-100 py-2 hidden z-20">
+                        <button class="w-full text-left px-4 py-2 text-sm text-black hover:bg-gray-50" onclick="redirectWithLoading('tentang-me.html'); document.getElementById('profile-menu').classList.add('hidden')">Tentang Me</button>
+                        <button class="w-full text-left px-4 py-2 text-sm text-black hover:bg-gray-50" onclick="redirectWithLoading('about-me.html'); document.getElementById('profile-menu').classList.add('hidden')">About Me</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="p-4 pt-2 max-w-screen-xl mx-auto flex-grow">
+            <div id="profile-card" class="bg-gradient-to-br from-purple-600 to-blue-600 text-white p-6 rounded-2xl shadow-lg mb-6 flex flex-col items-center text-center transform transition-all duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <div id="user-avatar" class="size-32 rounded-full bg-gray-300 mb-4 bg-cover bg-center ring-4 ring-white shadow-lg"></div>
+                <h2 id="user-name" class="text-3xl font-bold mb-1 drop-shadow-md">Nama Pengguna</h2>
+                <p id="user-class" class="text-lg opacity-90 mb-1">Kelas</p>
+                <p id="user-absensi" class="text-md opacity-80 mb-4">Nomor Absen:</p>
+                <button id="btn-edit-profile" class="bg-white text-purple-700 px-8 py-3 rounded-full font-bold shadow-md hover:bg-gray-100 transition-all duration-300 hover:scale-105">
+                    Edit Profil
+                </button>
+            </div>
+
+            <div class="bg-[var(--card-bg)] p-6 rounded-2xl shadow-lg mb-6 transform transition-all duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <h3 class="text-xl font-bold text-[var(--text-primary)] mb-4">Riwayat Aktivitas</h3>
+                <div id="activity-history" class="space-y-4 max-h-[380px] overflow-y-auto pr-2">
+                    <!-- Activity items will be loaded here by JavaScript -->
+                </div>
+            </div>
+
+            <button id="btn-logout" class="w-full bg-red-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:bg-red-700 transition-all duration-300 hover:scale-105 text-lg flex items-center justify-center gap-3">
+                <span class="material-symbols-outlined">logout</span>
+                Keluar
+            </button>
+        </section>
+    </main>
+
+    <!-- Overlay Loading Robot -->
+    <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-90 z-[9999] hidden">
+        <div class="flex flex-col items-center">
+            <!-- SVG Animasi Robot Lucu -->
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+                <circle cx="50" cy="50" r="45" fill="#6366F1"/> <!-- Indigo 500 -->
+                <rect x="30" y="60" width="40" height="20" rx="8" fill="#4338CA"/> <!-- Indigo 700 -->
+                <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+                <circle cx="43" cy="45" r="5" fill="#6366F1"/>
+                <circle cx="57" cy="45" r="5" fill="#6366F1"/>
+                <rect x="45" y="55" width="10" height="4" rx="2" fill="#6366F1"/>
+                <rect x="47" y="18" width="6" height="12" rx="3" fill="#4338CA"/>
+                <rect x="22" y="40" width="6" height="16" rx="3" fill="#4338CA"/>
+                <rect x="72" y="40" width="6" height="16" rx="3" fill="#4338CA"/>
+            </svg>
+            <p class="mt-4 text-2xl font-extrabold text-indigo-600 drop-shadow">Rumah SiLebah EDU</p>
+            <p class="text-md text-gray-600 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+        </div>
+    </div>
+    <script src="utils.js"></script>
+    <script src="profil.js"></script>
+    <script>
+        // Check for login status on page load
+        if (!localStorage.getItem('user_nama_depan')) {
+            // If not logged in, redirect to login page
+            window.location.href = 'login.html';
+        }
+
+        function redirectWithLoading(url) {
+            document.getElementById('loading-overlay').classList.remove('hidden');
+            setTimeout(() => {
+                window.location.href = url;
+            }, 500); // Simulate a small delay for the animation
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize profile on load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserProfile();
+            updateActivityHistory();
+        });
+    </script>
+</body>
+</html> 
