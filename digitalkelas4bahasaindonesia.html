@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8" />
@@ -58,6 +58,21 @@
         <p class="text-white/70 text-sm">Coba kata kunci lain</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="kartu-grid">
+
+        <!-- Menebak Huruf Awal -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-blue-400 cursor-pointer" data-name="Menebak Huruf Awal" data-desc="menebak huruf awal bahasa indonesia interaktif" onclick="openMediaWithLoading('https://silebahtebakhuruf.netlify.app/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">spellcheck</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MENEBAK HURUF AWAL</h3>
+            <p class="text-sm text-gray-600 mb-3">Bahasa Indonesia</p>
+            <p class="text-xs text-gray-500">Aplikasi interaktif untuk melatih kemampuan menebak huruf awal dari sebuah kata.</p>
+          </div>
+        </div>
 
         <!-- SI HUKA -->
         <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-blue-400 cursor-pointer" data-name="SI HUKA Mengenal Huruf dan Angka" data-desc="si huka huruf angka interaktif" onclick="openMediaWithLoading('https://sihuka1.github.io/index.html')">
@@ -269,18 +284,18 @@
           </div>
         </div>
 
-        <!-- Menulis Huruf Kalimat -->
-        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-teal-300 cursor-pointer" data-name="Menulis Huruf Kalimat Calistung" data-desc="menulis huruf kalimat calistung bahasa literasi" onclick="openMediaWithLoading('https://menulishurufkalimat.netlify.app')">
+        <!-- Menulis Huruf dan Kalimat -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-teal-300 cursor-pointer" data-name="Menulis Huruf Kalimat Calistung" data-desc="menulis huruf kalimat calistung bahasa literasi" onclick="openMediaWithLoading('https://menulishurufkalimat.netlify.app/')">
           <div class="relative aspect-video">
             <div class="h-full w-full bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center">
-              <span class="material-symbols-outlined text-6xl text-white">draw</span>
+              <span class="material-symbols-outlined text-6xl text-white">edit_note</span>
             </div>
             <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Calistung</div>
           </div>
           <div class="p-5 flex-grow">
-            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MENULIS HURUF KALIMAT</h3>
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">MENULIS HURUF & KALIMAT</h3>
             <p class="text-sm text-gray-600 mb-3">Bahasa / Literasi</p>
-            <p class="text-xs text-gray-500">Tingkatkan kemampuan merangkai huruf dan menulis kalimat sederhana.</p>
+            <p class="text-xs text-gray-500">Latihan menulis huruf dan kalimat secara terstruktur sesuai kemampuan motorik.</p>
           </div>
         </div>
 
@@ -329,18 +344,18 @@
           </div>
         </div>
 
-        <!-- BELAJAR MENULIS HURUF -->
-        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-amber-300 cursor-pointer" data-name="Belajar Menulis Huruf Tinta Ajaib" data-desc="belajar menulis huruf tinta ajaib interaktif" onclick="openMediaWithLoading('https://tesisuswatun.github.io/index.html')">
+        <!-- TINTA AJAIB MULTISENSORI -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-amber-300 cursor-pointer" data-name="Tinta Ajaib Multisensori" data-desc="tinta ajaib multisensori menulis membaca interaktif" onclick="openMediaWithLoading('https://tesisuswatun.github.io/index.html')">
           <div class="relative aspect-video">
             <div class="h-full w-full bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center">
-              <span class="material-symbols-outlined text-6xl text-white">create</span>
+              <span class="material-symbols-outlined text-6xl text-white">gesture</span>
             </div>
             <div class="absolute top-2 right-2 inline-block bg-yellow-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Interaktif</div>
           </div>
           <div class="p-5 flex-grow">
-            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BELAJAR MENULIS HURUF</h3>
-            <p class="text-sm text-gray-600 mb-3">Tinta Ajaib</p>
-            <p class="text-xs text-gray-500">Latihan menulis huruf secara interaktif seperti menelusuri jejak "tinta ajaib" di layar.</p>
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">TINTA AJAIB MULTISENSORI PART 1</h3>
+            <p class="text-sm text-gray-600 mb-3">Interaktif / Menulis</p>
+            <p class="text-xs text-gray-500">Aplikasi Tinta Ajaib Multisensori untuk belajar menulis dan membaca secara menyenangkan.</p>
           </div>
         </div>
 
@@ -356,6 +371,21 @@
             <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Belajar Menulis & Membaca</h3>
             <p class="text-sm text-gray-600 mb-3">Kombinasi Motorik Halus</p>
             <p class="text-xs text-gray-500">Kombinasi latihan motorik halus melalui aktivitas menulis dan membaca secara bersamaan.</p>
+          </div>
+        </div>
+
+        <!-- BERLIAN MEMBACA & MENULIS -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-fuchsia-300 cursor-pointer" data-name="Berlian Membaca dan Menulis" data-desc="berlian belajar rajin lincah membaca menulis literasi motorik" onclick="openMediaWithLoading('https://wampiberlian.netlify.app/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-purple-400 to-fuchsia-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">diamond</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-fuchsia-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Literasi</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">BERLIAN MEMBACA & MENULIS</h3>
+            <p class="text-sm text-gray-600 mb-3">Literasi / Motorik Halus</p>
+            <p class="text-xs text-gray-500">Aplikasi Berlian Belajar Rajin Lincah untuk berlatih membaca dan menulis.</p>
           </div>
         </div>
 
