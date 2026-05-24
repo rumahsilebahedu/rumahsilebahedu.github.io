@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8"/>
@@ -51,6 +51,21 @@
         <p class="text-white/70 text-sm">Coba kata kunci lain</p>
       </div>
       <div id="kartu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- PPKn AI (BARU) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-sky-400 cursor-pointer" data-name="PPKn AI SiLebah Kelas 1 2 3 4 5 6 Pancasila Kewarganegaraan" data-desc="ppkn ai interaktif silebah pancasila kebangsaan kewarganegaraan" onclick="openMediaWithLoading('https://silebahppkn.netlify.app/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">account_balance</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-sky-500 rounded-full px-3 py-1 text-xs font-semibold text-white">✨ AI Baru</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PPKn AI</h3>
+            <p class="text-sm text-gray-600 mb-3">Kelas 1 · 2 · 3 · 4 · 5 · 6</p>
+            <p class="text-xs text-gray-500">Pembelajaran PPKn berbasis AI — Pancasila, kebangsaan, dan kewarganegaraan secara interaktif.</p>
+          </div>
+        </div>
 
         <!-- ===== FASE B - KELAS 3 ===== -->
         <!-- PKn Kelas 3 Semester 1 -->
@@ -372,7 +387,30 @@
     function redirectWithLoading(url) { showLoading(); window.location.href = url; }
     function openMediaWithLoading(url) {
       showLoading();
-      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+      try {
+        const card = document.querySelector(`[onclick*="${url}"]`);
+        let appName = 'Media Pembelajaran';
+        let subjectAndPhase = document.title;
+        if (card) {
+          const titleEl = card.querySelector('h3');
+          if (titleEl) appName = titleEl.innerText;
+        }
+        const h1El = document.querySelector('h1');
+        if (h1El) subjectAndPhase = h1El.innerText.replace('Media Digital ', '');
+        const activityDesc = `Membuka Media: ${appName} (${subjectAndPhase})`;
+        const activityHistory = JSON.parse(localStorage.getItem('activity_history')) || [];
+        const now = new Date();
+        const timestamp = now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        activityHistory.unshift({ timestamp: timestamp, type: 'media_digital', description: activityDesc, xp: 5 });
+        if (activityHistory.length > 10) activityHistory.pop();
+        localStorage.setItem('activity_history', JSON.stringify(activityHistory));
+      } catch (e) {
+        console.error('Error logging activity:', e);
+      }
+      setTimeout(() => {
+        window.open(url, '_blank');
+        hideLoading();
+      }, 800);
     }
   </script>
 </body>

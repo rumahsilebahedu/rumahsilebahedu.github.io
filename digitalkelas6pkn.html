@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8"/>
@@ -51,6 +51,21 @@
         <p class="text-white/70 text-sm">Coba kata kunci lain</p>
       </div>
       <div id="kartu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- PPKn AI (BARU) -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-sky-400 cursor-pointer" data-name="PPKn AI SiLebah Kelas 1 2 3 4 5 6 Pancasila Kewarganegaraan" data-desc="ppkn ai interaktif silebah pancasila kebangsaan kewarganegaraan" onclick="openMediaWithLoading('https://silebahppkn.netlify.app/')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">account_balance</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-sky-500 rounded-full px-3 py-1 text-xs font-semibold text-white">✨ AI Baru</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">PPKn AI</h3>
+            <p class="text-sm text-gray-600 mb-3">Kelas 1 · 2 · 3 · 4 · 5 · 6</p>
+            <p class="text-xs text-gray-500">Pembelajaran PPKn berbasis AI — Pancasila, kebangsaan, dan kewarganegaraan secara interaktif.</p>
+          </div>
+        </div>
 
         <!-- SEPASMA SUKARASA -->
         <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-cyan-400 cursor-pointer" data-name="SEPASMA SUKARASA SEMANGAT PERSATUAN" data-desc="sepasma sukarasa semangat persatuan kebangsaan ppkn interaktif" onclick="openMediaWithLoading('https://sepasmasukarasa.github.io/index.html')">
@@ -171,7 +186,8 @@
             <p class="text-xs text-gray-500">Media pembelajaran literasi dan perpustakaan mini</p>
           </div>
         </div>
-      <!-- ===== FASE C - KELAS 6 PKn NEW ===== -->
+
+        <!-- ===== FASE C - KELAS 6 PKn ===== -->
         <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-transparent hover:border-red-400 cursor-pointer" data-name="Aplikasi PKn Kelas VI Semester 1" data-desc="pkn pendidikan pancasila kelas 6 semester 1" onclick="openMediaWithLoading('https://pknkelas6sms1.github.io/index.html')">
           <div class="relative aspect-video">
             <div class="h-full w-full bg-gradient-to-br from-red-400 to-rose-500 flex items-center justify-center">
@@ -199,8 +215,10 @@
             <p class="text-xs text-gray-500">Media Pembelajaran PPKn Kelas VI Semester 2.</p>
           </div>
         </div>
+
       </div>
     </div>
+  </div>
   <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
     <div class="flex flex-col items-center">
       <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
@@ -219,7 +237,6 @@
     </div>
   </div>
   <script>
-    // ===== FUNGSI SEARCH =====
     function toggleSearch() {
       const bar = document.getElementById('search-bar');
       const inp = document.getElementById('search-input');
@@ -231,30 +248,24 @@
         clearSearch();
       }
     }
-
     function clearSearch() {
       document.getElementById('search-input').value = '';
       filterKartu('');
     }
-
     function filterKartu(query) {
       const q = query.trim().toLowerCase();
       const kartu = document.querySelectorAll('.kartu-item');
       let found = 0;
-
       kartu.forEach(k => {
         const name = k.getAttribute('data-name').toLowerCase();
         const desc = k.getAttribute('data-desc').toLowerCase();
         const isMatch = name.includes(q) || desc.includes(q);
-        
         k.style.display = isMatch ? 'flex' : 'none';
         if (isMatch) found++;
       });
-
       const nf = document.getElementById('not-found');
       const ct = document.getElementById('search-count');
       const gr = document.getElementById('kartu-grid');
-
       if (q === '') {
         ct.classList.add('hidden');
         nf.classList.add('hidden');
@@ -271,8 +282,6 @@
         }
       }
     }
-
-    // Menangani tombol Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         const bar = document.getElementById('search-bar');
@@ -282,7 +291,6 @@
         }
       }
     });
-
     function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
     function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
     window.addEventListener('pageshow', function() { hideLoading(); });
@@ -290,7 +298,30 @@
     function redirectWithLoading(url) { showLoading(); window.location.href = url; }
     function openMediaWithLoading(url) {
       showLoading();
-      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+      try {
+        const card = document.querySelector(`[onclick*="${url}"]`);
+        let appName = 'Media Pembelajaran';
+        let subjectAndPhase = document.title;
+        if (card) {
+          const titleEl = card.querySelector('h3');
+          if (titleEl) appName = titleEl.innerText;
+        }
+        const h1El = document.querySelector('h1');
+        if (h1El) subjectAndPhase = h1El.innerText.replace('Media Digital ', '');
+        const activityDesc = `Membuka Media: ${appName} (${subjectAndPhase})`;
+        const activityHistory = JSON.parse(localStorage.getItem('activity_history')) || [];
+        const now = new Date();
+        const timestamp = now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        activityHistory.unshift({ timestamp: timestamp, type: 'media_digital', description: activityDesc, xp: 5 });
+        if (activityHistory.length > 10) activityHistory.pop();
+        localStorage.setItem('activity_history', JSON.stringify(activityHistory));
+      } catch (e) {
+        console.error('Error logging activity:', e);
+      }
+      setTimeout(() => {
+        window.open(url, '_blank');
+        hideLoading();
+      }, 800);
     }
   </script>
 </body>

@@ -1,4 +1,76 @@
-﻿const allDigitalMediaList = [
+const allDigitalMediaList = [
+  {
+    title: 'PPKn AI',
+    subject: 'PPKn',
+    message: 'Pembelajaran PPKn berbasis AI — Pancasila, kebangsaan, dan kewarganegaraan secara interaktif untuk Kelas 1-6.',
+    url: 'https://silebahppkn.netlify.app/',
+    icon: 'account_balance',
+    bgColor: 'from-sky-400 to-blue-600',
+    tag: 'Fase A'
+  },
+  {
+    title: 'PPKn AI',
+    subject: 'PPKn',
+    message: 'Pembelajaran PPKn berbasis AI — Pancasila, kebangsaan, dan kewarganegaraan secara interaktif untuk Kelas 1-6.',
+    url: 'https://silebahppkn.netlify.app/',
+    icon: 'account_balance',
+    bgColor: 'from-sky-400 to-blue-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'PPKn AI',
+    subject: 'PPKn',
+    message: 'Pembelajaran PPKn berbasis AI — Pancasila, kebangsaan, dan kewarganegaraan secara interaktif untuk Kelas 1-6.',
+    url: 'https://silebahppkn.netlify.app/',
+    icon: 'account_balance',
+    bgColor: 'from-sky-400 to-blue-600',
+    tag: 'Fase C'
+  },
+  {
+    title: 'IPAS AI',
+    subject: 'IPAS',
+    message: 'Pembelajaran IPAS berbasis AI — Ilmu Pengetahuan Alam & Sosial secara interaktif untuk Kelas 3-6.',
+    url: 'https://silebahipas.netlify.app/',
+    icon: 'science',
+    bgColor: 'from-emerald-400 to-teal-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS AI',
+    subject: 'IPAS',
+    message: 'Pembelajaran IPAS berbasis AI — Ilmu Pengetahuan Alam & Sosial secara interaktif untuk Kelas 3-6.',
+    url: 'https://silebahipas.netlify.app/',
+    icon: 'science',
+    bgColor: 'from-emerald-400 to-teal-600',
+    tag: 'Fase C'
+  },
+  {
+    title: 'BAHASA INDONESIA AI',
+    subject: 'Bahasa Indonesia',
+    message: 'Pembelajaran Bahasa Indonesia berbasis AI — membaca, menulis, dan memahami teks secara interaktif untuk Kelas 1-6.',
+    url: 'https://silebahbhsindo.netlify.app/',
+    icon: 'auto_stories',
+    bgColor: 'from-rose-400 to-pink-600',
+    tag: 'Fase A'
+  },
+  {
+    title: 'BAHASA INDONESIA AI',
+    subject: 'Bahasa Indonesia',
+    message: 'Pembelajaran Bahasa Indonesia berbasis AI — membaca, menulis, dan memahami teks secara interaktif untuk Kelas 1-6.',
+    url: 'https://silebahbhsindo.netlify.app/',
+    icon: 'auto_stories',
+    bgColor: 'from-rose-400 to-pink-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'BAHASA INDONESIA AI',
+    subject: 'Bahasa Indonesia',
+    message: 'Pembelajaran Bahasa Indonesia berbasis AI — membaca, menulis, dan memahami teks secara interaktif untuk Kelas 1-6.',
+    url: 'https://silebahbhsindo.netlify.app/',
+    icon: 'auto_stories',
+    bgColor: 'from-rose-400 to-pink-600',
+    tag: 'Fase C'
+  },
   {
     title: 'AGAMA KELAS 5',
     subject: 'PAI',
@@ -306,11 +378,11 @@
     tag: 'Fase B'
   },
   {
-    title: 'MENULIS HURUF KALIMAT',
+    title: 'MENULIS HURUF & KALIMAT',
     subject: 'Bahasa Indonesia',
-    message: 'Tingkatkan kemampuan merangkai huruf dan menulis kalimat sederhana.',
+    message: 'Latihan menulis huruf dan kalimat secara terstruktur sesuai kemampuan motorik.',
     url: 'https://menulishurufkalimat.netlify.app',
-    icon: 'draw',
+    icon: 'edit_note',
     bgColor: 'from-teal-400 to-emerald-500',
     tag: 'Fase B'
   },
@@ -342,11 +414,11 @@
     tag: 'Fase B'
   },
   {
-    title: 'BELAJAR MENULIS HURUF',
+    title: 'TINTA AJAIB MULTISENSORI PART 1',
     subject: 'Media Digital',
-    message: 'Latihan menulis huruf secara interaktif seperti menelusuri jejak "tinta ajaib" di layar.',
+    message: 'Aplikasi Tinta Ajaib Multisensori untuk belajar menulis dan membaca secara menyenangkan.',
     url: 'https://tesisuswatun.github.io/index.html',
-    icon: 'create',
+    icon: 'gesture',
     bgColor: 'from-amber-400 to-yellow-500',
     tag: 'Fase B'
   },
@@ -576,9 +648,9 @@
     tag: 'Fase B'
   },
   {
-    title: 'MENGGAMBAR MENULIS',
+    title: 'MENGGAMBAR MENULIS PART 2',
     subject: 'Seni Rupa',
-    message: 'Aplikasi interaktif untuk melatih kemampuan motorik halus anak melalui menggambar dan menulis.',
+    message: 'Aktivitas menggambar dan menulis kreatif untuk melatih koordinasi tangan dan mata.',
     url: 'https://menggambarmenulis.netlify.app',
     icon: 'brush',
     bgColor: 'from-yellow-400 to-orange-500',
@@ -1240,6 +1312,15 @@
     icon: 'pets',
     bgColor: 'from-lime-400 to-green-500',
     tag: 'Inklusi (Autisme/ASD)'
+  },
+  {
+    title: 'BERLIAN MEMBACA & MENULIS',
+    subject: 'Media Digital',
+    message: 'Aplikasi Berlian Belajar Rajin Lincah untuk berlatih membaca dan menulis.',
+    url: 'https://wampiberlian.netlify.app/',
+    icon: 'diamond',
+    bgColor: 'from-purple-400 to-fuchsia-500',
+    tag: 'Fase B'
   },
 ];
 

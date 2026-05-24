@@ -1,303 +1,453 @@
 <!DOCTYPE html>
-<html class="light" lang="id">
-
+<html lang="id">
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Pilih Mapel AI - MP AI</title>
+    <title>Pilih Mapel AI - Rumah SiLebah EDU</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&amp;display=swap"
-        rel="stylesheet" />
-    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Fredoka One', cursive; }
+
+        /* Animated starfield background */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbPulse 8s ease-in-out infinite;
+        }
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 50;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem 2rem;
+        }
+
+        /* Section title */
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 999px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.85rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        /* === 3D CARD SYSTEM === */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+        @media (max-width: 900px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+        }
+        @media (max-width: 560px) {
+            .cards-grid { grid-template-columns: 1fr; gap: 1rem; }
+        }
+
+        .card-wrap {
+            perspective: 800px;
+            display: flex;
+        }
+        .ai-card {
+            position: relative;
+            border-radius: 20px;
+            padding: 1.75rem 1.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(16px);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+            overflow: hidden;
+            width: 100%;
+            height: 300px;
+            justify-content: space-between;
+        }
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: var(--card-grad);
+            opacity: 0.15;
+            transition: opacity 0.3s;
+            z-index: 0;
+        }
+        .ai-card:hover::before { opacity: 0.30; }
+        .ai-card > * { position: relative; z-index: 1; }
+
+        /* Shimmer effect */
+        .ai-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+            z-index: 2;
+        }
+        .ai-card:hover::after { left: 130%; }
+
+        .card-icon-ring {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: var(--card-grad);
+            box-shadow: 0 8px 32px var(--card-glow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex-shrink: 0;
+        }
+        .ai-card:hover .card-icon-ring {
+            transform: translateY(-6px) scale(1.1);
+            box-shadow: 0 16px 40px var(--card-glow);
+        }
+
+        .card-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: #ffffff;
+            text-align: center;
+            line-height: 1.25;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            /* Clamp to 2 lines max */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-subtitle {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--card-accent);
+            text-align: center;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .card-desc {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.65);
+            text-align: center;
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-btn {
+            margin-top: 0.5rem;
+            padding: 0.45rem 1.4rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            background: var(--card-grad);
+            box-shadow: 0 4px 15px var(--card-glow);
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .ai-card:hover .card-btn {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px var(--card-glow);
+        }
+
+        /* Card color themes */
+        .c-emerald {
+            --card-grad: linear-gradient(135deg, #11998e, #38ef7d);
+            --card-glow: rgba(56,239,125,0.4);
+            --card-accent: #38ef7d;
+            border-color: rgba(56,239,125,0.25);
+        }
+        .c-sky {
+            --card-grad: linear-gradient(135deg, #2980b9, #6dd5fa);
+            --card-glow: rgba(109,213,250,0.4);
+            --card-accent: #6dd5fa;
+            border-color: rgba(109,213,250,0.25);
+        }
+        .c-rose {
+            --card-grad: linear-gradient(135deg, #c94b4b, #f7797d);
+            --card-glow: rgba(247,121,125,0.4);
+            --card-accent: #f7797d;
+            border-color: rgba(247,121,125,0.25);
+        }
+        .c-amber {
+            --card-grad: linear-gradient(135deg, #f7971e, #ffd200);
+            --card-glow: rgba(255,210,0,0.4);
+            --card-accent: #ffd200;
+            border-color: rgba(255,210,0,0.25);
+        }
+        .c-purple {
+            --card-grad: linear-gradient(135deg, #7b2ff7, #f107a3);
+            --card-glow: rgba(241,7,163,0.4);
+            --card-accent: #f107a3;
+            border-color: rgba(241,7,163,0.25);
+        }
+        .c-indigo {
+            --card-grad: linear-gradient(135deg, #4776e6, #8e54e9);
+            --card-glow: rgba(142,84,233,0.4);
+            --card-accent: #8e54e9;
+            border-color: rgba(142,84,233,0.25);
+        }
+        .c-teal {
+            --card-grad: linear-gradient(135deg, #00b4d8, #48cae4);
+            --card-glow: rgba(72,202,228,0.4);
+            --card-accent: #48cae4;
+            border-color: rgba(72,202,228,0.25);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: linear-gradient(135deg, #ffd700, #ff9500);
+            color: #1a1a2e;
+            font-weight: 800;
+            font-size: 0.875rem;
+            padding: 0.6rem 1.4rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255,215,0,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.5);
+        }
+
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
-
-        @keyframes move-bubble {
-            0% {
-                transform: translateY(0);
-            }
-
-            100% {
-                transform: translateY(-100vh);
-            }
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                opacity: 1;
-            }
-
-            50% {
-                transform: scale(1.1);
-                opacity: 0.7;
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .bubble {
-            position: absolute;
-            bottom: -150px;
-            border-radius: 50%;
-            animation: move-bubble linear infinite;
-            opacity: 0.2;
-        }
-
-        .bubble:nth-child(1) {
-            width: 80px;
-            height: 80px;
-            left: 10%;
-            animation-duration: 15s;
-            animation-delay: 0s;
-            background-color: #FFA500;
-        }
-
-        .bubble:nth-child(2) {
-            width: 30px;
-            height: 30px;
-            left: 20%;
-            animation-duration: 12s;
-            animation-delay: 2s;
-            background-color: #FFC0CB;
-        }
-
-        .bubble:nth-child(3) {
-            width: 50px;
-            height: 50px;
-            left: 35%;
-            animation-duration: 20s;
-            animation-delay: 4s;
-            background-color: #40E0D0;
-        }
-
-        .bubble:nth-child(4) {
-            width: 100px;
-            height: 100px;
-            left: 50%;
-            animation-duration: 18s;
-            animation-delay: 1s;
-            background-color: #FFD700;
-        }
-
-        .bubble:nth-child(5) {
-            width: 40px;
-            height: 40px;
-            left: 65%;
-            animation-duration: 14s;
-            animation-delay: 3s;
-            background-color: #FFA500;
-        }
-
-        .bubble:nth-child(6) {
-            width: 70px;
-            height: 70px;
-            left: 80%;
-            animation-duration: 22s;
-            animation-delay: 5s;
-            background-color: #40E0D0;
-        }
-
-        .bubble:nth-child(7) {
-            width: 25px;
-            height: 25px;
-            left: 90%;
-            animation-duration: 17s;
-            animation-delay: 1s;
-            background-color: #FFC0CB;
-        }
-
-        .dark .bubble {
-            opacity: 0.3;
-        }
-
-        /* Responsive Design System */
-        * { box-sizing: border-box; }
-        html, body { overflow-x: hidden; max-width: 100vw; margin: 0; padding: 0; }
-        img, svg, lord-icon, video { max-width: 100%; height: auto; display: block; }
-
-        h1, #welcome-title { font-size: clamp(1.75rem, 5vw + 0.5rem, 4rem) !important; line-height: 1.2 !important; word-wrap: break-word; overflow-wrap: break-word; }
-        h2, #welcome-subtitle { font-size: clamp(1rem, 2.5vw + 0.25rem, 1.5rem) !important; line-height: 1.4 !important; }
-
-        .text-2xl, .text-3xl { font-size: clamp(1.25rem, 3vw, 2rem) !important; }
-        .text-xl { font-size: clamp(1.125rem, 2.5vw, 1.5rem) !important; }
-        .text-base, .text-lg { font-size: clamp(0.875rem, 2vw, 1.125rem) !important; }
-        .text-sm { font-size: clamp(0.75rem, 1.5vw, 1rem) !important; }
-
-        .container { width: 100% !important; max-width: 1400px !important; margin-left: auto !important; margin-right: auto !important; padding-left: clamp(1rem, 3vw, 2rem) !important; padding-right: clamp(1rem, 3vw, 2rem) !important; }
-        .grid { display: grid; gap: clamp(1rem, 3vw, 2rem); width: 100%; }
-        .grid-cols-1 { grid-template-columns: 1fr; }
-
-        a, button { min-height: 44px; min-width: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-
-        @media (hover: none) and (pointer: coarse) {
-            .hover\:-translate-y-2:hover { transform: translateY(0) !important; }
-            .group:hover .group-hover\:scale-110 { transform: scale(1.05) !important; }
-        }
-
-        header { padding: clamp(1rem, 3vw, 2rem) !important; }
-        main { padding-left: clamp(1rem, 3vw, 2rem) !important; padding-right: clamp(1rem, 3vw, 2rem) !important; padding-top: clamp(1rem, 4vw, 2rem) !important; padding-bottom: clamp(2rem, 5vw, 4rem) !important; }
-        footer { padding: clamp(1.5rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) !important; }
-        
-        .p-6, .p-10 { padding: clamp(1.25rem, 4vw, 2.5rem) !important; }
-        .gap-2 { gap: clamp(0.375rem, 1vw, 0.5rem) !important; }
-        .gap-4 { gap: clamp(0.75rem, 2vw, 1rem) !important; }
-        .gap-6, .gap-8 { gap: clamp(1.25rem, 3vw, 2rem) !important; }
-
-        .h-24, .w-24 { width: clamp(4rem, 12vw, 6rem) !important; height: clamp(4rem, 12vw, 6rem) !important; }
-        lord-icon { width: clamp(50px, 10vw, 70px) !important; height: clamp(50px, 10vw, 70px) !important; }
-        .material-symbols-outlined { font-size: clamp(1.5rem, 4vw, 2rem) !important; }
-
-        .max-w-4xl { max-width: min(56rem, 95vw) !important; }
-
-        @media (max-width: 480px) {
-            h1, #welcome-title { font-size: 1.75rem !important; padding: 0 0.5rem; }
-            .grid-cols-1, .md\:grid-cols-2, .md\:grid-cols-3 { grid-template-columns: 1fr !important; gap: 1rem; }
-            .bubble { opacity: 0.15; }
-            header .flex { flex-wrap: wrap; gap: 0.75rem; }
-            .rounded-xl { border-radius: 1rem !important; }
-        }
-
-        @media (min-width: 481px) and (max-width: 768px) {
-            .md\:grid-cols-2, .md\:grid-cols-3 { grid-template-columns: repeat(2, 1fr) !important; }
-            h1, #welcome-title { font-size: 2.5rem !important; }
-            .h-24, .w-24 { width: 5rem !important; height: 5rem !important; }
-        }
-
-        @media (min-width: 769px) {
-            .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr) !important; }
-            .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr) !important; }
-            h1, #welcome-title { font-size: 3rem !important; }
-            main { padding-top: 2rem !important; padding-bottom: 3rem !important; }
-        }
-
-        @media (min-width: 1025px) {
-            h1, #welcome-title { font-size: 3.75rem !important; }
-            .container { max-width: 1200px !important; }
-            main { padding-top: 2rem !important; padding-bottom: 4rem !important; }
-        }
     </style>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#FFD700",
-                        "background-light": "#87CEEB",
-                        "background-dark": "#221910",
-                        "accent": {
-                            "green": "#40E0D0",
-                            "orange": "#FFA500",
-                            "pink": "#FFC0CB"
-                        },
-                        "text-light": "#005a7e",
-                        "text-dark": "#ffffff"
-                    },
-                    fontFamily: {
-                        "display": ["Lexend", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "1rem",
-                        "lg": "2rem",
-                        "xl": "3rem",
-                        "full": "9999px"
-                    },
-                },
-            },
-        }
-    </script>
 </head>
+<body>
+    <!-- Background orbs -->
+    <div class="orb" style="width:400px;height:400px;background:radial-gradient(circle,#7b2ff7,transparent);top:-100px;left:-100px;"></div>
+    <div class="orb" style="width:350px;height:350px;background:radial-gradient(circle,#f107a3,transparent);bottom:-80px;right:-80px;animation-delay:3s;"></div>
+    <div class="orb" style="width:250px;height:250px;background:radial-gradient(circle,#11998e,transparent);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:5s;"></div>
 
-<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
-    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
-        <div class="absolute inset-0 z-0 overflow-hidden">
-            <div class="bubble"></div>
-            <div class="bubble"></div>
-            <div class="bubble"></div>
-            <div class="bubble"></div>
-            <div class="bubble"></div>
-            <div class="bubble"></div>
-            <div class="bubble"></div>
+    <!-- Stars -->
+    <div class="stars" id="stars-bg"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+                <span class="material-symbols-outlined" style="color:#ffd700;font-size:2rem;">auto_awesome</span>
+                <div>
+                    <div style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:#fff;line-height:1;">Media Pembelajaran AI</div>
+                    <div style="font-size:0.72rem;color:rgba(255,255,255,0.5);">Rumah SiLebah EDU</div>
+                </div>
+            </div>
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
+                Kembali
+            </button>
         </div>
-        <header class="w-full relative z-50 p-4 md:p-6 bg-transparent">
-            <div class="container mx-auto flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-3xl text-primary">auto_awesome</span>
-                    <span class="text-xl font-bold">Media Pembelajaran MP AI</span>
-                </div>
-                <button
-                    class="flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-sm font-bold text-blue-900 transition-colors hover:bg-yellow-500 shadow-md cursor-pointer"
-                    onclick="window.location.href='index.html'">
-                    <span class="material-symbols-outlined text-xl">arrow_back</span>
-                    Kembali
-                </button>
-            </div>
-        </header>
-        <main class="flex h-full grow flex-col items-center justify-start px-4 z-10 pt-4 md:pt-8">
-            <div class="container mx-auto flex max-w-4xl flex-col items-center gap-8 text-center pt-2">
-                <div class="flex flex-col items-center gap-2">
-                    <h1 id="welcome-title" class="text-4xl font-black leading-tight tracking-tighter md:text-6xl">
-                        Pilih Mapel AI</h1>
-                    <h2 id="welcome-subtitle" class="text-base font-normal md:text-lg">Silakan pilih mata pelajaran yang ingin Anda pelajari.</h2>
-                </div>
-                <div class="grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 md:gap-8 max-w-6xl mx-auto">
-                    <!-- Card 1 -->
-                    <a class="group flex flex-col items-center gap-4 rounded-xl border-4 border-accent-green bg-white/50 p-6 shadow-lg transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-black/20 md:p-10 cursor-pointer"
-                        href="https://wampiagama.netlify.app/">
-                        <div
-                            class="flex h-24 w-24 items-center justify-center rounded-full bg-accent-green transition-transform duration-300 group-hover:scale-110 animate-pulse">
-                            <lord-icon colors="primary:#ffffff" src="https://cdn.lordicon.com/wxnxiano.json"
-                                style="width:70px;height:70px" trigger="hover"></lord-icon>
-                        </div>
-                        <span class="text-2xl font-bold md:text-3xl text-center">Mapel Agama AI</span>
-                    </a>
-                    <!-- Card 2 -->
-                    <a class="group flex flex-col items-center gap-4 rounded-xl border-4 border-accent-orange bg-white/50 p-6 shadow-lg transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-black/20 md:p-10 cursor-pointer"
-                        href="https://robotwampi456.netlify.app/index.html">
-                        <div
-                            class="relative flex h-24 w-24 items-center justify-center rounded-full bg-accent-orange transition-transform duration-300 group-hover:scale-110 animate-pulse">
-                            <lord-icon colors="primary:#ffffff" src="https://cdn.lordicon.com/cnpkkddc.json"
-                                style="width:70px;height:70px" trigger="hover"></lord-icon>
-                        </div>
-                        <span class="text-2xl font-bold md:text-3xl text-center">Mapel Kelas<br/>4-5-6</span>
-                    </a>
-                    <!-- Card 3 -->
-                    <a class="group flex flex-col items-center gap-4 rounded-xl border-4 border-accent-pink bg-white/50 p-6 shadow-lg transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-black/20 md:p-10 cursor-pointer"
-                        href="https://wampianimasi.netlify.app/">
-                        <div
-                            class="relative flex h-24 w-24 items-center justify-center rounded-full bg-accent-pink transition-transform duration-300 group-hover:scale-110 animate-pulse">
-                            <lord-icon colors="primary:#ffffff" src="https://cdn.lordicon.com/nobivnuj.json"
-                                style="width:70px;height:70px" trigger="hover"></lord-icon>
-                        </div>
-                        <span class="text-2xl font-bold md:text-3xl text-center">Animasi<br/>Pembelajaran AI</span>
-                    </a>
-                    <!-- Card 4 -->
-                    <a class="group flex flex-col items-center gap-4 rounded-xl border-4 border-purple-500 bg-white/50 p-6 shadow-lg transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-black/20 md:p-10 cursor-pointer"
-                        href="https://belajarbersamaai.github.io">
-                        <div
-                            class="relative flex h-24 w-24 items-center justify-center rounded-full bg-purple-500 transition-transform duration-300 group-hover:scale-110 animate-pulse">
-                            <lord-icon colors="primary:#ffffff" src="https://cdn.lordicon.com/ajkxzzom.json"
-                                style="width:70px;height:70px" trigger="hover"></lord-icon>
-                        </div>
-                        <span class="text-2xl font-bold md:text-3xl text-center">Belajar<br/>Bersama AI</span>
-                    </a>
-                </div>
-            </div>
-        </main>
-        <footer class="w-full py-6 px-4 z-10">
-            <div class="container mx-auto text-center">
-                <p class="text-sm">@2025 Media Pembelajaran MP AI</p>
-                <p class="text-sm">Creator By Fudak Winduko</p>
-            </div>
-        </footer>
-    </div>
-</body>
+    </header>
 
+    <!-- MAIN -->
+    <main style="position:relative;z-index:10;padding:2.5rem 1.5rem 4rem;">
+        <div style="text-align:center;margin-bottom:2.5rem;">
+            <div class="section-badge">
+                <span class="material-symbols-outlined" style="font-size:1rem;color:#ffd700;">smart_toy</span>
+                Powered by Artificial Intelligence
+            </div>
+            <h1 style="font-size:clamp(2rem,5vw,3.2rem);color:#fff;text-shadow:0 4px 20px rgba(123,47,247,0.5);margin-bottom:0.5rem;">
+                Pilih Mata Pelajaran AI
+            </h1>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.95rem;">Klik kartu untuk memulai pembelajaran interaktif berbasis AI</p>
+        </div>
+
+        <div class="cards-grid">
+
+            <!-- Card 1: IPAS AI -->
+            <div class="card-wrap">
+                <a class="ai-card c-emerald" href="https://silebahipas.netlify.app/" id="card-ipas">
+                    <div class="card-icon-ring">🌿</div>
+                    <div class="card-title">Mata Pelajaran IPAS</div>
+                    <div class="card-subtitle">Kelas 3 · 4 · 5 · 6</div>
+                    <div class="card-desc">Ilmu Pengetahuan Alam & Sosial berbasis AI. Belajar sains dan lingkungan secara interaktif.</div>
+                    <div class="card-btn">Mulai Belajar →</div>
+                </a>
+            </div>
+
+            <!-- Card 2: PPKN AI -->
+            <div class="card-wrap">
+                <a class="ai-card c-sky" href="https://silebahppkn.netlify.app/" id="card-ppkn">
+                    <div class="card-icon-ring">🏛️</div>
+                    <div class="card-title">Mata Pelajaran PPKn</div>
+                    <div class="card-subtitle">Kelas 1 · 2 · 3 · 4 · 5 · 6</div>
+                    <div class="card-desc">Pendidikan Pancasila & Kewarganegaraan berbasis AI. Mengenal nilai-nilai kebangsaan.</div>
+                    <div class="card-btn">Mulai Belajar →</div>
+                </a>
+            </div>
+
+            <!-- Card 3: Bahasa Indonesia AI -->
+            <div class="card-wrap">
+                <a class="ai-card c-rose" href="https://silebahbhsindo.netlify.app/" id="card-bindo">
+                    <div class="card-icon-ring">📖</div>
+                    <div class="card-title">Mata Pelajaran Bahasa Indonesia</div>
+                    <div class="card-subtitle">Kelas 1 · 2 · 3 · 4 · 5 · 6</div>
+                    <div class="card-desc">Bahasa Indonesia berbasis AI. Latihan membaca, menulis, dan memahami teks dengan cara seru.</div>
+                    <div class="card-btn">Mulai Belajar →</div>
+                </a>
+            </div>
+
+            <!-- Card 4: Agama AI -->
+            <div class="card-wrap">
+                <a class="ai-card c-amber" href="https://wampiagama.netlify.app/" id="card-agama">
+                    <div class="card-icon-ring">☪️</div>
+                    <div class="card-title">Mata Pelajaran Agama AI</div>
+                    <div class="card-subtitle">Kelas 1 · 2 · 3 · 4 · 5 · 6</div>
+                    <div class="card-desc">Pembelajaran Pendidikan Agama berbasis AI. Nilai-nilai spiritual yang menyenangkan.</div>
+                    <div class="card-btn">Mulai Belajar →</div>
+                </a>
+            </div>
+
+            <!-- Card 5: Mapel Kelas 4-5-6 -->
+            <div class="card-wrap">
+                <a class="ai-card c-purple" href="https://robotwampi456.netlify.app/index.html" id="card-456">
+                    <div class="card-icon-ring">🤖</div>
+                    <div class="card-title">Mapel Kelas 4-5-6</div>
+                    <div class="card-subtitle">Multi Mata Pelajaran</div>
+                    <div class="card-desc">Berbagai mata pelajaran untuk kelas 4, 5, dan 6 dalam satu platform AI yang canggih.</div>
+                    <div class="card-btn">Mulai Belajar →</div>
+                </a>
+            </div>
+
+            <!-- Card 6: Animasi AI -->
+            <div class="card-wrap">
+                <a class="ai-card c-indigo" href="https://wampianimasi.netlify.app/" id="card-animasi">
+                    <div class="card-icon-ring">🎬</div>
+                    <div class="card-title">Animasi Pembelajaran AI</div>
+                    <div class="card-subtitle">Sejarah Lokal</div>
+                    <div class="card-desc">Belajar Sejarah Kabupaten Madiun melalui animasi interaktif berbasis AI yang menarik.</div>
+                    <div class="card-btn">Mulai Belajar →</div>
+                </a>
+            </div>
+
+            <!-- Card 7: Belajar Bersama AI -->
+            <div class="card-wrap">
+                <a class="ai-card c-teal" href="https://belajarbersamaai.github.io" id="card-belajar">
+                    <div class="card-icon-ring">🌟</div>
+                    <div class="card-title">Belajar Bersama AI</div>
+                    <div class="card-subtitle">Kolaborasi Cerdas</div>
+                    <div class="card-desc">Platform belajar kolaboratif berbasis AI. Belajar bersama teman dengan cara yang menyenangkan.</div>
+                    <div class="card-btn">Mulai Belajar →</div>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="position:relative;z-index:10;text-align:center;padding:1.5rem;border-top:1px solid rgba(255,255,255,0.08);">
+        <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;">© 2025 Media Pembelajaran MP AI · Created by Fudak Winduko</p>
+    </footer>
+
+    <script>
+        // Generate stars
+        const starsBg = document.getElementById('stars-bg');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1;
+            star.style.cssText = `
+                width:${size}px; height:${size}px;
+                top:${Math.random()*100}%;
+                left:${Math.random()*100}%;
+                animation-duration:${Math.random()*4+2}s;
+                animation-delay:${Math.random()*5}s;
+            `;
+            starsBg.appendChild(star);
+        }
+
+        // 3D Tilt Effect
+        document.querySelectorAll('.card-wrap').forEach(wrap => {
+            const card = wrap.querySelector('.ai-card');
+            wrap.addEventListener('mousemove', e => {
+                const rect = wrap.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const rotX = ((y - cy) / cy) * -15;
+                const rotY = ((x - cx) / cx) * 15;
+                card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(10px)`;
+                card.style.boxShadow = `${-rotY*2}px ${rotX*2}px 40px rgba(0,0,0,0.4), 0 0 60px var(--card-glow,rgba(255,255,255,0.1))`;
+            });
+            wrap.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0) rotateY(0) translateZ(0)';
+                card.style.boxShadow = '';
+                card.style.transition = 'transform 0.5s ease, box-shadow 0.5s ease';
+                setTimeout(() => { card.style.transition = 'transform 0.15s ease, box-shadow 0.15s ease'; }, 500);
+            });
+        });
+    </script>
+</body>
 </html>
