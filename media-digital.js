@@ -1322,6 +1322,60 @@ const allDigitalMediaList = [
     bgColor: 'from-purple-400 to-fuchsia-500',
     tag: 'Fase B'
   },
+  {
+    title: 'AGAMA KRISTEN KELAS 1-6',
+    subject: 'Agama Kristen',
+    message: 'Kartu pembelajaran Pendidikan Agama Kristen Kelas 1, 2, 3, 4, 5, dan 6 secara interaktif.',
+    url: 'https://silebahkristen.netlify.app/',
+    icon: 'church',
+    bgColor: 'from-sky-400 to-blue-600',
+    tag: 'Fase A'
+  },
+  {
+    title: 'AGAMA KRISTEN KELAS 1-6',
+    subject: 'Agama Kristen',
+    message: 'Kartu pembelajaran Pendidikan Agama Kristen Kelas 1, 2, 3, 4, 5, dan 6 secara interaktif.',
+    url: 'https://silebahkristen.netlify.app/',
+    icon: 'church',
+    bgColor: 'from-sky-400 to-blue-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'AGAMA KRISTEN KELAS 1-6',
+    subject: 'Agama Kristen',
+    message: 'Kartu pembelajaran Pendidikan Agama Kristen Kelas 1, 2, 3, 4, 5, dan 6 secara interaktif.',
+    url: 'https://silebahkristen.netlify.app/',
+    icon: 'church',
+    bgColor: 'from-sky-400 to-blue-600',
+    tag: 'Fase C'
+  },
+  {
+    title: 'AGAMA KATOLIK KELAS 1-6',
+    subject: 'Agama Katolik',
+    message: 'Kartu pembelajaran Pendidikan Agama Katolik Kelas 1, 2, 3, 4, 5, dan 6 secara interaktif.',
+    url: 'https://silebahkatolik.netlify.app/',
+    icon: 'church',
+    bgColor: 'from-yellow-400 to-orange-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'AGAMA KATOLIK KELAS 1-6',
+    subject: 'Agama Katolik',
+    message: 'Kartu pembelajaran Pendidikan Agama Katolik Kelas 1, 2, 3, 4, 5, dan 6 secara interaktif.',
+    url: 'https://silebahkatolik.netlify.app/',
+    icon: 'church',
+    bgColor: 'from-yellow-400 to-orange-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'AGAMA KATOLIK KELAS 1-6',
+    subject: 'Agama Katolik',
+    message: 'Kartu pembelajaran Pendidikan Agama Katolik Kelas 1, 2, 3, 4, 5, dan 6 secara interaktif.',
+    url: 'https://silebahkatolik.netlify.app/',
+    icon: 'church',
+    bgColor: 'from-yellow-400 to-orange-500',
+    tag: 'Fase C'
+  },
 ];
 
 function openMediaDigitalAndLogActivity(kelas, title, url) {

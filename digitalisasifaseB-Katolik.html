@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital Agama Katolik - Fase B</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    html { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-yellow-400 via-orange-400 to-amber-500">
+  <div class="flex-grow w-full max-w-screen-xl mx-auto min-h-full bg-gradient-to-br from-yellow-400 via-orange-400 to-amber-500 shadow-2xl">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-white/50 px-4 py-2 backdrop-blur-sm" style="height:52px; overflow:visible;">
+      <div class="flex items-center justify-between gap-2 h-full">
+        <button class="rounded-full p-2 hover:bg-gray-100 flex-shrink-0" onclick="redirectWithLoading('pilih-mapel-faseb.html')">
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h1 class="text-base md:text-xl font-bold text-gray-800 flex-1 truncate">Media Digital Agama Katolik - Fase B</h1>
+      </div>
+    </header>
+
+    <div class="p-6">
+      <!-- Kartu tunggal -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-orange-200 cursor-pointer"
+             onclick="openApp('https://silebahkatolik.netlify.app/', 'Agama Katolik Kelas 1-2-3-4-5-6')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full flex items-center justify-center" style="background: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #ea580c 100%);">
+              <svg width="180" height="160" viewBox="0 0 180 160" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tubuh Robot -->
+                <rect x="62" y="72" width="56" height="52" rx="10" fill="#fff" opacity="0.95"/>
+                <!-- Kepala -->
+                <rect x="52" y="30" width="76" height="52" rx="18" fill="#fff" opacity="0.95"/>
+                <!-- Layar wajah -->
+                <rect x="62" y="38" width="56" height="36" rx="10" fill="#f97316"/>
+                <!-- Mata kiri -->
+                <ellipse cx="78" cy="56" rx="8" ry="8" fill="#fff"/>
+                <ellipse cx="78" cy="56" rx="5" ry="5" fill="#fbbf24"/>
+                <circle cx="80" cy="54" r="2" fill="#fff"/>
+                <!-- Mata kanan -->
+                <ellipse cx="102" cy="56" rx="8" ry="8" fill="#fff"/>
+                <ellipse cx="102" cy="56" rx="5" ry="5" fill="#fbbf24"/>
+                <circle cx="104" cy="54" r="2" fill="#fff"/>
+                <!-- Senyum -->
+                <path d="M80 68 Q90 76 100 68" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Antena -->
+                <line x1="90" y1="30" x2="90" y2="14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="90" cy="11" r="5" fill="#38bdf8"/>
+                <!-- Tangan kiri pegang buku -->
+                <rect x="22" y="82" width="40" height="22" rx="6" fill="#fbbf24" opacity="0.95"/>
+                <!-- Salib di buku -->
+                <rect x="40" y="84" width="4" height="16" rx="1" fill="#fff"/>
+                <rect x="34" y="90" width="16" height="4" rx="1" fill="#fff"/>
+                <!-- Nyala lilin kecil -->
+                <ellipse cx="41" cy="83" rx="3" ry="4" fill="#fef08a" opacity="0.95"/>
+                <!-- Tangan kanan -->
+                <rect x="118" y="82" width="40" height="22" rx="6" fill="#fff" opacity="0.9"/>
+                <!-- Kaki -->
+                <rect x="68" y="120" width="18" height="20" rx="6" fill="#f97316"/>
+                <rect x="94" y="120" width="18" height="20" rx="6" fill="#f97316"/>
+                <ellipse cx="77" cy="140" rx="13" ry="6" fill="#ea580c"/>
+                <ellipse cx="103" cy="140" rx="13" ry="6" fill="#ea580c"/>
+                <!-- Detail tubuh -->
+                <circle cx="90" cy="90" r="5" fill="#f97316"/>
+                <rect x="75" y="103" width="30" height="4" rx="2" fill="#fed7aa"/>
+                <!-- Bintang -->
+                <text x="148" y="38" font-size="18" fill="#fff" opacity="0.9">✦</text>
+                <text x="16" y="52" font-size="14" fill="#fff" opacity="0.8">✦</text>
+                <text x="155" y="70" font-size="11" fill="#fef08a" opacity="0.95">✦</text>
+              </svg>
+            </div>
+            <!-- Badge kelas -->
+            <div class="absolute top-2 right-2 inline-block bg-orange-600 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1–6</div>
+            <div class="absolute inset-0 bg-black/10 transition-opacity duration-300 group-hover:bg-transparent"></div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-xl font-bold leading-tight text-gray-800 mb-2">AGAMA KATOLIK</h3>
+            <p class="text-sm text-gray-600 font-medium">Kelas 1 &bull; 2 &bull; 3 &bull; 4 &bull; 5 &bull; 6</p>
+            <p class="text-xs text-gray-500 mt-2">Kartu pembelajaran Pendidikan Agama Katolik untuk semua tingkatan kelas secara interaktif.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+      <div class="flex flex-col items-center">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+          <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+          <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+          <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+          <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+          <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+          <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+          <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+          <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+          <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        </svg>
+        <p class="mt-4 text-xl font-extrabold text-blue-600">Rumah SiLebah EDU</p>
+        <p class="text-sm text-gray-500 mt-1">Sedang memuat materi...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+    function redirectWithLoading(url) { showLoading(); window.location.href = url; }
+    function openApp(url, title) {
+      try {
+        const activityHistory = JSON.parse(localStorage.getItem('activity_history')) || [];
+        const now = new Date();
+        const timestamp = now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        activityHistory.unshift({ timestamp, type: 'Agama Katolik', description: 'Membuka Kartu: ' + title, xp: 5 });
+        if (activityHistory.length > 10) activityHistory.pop();
+        localStorage.setItem('activity_history', JSON.stringify(activityHistory));
+      } catch(e) {}
+      showLoading();
+      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+    }
+    window.addEventListener('pageshow', hideLoading);
+  </script>
+</body>
+</html>

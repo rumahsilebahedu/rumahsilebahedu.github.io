@@ -1,4 +1,4 @@
-﻿// Fungsi untuk menampilkan dan menyembunyikan loading overlay
+// Fungsi untuk menampilkan dan menyembunyikan loading overlay
 function showLoading() {
   document.getElementById('loading-overlay').classList.remove('hidden');
   console.log('showLoading called');
@@ -80,6 +80,36 @@ function addMediaDigitalNotification(title, subject, message, url) {
 
 // Tambahkan notifikasi media digital yang baru ditambahkan
 const digitalMediaList = [
+  {
+    title: 'IPAS AI',
+    subject: 'MAPEL AI',
+    message: 'Media digital "IPAS AI" Kelas 3-6 berbasis AI telah ditambahkan.',
+    url: 'https://silebahipas.netlify.app/'
+  },
+  {
+    title: 'PPKN AI',
+    subject: 'MAPEL AI',
+    message: 'Media digital "PPKN AI" Kelas 1-6 berbasis AI telah ditambahkan.',
+    url: 'https://silebahppkn.netlify.app/'
+  },
+  {
+    title: 'Bahasa Indonesia AI',
+    subject: 'MAPEL AI',
+    message: 'Media digital "Bahasa Indonesia AI" Kelas 1-6 berbasis AI telah ditambahkan.',
+    url: 'https://silebahbhsindo.netlify.app/'
+  },
+  {
+    title: 'Pendidikan Agama Kristen',
+    subject: 'MAPEL UMUM',
+    message: 'Media digital "Pendidikan Agama Kristen" Kelas 1-6 untuk Fase A, B, dan C telah ditambahkan.',
+    url: 'https://silebahkristen.netlify.app/'
+  },
+  {
+    title: 'Pendidikan Agama Katolik',
+    subject: 'MAPEL UMUM',
+    message: 'Media digital "Pendidikan Agama Katolik" Kelas 1-6 untuk Fase A, B, dan C telah ditambahkan.',
+    url: 'https://silebahkatolik.netlify.app/'
+  },
   {
     title: 'Belajar Membaca Bersama',
     subject: 'KELAS INKLUSI',
