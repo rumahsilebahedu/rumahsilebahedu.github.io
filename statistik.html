@@ -235,16 +235,25 @@
 // ======================================================
 var SCRIPT_URL   = 'https://script.google.com/macros/s/AKfycbxxSKi0WAqVK2345ad2zFzH0ZYjPkFwkiflsO2SsaNoYPaEoL4kwLpVQLS0DBmmUivG/exec'; // URL dari Google Apps Script deployment
 var ADMIN_SECRET = 'silebahedu2026';               // Harus sama dengan ADMIN_SECRET di Kode_Statistik.gs
-var ADMIN_PASS   = 'nirmala0903';                    // Password login admin dashboard ini
+var ADMIN_PASS_HASH = '6b373cbcfe0b13812cff943505c3cdc9ce5435bf80c61aa41c41f8efd56cbff1'; // SHA-256 dari password admin
 // ======================================================
 
 var allData = [];
 
+/* ----- HASH UTILITY ----- */
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 /* ----- LOGIN ----- */
-function doLogin() {
+async function doLogin() {
   var pw = document.getElementById('pwInput').value;
   var err = document.getElementById('pwError');
-  if (pw === ADMIN_PASS) {
+  var pwHash = await sha256(pw);
+  if (pwHash === ADMIN_PASS_HASH) {
     err.classList.add('hidden');
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
