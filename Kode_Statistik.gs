@@ -1,20 +1,40 @@
 // ============================================================
 // KODE_STATISTIK.GS — Rumah SiLebah EDU Activity Tracker
 // ============================================================
-// CARA DEPLOY:
-// 1. Buka script.google.com → buat project baru
-// 2. Paste seluruh kode ini
-// 3. Klik Deploy > New deployment > Web App
-// 4. Execute as: Me | Who has access: Anyone
-// 5. Copy URL deployment → tempel di statistik.html pada variabel SCRIPT_URL
+// CARA DEPLOY (Pilih Salah Satu):
+// 
+// METODE A (SANGAT DIREKOMENDASIKAN - CONTAINER BOUND):
+// 1. Buka Google Sheets baru atau lama Anda.
+// 2. Klik menu "Ekstensi" (Extensions) di atas → pilih "Apps Script".
+// 3. Hapus semua kode bawaan, lalu paste seluruh kode di bawah ini.
+// 4. SPREADSHEET_ID di bawah biarkan kosong (tetap "").
+// 
+// METODE B (STANDALONE SCRIPT):
+// 1. Buka script.google.com → klik "New Project".
+// 2. Paste seluruh kode di bawah ini.
+// 3. Buat Google Sheets baru di Google Drive Anda, lalu copy ID Spreadsheet-nya
+//    (ID berada di URL bar: https://docs.google.com/spreadsheets/d/[ID_DI_SINI]/edit).
+// 4. Masukkan ID tersebut pada variabel SPREADSHEET_ID di bawah ini.
 // ============================================================
 
+var SPREADSHEET_ID = ""; // Kosongkan jika menggunakan METODE A
 var SHEET_NAME = "AktivitasRumahSiLebah";
 var ADMIN_SECRET = "silebahedu2026"; // Kunci rahasia untuk GET data
 
+function getSpreadsheet() {
+  if (SPREADSHEET_ID && SPREADSHEET_ID.trim() !== "") {
+    return SpreadsheetApp.openById(SPREADSHEET_ID);
+  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    throw new Error("Spreadsheet tidak ditemukan! Jika Anda membuat script langsung dari script.google.com (Metode B), silakan isi variabel SPREADSHEET_ID dengan ID Google Sheets Anda.");
+  }
+  return ss;
+}
+
 function doPost(e) {
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = getSpreadsheet();
     var sheet = ss.getSheetByName(SHEET_NAME);
 
     // Buat sheet baru jika belum ada
@@ -60,7 +80,7 @@ function doGet(e) {
   }
 
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = getSpreadsheet();
     var sheet = ss.getSheetByName(SHEET_NAME);
     
     if (!sheet) {
