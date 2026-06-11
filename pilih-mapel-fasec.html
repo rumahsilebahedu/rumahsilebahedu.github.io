@@ -227,9 +227,30 @@
       <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
       <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
     </div>
-        </div>
-      </div>
-    </div>
+  <script>
+    (function() {
+      var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJaS4ow7lxJwbDNQKDlySKHGqfu8FpaMt0fVxgQ6yU_JRJIjvAGT4-X5PJ0qOM0jMDiA/exec";
+      var rawNama = localStorage.getItem("user_nama_depan") || "Anonim";
+      var rawRole = localStorage.getItem("user_role") || "siswa";
+      var rawKelas = localStorage.getItem("user_kelas") || "-";
+      
+      var data = {
+        waktu: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        nama: rawNama,
+        role: rawRole.toLowerCase() === "guru" ? "Guru" : "Siswa",
+        kelas: rawKelas,
+        fitur: "Fase C",
+        halaman: window.location.pathname.split("/").pop()
+      };
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      }).catch(function(err) { console.warn("Tracking failed:", err); });
+    })();
+  </script>
 </body>
 </html> 
 
