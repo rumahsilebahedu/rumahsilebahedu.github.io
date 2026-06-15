@@ -86,28 +86,179 @@ function doGet(e) {
     var sheet = ss.getSheetByName(SHEET_NAME);
     
     if (!sheet) {
-      return ContentService.createTextOutput(JSON.stringify({ status: "success", data: [] }))
-                           .setMimeType(ContentService.MimeType.JSON);
+      return ContentService.createTextOutput(JSON.stringify({ 
+        status: "success", 
+        isAggregated: true, 
+        summary: { totalAccess: 0, topFitur: "-", uniqueUsers: 0, siswaAccess: 0 }, 
+        fiturCounts: {}, 
+        roleCounts: {}, 
+        kecamatanCounts: {}, 
+        mapelStats: {}, 
+        recentData: [] 
+      })).setMimeType(ContentService.MimeType.JSON);
     }
 
     var rows = sheet.getDataRange().getValues();
-    var data = [];
     
-    // index 0 adalah header, data dimulai dari baris index 1
+    // Jika data sangat sedikit (hanya header atau kosong)
+    if (rows.length <= 1) {
+      return ContentService.createTextOutput(JSON.stringify({ 
+        status: "success", 
+        isAggregated: true, 
+        summary: { totalAccess: 0, topFitur: "-", uniqueUsers: 0, siswaAccess: 0 }, 
+        fiturCounts: {}, 
+        roleCounts: {}, 
+        kecamatanCounts: {}, 
+        mapelStats: {}, 
+        recentData: [] 
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Inisialisasi variabel agregasi
+    var totalAccess = rows.length - 1;
+    var uniqueNames = {};
+    var siswaAccess = 0;
+    var fiturCounts = {};
+    var roleCounts = { "siswa": 0, "guru": 0 };
+    var kecamatanCounts = {};
+    
+    var categories = {
+      'Fase A': {}, 'Fase B': {}, 'Fase C': {}, 'Inklusi': {}, 'AI': {}, 'MP IFP': {}, 'TES GB': {}
+    };
+    var mapelCategoriesList = ['Fase A', 'Fase B', 'Fase C', 'Inklusi', 'AI', 'MP IFP', 'TES GB'];
+
+    // Proses data secara efisien dalam satu loop
     for (var i = 1; i < rows.length; i++) {
-      data.push({
-        waktu: rows[i][0],
-        nama: rows[i][1],
-        role: rows[i][2],
-        kelas: rows[i][3],
-        fitur: rows[i][4],
-        halaman: rows[i][5],
-        kecamatan: rows[i][6] || "-"
+      var row = rows[i];
+      var waktu = row[0];
+      var nama = String(row[1] || "Anonim").trim();
+      var role = String(row[2] || "-").trim();
+      var kelas = String(row[3] || "-").trim();
+      var fit = String(row[4] || "-").trim();
+      var halaman = String(row[5] || "-").trim();
+      var kecamatan = String(row[6] || "-").trim();
+      
+      // Lewati baris yang benar-benar kosong
+      if (nama === "" && role === "-" && fit === "-") {
+        totalAccess--;
+        continue;
+      }
+      
+      // 1. Unique users
+      uniqueNames[nama] = true;
+      
+      // 2. Role count
+      var roleLower = role.toLowerCase();
+      if (roleLower === 'siswa') {
+        siswaAccess++;
+        roleCounts.siswa++;
+      } else if (roleLower === 'guru') {
+        roleCounts.guru++;
+      }
+      
+      // 3. Fitur count
+      fiturCounts[fit] = (fiturCounts[fit] || 0) + 1;
+      
+      // 4. Kecamatan count
+      if (kecamatan !== "-" && kecamatan !== "") {
+        var kecNorm = kecamatan.charAt(0).toUpperCase() + kecamatan.slice(1).toLowerCase();
+        kecamatanCounts[kecNorm] = (kecamatanCounts[kecNorm] || 0) + 1;
+      }
+      
+      // 5. Mapel Stats & Leaderboard
+      var userKey = nama + "||" + role + "||" + kecamatan;
+      
+      // Helper function inside loop scope
+      var addClickAgg = function(cat, item) {
+        if (!categories[cat][item]) {
+          categories[cat][item] = { count: 0, users: {} };
+        }
+        categories[cat][item].count++;
+        if (!categories[cat][item].users[userKey]) {
+          categories[cat][item].users[userKey] = {
+            nama: nama,
+            role: role,
+            kecamatan: kecamatan,
+            count: 0
+          };
+        }
+        categories[cat][item].users[userKey].count++;
+      };
+
+      if (fit === 'MP IFP') {
+        addClickAgg('MP IFP', 'Media Pembelajaran IFP');
+      } else if (fit === 'TES GB') {
+        addClickAgg('TES GB', 'Test Gaya Belajar');
+      } else {
+        for (var cIdx = 0; cIdx < mapelCategoriesList.length; cIdx++) {
+          var cat = mapelCategoriesList[cIdx];
+          var prefix = cat + " - ";
+          if (halaman.indexOf(prefix) === 0) {
+            var mapelName = halaman.substring(prefix.length);
+            addClickAgg(cat, mapelName);
+            break;
+          }
+        }
+      }
+    }
+
+    // Hitung Fitur Terpopuler
+    var topFitur = "-";
+    var maxFiturVal = -1;
+    for (var f in fiturCounts) {
+      if (fiturCounts[f] > maxFiturVal) {
+        maxFiturVal = fiturCounts[f];
+        topFitur = f;
+      }
+    }
+
+    var uniqueUsersCount = Object.keys(uniqueNames).length;
+
+    // Ambil 1000 data terakhir untuk riwayat aktivitas (recentData)
+    var recentData = [];
+    var limit = Math.min(1001, rows.length); // ambil baris-baris akhir
+    for (var j = rows.length - 1; j >= rows.length - limit + 1; j--) {
+      if (j <= 0) break;
+      var rRow = rows[j];
+      var rNama = String(rRow[1] || "").trim();
+      var rRole = String(rRow[2] || "").trim();
+      var rFitur = String(rRow[4] || "").trim();
+      
+      // Lewati jika baris kosong
+      if (rNama === "" && rRole === "" && rFitur === "") {
+        continue;
+      }
+
+      recentData.push({
+        waktu: rRow[0],
+        nama: rRow[1] || "Anonim",
+        role: rRow[2] || "-",
+        kelas: rRow[3] || "-",
+        fitur: rRow[4] || "-",
+        halaman: rRow[5] || "-",
+        kecamatan: rRow[6] || "-"
       });
     }
 
-    return ContentService.createTextOutput(JSON.stringify({ status: "success", data: data }))
+    var result = {
+      status: "success",
+      isAggregated: true,
+      summary: {
+        totalAccess: totalAccess,
+        topFitur: topFitur,
+        uniqueUsers: uniqueUsersCount,
+        siswaAccess: siswaAccess
+      },
+      fiturCounts: fiturCounts,
+      roleCounts: roleCounts,
+      kecamatanCounts: kecamatanCounts,
+      mapelStats: categories,
+      recentData: recentData
+    };
+
+    return ContentService.createTextOutput(JSON.stringify(result))
                          .setMimeType(ContentService.MimeType.JSON);
+
   } catch (error) {
     return ContentService.createTextOutput(JSON.stringify({ status: "error", message: error.toString() }))
                          .setMimeType(ContentService.MimeType.JSON);

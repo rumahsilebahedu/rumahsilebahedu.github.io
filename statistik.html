@@ -133,9 +133,9 @@
     <div id="errorState" class="hidden fade-in">
       <div class="glass rounded-3xl p-8 text-center max-w-xl mx-auto">
         <span class="material-symbols-outlined block text-yellow-500 mb-3" style="font-size:4rem">build</span>
-        <h3 class="font-black text-white text-xl mb-2">Perlu Konfigurasi URL</h3>
-        <p class="text-slate-300 text-sm mb-5">Ganti variabel <code class="bg-slate-800 px-1.5 py-0.5 rounded text-[#ffde59] font-bold">SCRIPT_URL</code> di file ini dengan URL dari Google Apps Script kamu.</p>
-        <div class="text-left bg-slate-900/60 rounded-2xl p-5 text-sm space-y-3 text-slate-400 mb-5 border border-slate-850">
+        <h3 id="errorTitle" class="font-black text-white text-xl mb-2">Perlu Konfigurasi URL</h3>
+        <p id="errorDesc" class="text-slate-300 text-sm mb-5">Ganti variabel <code class="bg-slate-800 px-1.5 py-0.5 rounded text-[#ffde59] font-bold">SCRIPT_URL</code> di file ini dengan URL dari Google Apps Script kamu.</p>
+        <div id="errorSteps" class="text-left bg-slate-900/60 rounded-2xl p-5 text-sm space-y-3 text-slate-400 mb-5 border border-slate-850">
           <p><span class="font-bold text-[#ffde59]">Langkah 1:</span> Buka <a href="https://script.google.com" target="_blank" class="text-[#ffde59] underline font-semibold">script.google.com</a></p>
           <p><span class="font-bold text-[#ffde59]">Langkah 2:</span> Buat project baru → paste kode dari file <code class="bg-slate-800 border border-slate-700 px-1 rounded">Kode_Statistik.gs</code></p>
           <p><span class="font-bold text-[#ffde59]">Langkah 3:</span> Klik <strong>Deploy → New Deployment → Web App</strong></p>
@@ -372,18 +372,68 @@ function loadData() {
   setState('loading');
   if (SCRIPT_URL.indexOf('GANTI') > -1) { setState('error'); return; }
 
+  // Reset error state UI just in case
+  var titleEl = document.getElementById('errorTitle');
+  var descEl = document.getElementById('errorDesc');
+  var stepsEl = document.getElementById('errorSteps');
+  if (titleEl) titleEl.textContent = 'Perlu Konfigurasi URL';
+  if (descEl) descEl.innerHTML = 'Ganti variabel <code class="bg-slate-800 px-1.5 py-0.5 rounded text-[#ffde59] font-bold">SCRIPT_URL</code> di file ini dengan URL dari Google Apps Script kamu.';
+  if (stepsEl) stepsEl.classList.remove('hidden');
+
   fetch(SCRIPT_URL + '?secret=' + ADMIN_SECRET)
-    .then(function(r){ return r.json(); })
+    .then(function(r){ 
+      if (!r.ok) {
+        throw new Error('HTTP status ' + r.status);
+      }
+      return r.json(); 
+    })
     .then(function(res){
-      if (res.status === 'success' && res.data && res.data.length > 0) {
-        allData = res.data.reverse();
-        renderAll(allData);
-        setState('data');
+      if (res && res.status === 'success') {
+        if (res.isAggregated) {
+          // Pre-aggregated mode (optimasi untuk data besar s.d 100.000+ baris)
+          allData = res.recentData || [];
+          renderAllAggregated(res);
+          setState('data');
+        } else if (res.data && res.data.length > 0) {
+          // Backward-compatible mode (support script lama yang kirim array data raw)
+          allData = res.data.filter(function(d) {
+            return d && (d.waktu || d.nama || d.fitur);
+          }).reverse();
+          
+          if (allData.length > 0) {
+            renderAll(allData);
+            setState('data');
+          } else {
+            setState('empty');
+          }
+        } else {
+          setState('empty');
+        }
+      } else if (res && res.status === 'error') {
+        showErrorMessage('Google Apps Script Error: ' + res.message);
       } else {
         setState('empty');
       }
     })
-    .catch(function(){ setState('error'); });
+    .catch(function(err){
+      console.error('Error loading data:', err);
+      if (SCRIPT_URL === '' || SCRIPT_URL.includes('URL_APPS_SCRIPT') || SCRIPT_URL.includes('GANTI')) {
+        setState('error');
+      } else {
+        showErrorMessage('Gagal memuat data statistik.<br>Detail Error: <strong>' + err.message + '</strong><br><br>Kemungkinan penyebab:<br>1. Ada data kosong/salah format di Google Sheet.<br>2. Kuota harian/eksekusi Google Apps Script telah habis.<br>3. Google Sheet terlalu besar atau lambat merespon.<br><br>Silakan periksa Console Developer (tekan F12) untuk melihat detail error JavaScript.');
+      }
+    });
+}
+
+function showErrorMessage(msg) {
+  setState('error');
+  var titleEl = document.getElementById('errorTitle');
+  var descEl = document.getElementById('errorDesc');
+  var stepsEl = document.getElementById('errorSteps');
+  
+  if (titleEl) titleEl.textContent = 'Gagal Memuat Data';
+  if (descEl) descEl.innerHTML = msg;
+  if (stepsEl) stepsEl.classList.add('hidden');
 }
 
 function setState(s) {
@@ -408,20 +458,48 @@ function renderAll(data) {
   applyFilter();
 }
 
+/* ----- RENDER ALL AGGREGATED (OPTIMASI DATA BESAR) ----- */
+function renderAllAggregated(res) {
+  renderSummary(res.summary);
+  renderBarChart(res.fiturCounts);
+  renderPieChart(res.roleCounts);
+  renderRoleBarChart(res.roleCounts);
+  renderFeaturePieChart(res.fiturCounts);
+  renderKecamatanCharts(res.kecamatanCounts);
+  renderMapelStats(res.mapelStats);
+  renderMapelCharts(res.mapelStats);
+  populateFilters(res.recentData);
+  applyFilter();
+}
+
 /* ----- SUMMARY CARDS ----- */
 function renderSummary(data) {
-  var counts = {};
-  data.forEach(function(d){ counts[d.fitur] = (counts[d.fitur]||0)+1; });
-  var sorted = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a]; });
-  var top = sorted[0] || '-';
-  var unik = new Set(data.map(function(d){ return d.nama; })).size;
-  var siswa = data.filter(function(d){ return d.role.toLowerCase() === 'siswa'; }).length;
+  var valueTotal, valueTop, valueUnik, valueSiswa;
+  
+  if (Array.isArray(data)) {
+    var counts = {};
+    data.forEach(function(d){ 
+      var fit = String(d.fitur || "-");
+      counts[fit] = (counts[fit]||0)+1; 
+    });
+    var sorted = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a]; });
+    valueTotal = data.length;
+    valueTop = sorted[0] || '-';
+    valueUnik = new Set(data.map(function(d){ return String(d.nama || "Anonim"); })).size;
+    valueSiswa = data.filter(function(d){ return String(d.role || "").toLowerCase() === 'siswa'; }).length;
+  } else {
+    var d = data || {};
+    valueTotal = d.totalAccess || 0;
+    valueTop = d.topFitur || "-";
+    valueUnik = d.uniqueUsers || 0;
+    valueSiswa = d.siswaAccess || 0;
+  }
 
   var cards = [
-    {icon:'touch_app',   label:'Total Akses',     value: data.length, grad:'from-yellow-400 to-amber-500', txtClass:'text-yellow-400'},
-    {icon:'star',        label:'Fitur Terpopuler', value: top,         grad:'from-purple-400 to-indigo-500', txtClass:'text-purple-400'},
-    {icon:'group',       label:'Pengguna Unik',    value: unik,        grad:'from-emerald-400 to-teal-500',   txtClass:'text-emerald-400'},
-    {icon:'school',      label:'Akses Siswa',      value: siswa,       grad:'from-pink-400 to-rose-500',     txtClass:'text-pink-400'}
+    {icon:'touch_app',   label:'Total Akses',     value: valueTotal, grad:'from-yellow-400 to-amber-500', txtClass:'text-yellow-400'},
+    {icon:'star',        label:'Fitur Terpopuler', value: valueTop,         grad:'from-purple-400 to-indigo-500', txtClass:'text-purple-400'},
+    {icon:'group',       label:'Pengguna Unik',    value: valueUnik,        grad:'from-emerald-400 to-teal-500',   txtClass:'text-emerald-400'},
+    {icon:'school',      label:'Akses Siswa',      value: valueSiswa,       grad:'from-pink-400 to-rose-500',     txtClass:'text-pink-400'}
   ];
 
   document.getElementById('summaryCards').innerHTML = cards.map(function(c){
@@ -448,7 +526,18 @@ function renderBarChart(data) {
   };
   var counts  = {};
   FITURS.forEach(function(f){ counts[f] = 0; });
-  data.forEach(function(d){ if (counts.hasOwnProperty(d.fitur)) counts[d.fitur]++; });
+  
+  if (Array.isArray(data)) {
+    data.forEach(function(d){ 
+      var fit = String(d.fitur || "");
+      if (counts.hasOwnProperty(fit)) counts[fit]++; 
+    });
+  } else {
+    var dObj = data || {};
+    FITURS.forEach(function(f){
+      counts[f] = dObj[f] || 0;
+    });
+  }
   var maxVal  = Math.max.apply(null, FITURS.map(function(f){ return counts[f]; })) || 1;
 
   var barDiv   = document.getElementById('barChart');
@@ -476,9 +565,17 @@ function renderBarChart(data) {
 
 /* ----- PIE CHART ----- */
 function renderPieChart(data) {
-  var siswa = data.filter(function(d){ return d.role.toLowerCase() === 'siswa'; }).length;
-  var guru  = data.length - siswa;
-  var total = siswa + guru || 1;
+  var siswa, guru, total;
+  if (Array.isArray(data)) {
+    siswa = data.filter(function(d){ return String(d.role || "").toLowerCase() === 'siswa'; }).length;
+    guru  = data.length - siswa;
+    total = siswa + guru || 1;
+  } else {
+    var dObj = data || {};
+    siswa = dObj.siswa || 0;
+    guru = dObj.guru || 0;
+    total = siswa + guru || 1;
+  }
   var segs  = [
     {label:'Siswa', val:siswa, color:'#ffde59'},
     {label:'Guru',  val:guru,  color:'#3b82f6'}
@@ -502,14 +599,14 @@ function renderPieChart(data) {
   // Donut hole
   ctx.beginPath();
   ctx.arc(100, 100, 52, 0, 2 * Math.PI);
-  ctx.fillStyle = '#1e2230'; // Match card-bg/glass container color closely
+  ctx.fillStyle = '#1e2230';
   ctx.fill();
 
   // Center text
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 24px "Plus Jakarta Sans",sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(data.length, 100, 107);
+  ctx.fillText(total, 100, 107);
   ctx.font = '600 10px "Plus Jakarta Sans",sans-serif';
   ctx.fillStyle = '#94a3b8';
   ctx.fillText('Total', 100, 122);
@@ -524,8 +621,15 @@ function renderPieChart(data) {
 
 /* ----- ROLE BAR CHART ----- */
 function renderRoleBarChart(data) {
-  var siswa = data.filter(function(d){ return d.role.toLowerCase() === 'siswa'; }).length;
-  var guru  = data.length - siswa;
+  var siswa, guru;
+  if (Array.isArray(data)) {
+    siswa = data.filter(function(d){ return String(d.role || "").toLowerCase() === 'siswa'; }).length;
+    guru  = data.length - siswa;
+  } else {
+    var dObj = data || {};
+    siswa = dObj.siswa || 0;
+    guru = dObj.guru || 0;
+  }
   var maxVal = Math.max(siswa, guru) || 1;
 
   var barDiv = document.getElementById('roleBarChart');
@@ -558,8 +662,6 @@ function renderRoleBarChart(data) {
   }
 }
 
-/* ----- KECAMATAN CHARTS ----- */
-
 /* ----- FEATURE PIE CHART ----- */
 function renderFeaturePieChart(data) {
   var FITURS  = ['Fase A','Fase B','Fase C','Inklusi','AI','Media Digital','MP IFP','TES GB'];
@@ -575,9 +677,22 @@ function renderFeaturePieChart(data) {
   };
   var counts  = {};
   FITURS.forEach(function(f){ counts[f] = 0; });
-  data.forEach(function(d){ if (counts.hasOwnProperty(d.fitur)) counts[d.fitur]++; });
   
-  var total = data.length || 1;
+  var total = 0;
+  if (Array.isArray(data)) {
+    data.forEach(function(d){ 
+      var fit = String(d.fitur || "");
+      if (counts.hasOwnProperty(fit)) counts[fit]++; 
+    });
+    total = data.length || 1;
+  } else {
+    var dObj = data || {};
+    FITURS.forEach(function(f){
+      counts[f] = dObj[f] || 0;
+      total += counts[f];
+    });
+    if (total === 0) total = 1;
+  }
 
   var canvas = document.getElementById('featurePieCanvas');
   var legendDiv = document.getElementById('featurePieLegend');
@@ -631,13 +746,20 @@ function renderFeaturePieChart(data) {
 /* ----- KECAMATAN CHARTS ----- */
 function renderKecamatanCharts(data) {
   var counts = {};
-  data.forEach(function(d) {
-    var kec = d.kecamatan || "";
-    if (kec && kec !== "-" && kec.trim() !== "") {
-      var norm = kec.charAt(0).toUpperCase() + kec.slice(1).toLowerCase().trim();
-      counts[norm] = (counts[norm] || 0) + 1;
-    }
-  });
+  if (Array.isArray(data)) {
+    data.forEach(function(d) {
+      var kec = d.kecamatan;
+      if (kec !== undefined && kec !== null) {
+        var kecStr = String(kec).trim();
+        if (kecStr !== "" && kecStr !== "-") {
+          var norm = kecStr.charAt(0).toUpperCase() + kecStr.slice(1).toLowerCase();
+          counts[norm] = (counts[norm] || 0) + 1;
+        }
+      }
+    });
+  } else {
+    counts = data || {};
+  }
 
   var kecList = Object.keys(counts).map(function(k) {
     return { name: k, count: counts[k] };
@@ -737,55 +859,60 @@ function renderKecamatanCharts(data) {
 
 /* ----- DETAIL MAPEL LEADERBOARD ----- */
 function renderMapelStats(data) {
-  var categories = {
-    'Fase A': {},
-    'Fase B': {},
-    'Fase C': {},
-    'Inklusi': {},
-    'AI': {},
-    'MP IFP': {},
-    'TES GB': {}
-  };
+  var categories;
+  if (Array.isArray(data)) {
+    categories = {
+      'Fase A': {},
+      'Fase B': {},
+      'Fase C': {},
+      'Inklusi': {},
+      'AI': {},
+      'MP IFP': {},
+      'TES GB': {}
+    };
 
-  data.forEach(function(d) {
-    var hal = d.halaman || "";
-    var fit = d.fitur || "";
-    var rawNama = d.nama || "Anonim";
-    var rawRole = d.role || "-";
-    var rawKec = d.kecamatan || "-";
-    var userKey = rawNama + "||" + rawRole + "||" + rawKec;
+    data.forEach(function(d) {
+      var hal = String(d.halaman || "");
+      var fit = String(d.fitur || "");
+      var rawNama = String(d.nama || "Anonim");
+      var rawRole = String(d.role || "-");
+      var rawKec = String(d.kecamatan || "-");
+      var userKey = rawNama + "||" + rawRole + "||" + rawKec;
 
-    function addClick(cat, item) {
-      if (!categories[cat][item]) {
-        categories[cat][item] = { count: 0, users: {} };
+      function addClick(cat, item) {
+        if (!categories[cat][item]) {
+          categories[cat][item] = { count: 0, users: {} };
+        }
+        categories[cat][item].count++;
+        if (!categories[cat][item].users[userKey]) {
+          categories[cat][item].users[userKey] = {
+            nama: rawNama,
+            role: rawRole,
+            kecamatan: rawKec,
+            count: 0
+          };
+        }
+        categories[cat][item].users[userKey].count++;
       }
-      categories[cat][item].count++;
-      if (!categories[cat][item].users[userKey]) {
-        categories[cat][item].users[userKey] = {
-          nama: rawNama,
-          role: rawRole,
-          kecamatan: rawKec,
-          count: 0
-        };
-      }
-      categories[cat][item].users[userKey].count++;
-    }
 
-    if (fit === 'MP IFP') {
-      addClick('MP IFP', 'Media Pembelajaran IFP');
-    } else if (fit === 'TES GB') {
-      addClick('TES GB', 'Test Gaya Belajar');
-    } else {
-      for (var cat in categories) {
-        var prefix = cat + " - ";
-        if (hal.indexOf(prefix) === 0) {
-          var mapelName = hal.substring(prefix.length);
-          addClick(cat, mapelName);
-          break;
+      if (fit === 'MP IFP') {
+        addClick('MP IFP', 'Media Pembelajaran IFP');
+      } else if (fit === 'TES GB') {
+        addClick('TES GB', 'Test Gaya Belajar');
+      } else {
+        for (var cat in categories) {
+          var prefix = cat + " - ";
+          if (hal.indexOf(prefix) === 0) {
+            var mapelName = hal.substring(prefix.length);
+            addClick(cat, mapelName);
+            break;
+          }
         }
       }
-    }
-  });
+    });
+  } else {
+    categories = data || {};
+  }
 
   var container = document.getElementById('mapelStatsContainer');
   if (!container) return;
@@ -826,7 +953,8 @@ function renderMapelStats(data) {
         });
 
         var userListHtml = sortedUsers.map(function(u) {
-          var displayRole = u.role.toLowerCase() === 'guru' ? 'Guru' : 'Siswa';
+          var uRole = String(u.role || "").toLowerCase();
+          var displayRole = uRole === 'guru' ? 'Guru' : 'Siswa';
           return '<div class="text-[9px] text-slate-400 py-0.5 border-b border-white/5 last:border-b-0">'
             + '<span class="font-bold text-slate-200">' + u.nama + '</span> '
             + '<span class="text-[8px] bg-white/5 px-1 py-0.2 rounded text-slate-400 uppercase">' + displayRole + '</span> '
@@ -860,28 +988,38 @@ function renderMapelCharts(data) {
   var categories = ['Fase A', 'Fase B', 'Fase C', 'Inklusi', 'AI', 'MP IFP', 'TES GB'];
   var counts = {};
 
-  data.forEach(function(d) {
-    var hal = d.halaman || "";
-    var fit = d.fitur || "";
-    
-    if (fit === 'MP IFP') {
-      var name = "Media Pembelajaran IFP";
-      counts[name] = (counts[name] || 0) + 1;
-    } else if (fit === 'TES GB') {
-      var name = "Test Gaya Belajar";
-      counts[name] = (counts[name] || 0) + 1;
-    } else {
-      for (var i = 0; i < categories.length; i++) {
-        var cat = categories[i];
-        var prefix = cat + " - ";
-        if (hal.indexOf(prefix) === 0) {
-          var mapelName = hal.substring(prefix.length);
-          counts[mapelName] = (counts[mapelName] || 0) + 1;
-          break;
+  if (Array.isArray(data)) {
+    data.forEach(function(d) {
+      var hal = String(d.halaman || "");
+      var fit = String(d.fitur || "");
+      
+      if (fit === 'MP IFP') {
+        var name = "Media Pembelajaran IFP";
+        counts[name] = (counts[name] || 0) + 1;
+      } else if (fit === 'TES GB') {
+        var name = "Test Gaya Belajar";
+        counts[name] = (counts[name] || 0) + 1;
+      } else {
+        for (var i = 0; i < categories.length; i++) {
+          var cat = categories[i];
+          var prefix = cat + " - ";
+          if (hal.indexOf(prefix) === 0) {
+            var mapelName = hal.substring(prefix.length);
+            counts[mapelName] = (counts[mapelName] || 0) + 1;
+            break;
+          }
         }
       }
+    });
+  } else {
+    var mapelStatsObj = data || {};
+    for (var cat in mapelStatsObj) {
+      var items = mapelStatsObj[cat] || {};
+      for (var item in items) {
+        counts[item] = (counts[item] || 0) + (items[item].count || 0);
+      }
     }
-  });
+  }
 
   var mapelList = Object.keys(counts).map(function(m) {
     return { name: m, count: counts[m] };
@@ -999,9 +1137,11 @@ function renderTable(data, totalCount) {
   };
 
   document.getElementById('dataTable').innerHTML = data.length ? data.map(function(d, i){
-    var rc = roleColors[d.role.toLowerCase()] || 'bg-slate-800 text-slate-400';
-    var fc = fiturColors[d.fitur] || 'bg-slate-800 text-slate-400';
-    var kec = d.kecamatan || '-';
+    var dRole = String(d.role || "").toLowerCase();
+    var dFitur = String(d.fitur || "");
+    var rc = roleColors[dRole] || 'bg-slate-800 text-slate-400';
+    var fc = fiturColors[dFitur] || 'bg-slate-800 text-slate-400';
+    var kec = String(d.kecamatan || '-');
     return '<tr class="border-b border-slate-800/60 hover:bg-yellow-400/5 transition-colors">'
       +'<td class="py-3 pr-4 text-xs text-slate-500 whitespace-nowrap">'+d.waktu+'</td>'
       +'<td class="py-3 pr-4 font-bold text-slate-200 text-sm">'+d.nama+'</td>'
@@ -1015,15 +1155,18 @@ function renderTable(data, totalCount) {
 
 /* ----- FILTER ----- */
 function populateFilters(data) {
-  var fiturs = [...new Set(data.map(function(d){ return d.fitur; }))];
+  var fiturs = [...new Set(data.map(function(d){ return String(d.fitur || ""); }).filter(Boolean))];
   var sel = document.getElementById('filterFitur');
   sel.innerHTML = '<option value="">Semua Fitur</option>'
     + fiturs.map(function(f){ return '<option value="'+f+'">'+f+'</option>'; }).join('');
 
   var kecamatans = [...new Set(data.map(function(d){
-    var k = d.kecamatan || "";
-    if (k && k !== "-" && k.trim() !== "") {
-      return k.charAt(0).toUpperCase() + k.slice(1).toLowerCase().trim();
+    var k = d.kecamatan;
+    if (k !== undefined && k !== null) {
+      var kStr = String(k).trim();
+      if (kStr && kStr !== "-") {
+        return kStr.charAt(0).toUpperCase() + kStr.slice(1).toLowerCase();
+      }
     }
     return "";
   }).filter(Boolean))].sort();
@@ -1043,11 +1186,17 @@ function applyFilter() {
   var filtered = allData.filter(function(d){
     var matchKec = true;
     if (fKec) {
-      var k = d.kecamatan || "";
-      var norm = k.charAt(0).toUpperCase() + k.slice(1).toLowerCase().trim();
+      var k = d.kecamatan;
+      var norm = "";
+      if (k !== undefined && k !== null) {
+        var kStr = String(k).trim();
+        norm = kStr.charAt(0).toUpperCase() + kStr.slice(1).toLowerCase();
+      }
       matchKec = (norm === fKec);
     }
-    return (!fFitur || d.fitur === fFitur) && (!fRole || d.role.toLowerCase() === fRole.toLowerCase()) && matchKec;
+    var dFitur = String(d.fitur || "");
+    var dRole = String(d.role || "").toLowerCase();
+    return (!fFitur || dFitur === fFitur) && (!fRole || dRole === fRole.toLowerCase()) && matchKec;
   });
 
   var finalData = filtered;
