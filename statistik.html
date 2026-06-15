@@ -162,24 +162,108 @@
       <!-- Charts Row -->
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
 
-        <!-- Bar Chart -->
+        <!-- Column Left: Bar Charts -->
+        <div class="lg:col-span-3 flex flex-col gap-6">
+          <!-- Fitur Bar Chart -->
+          <div class="glass rounded-3xl p-6 fade-in flex flex-col justify-between flex-1">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-[#ffde59]">bar_chart</span>
+              <h3 class="font-black text-white">Penggunaan per Fitur (Batang)</h3>
+            </div>
+            <div id="barChart" class="flex items-end gap-3 h-44 border-b border-slate-700 pb-1"></div>
+            <div id="barLabels" class="flex gap-3 mt-3"></div>
+          </div>
+
+          <!-- Role Bar Chart -->
+          <div class="glass rounded-3xl p-6 fade-in flex flex-col justify-between flex-1">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-[#ffde59]">bar_chart</span>
+              <h3 class="font-black text-white">Role Pengguna (Batang)</h3>
+            </div>
+            <div id="roleBarChart" class="flex items-end gap-6 h-44 border-b border-slate-700 pb-1 px-12"></div>
+            <div id="roleBarLabels" class="flex gap-6 mt-3 px-12"></div>
+          </div>
+        </div>
+
+        <!-- Column Right: Donut Charts -->
+        <div class="lg:col-span-2 flex flex-col gap-6">
+          <!-- Fitur Donut Chart -->
+          <div class="glass rounded-3xl p-6 fade-in flex flex-col items-center justify-between flex-1">
+            <div class="flex items-center gap-2 mb-4 self-start">
+              <span class="material-symbols-outlined text-[#ffde59]">donut_large</span>
+              <h3 class="font-black text-white">Distribusi Fitur</h3>
+            </div>
+            <canvas id="featurePieCanvas" width="200" height="200" class="w-full max-w-[150px] aspect-square"></canvas>
+            <div id="featurePieLegend" class="flex gap-3 mt-4 flex-wrap justify-center text-[10px]"></div>
+          </div>
+
+          <!-- Role Donut Chart -->
+          <div class="glass rounded-3xl p-6 fade-in flex flex-col items-center justify-between flex-1">
+            <div class="flex items-center gap-2 mb-4 self-start">
+              <span class="material-symbols-outlined text-[#ffde59]">donut_large</span>
+              <h3 class="font-black text-white">Role Pengguna</h3>
+            </div>
+            <canvas id="pieCanvas" width="200" height="200" class="w-full max-w-[150px] aspect-square"></canvas>
+            <div id="pieLegend" class="flex gap-4 mt-4 flex-wrap justify-center text-[10px]"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Kecamatan Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+        <!-- Kecamatan Bar Chart -->
+        <div class="glass rounded-3xl p-6 lg:col-span-3 fade-in flex flex-col justify-between flex-1">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="material-symbols-outlined text-[#ffde59]">bar_chart</span>
+            <h3 class="font-black text-white">Top 10 Kecamatan Teraktif (Batang)</h3>
+          </div>
+          <div id="kecamatanBarChart" class="flex items-end gap-3 h-44 border-b border-slate-700 pb-1"></div>
+          <div id="kecamatanBarLabels" class="flex gap-3 mt-3"></div>
+        </div>
+
+        <!-- Kecamatan Donut Chart -->
+        <div class="glass rounded-3xl p-6 lg:col-span-2 fade-in flex flex-col items-center justify-between flex-1">
+          <div class="flex items-center gap-2 mb-4 self-start">
+            <span class="material-symbols-outlined text-[#ffde59]">donut_large</span>
+            <h3 class="font-black text-white">Distribusi Kecamatan</h3>
+          </div>
+          <canvas id="kecamatanPieCanvas" width="200" height="200" class="w-full max-w-[150px] aspect-square"></canvas>
+          <div id="kecamatanPieLegend" class="flex gap-3 mt-4 flex-wrap justify-center text-[10px]"></div>
+        </div>
+      </div>
+
+      <!-- Mapel Stats Leaderboard -->
+      <div class="glass rounded-3xl p-6 mb-8 fade-in">
+        <div class="flex items-center gap-2 mb-6">
+          <span class="material-symbols-outlined text-[#ffde59]">analytics</span>
+          <h3 class="font-black text-white">Detail Penggunaan Mapel & Media</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4" id="mapelStatsContainer">
+          <!-- Will be populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Mapel Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+        <!-- Mapel Bar Chart -->
         <div class="glass rounded-3xl p-6 lg:col-span-3 fade-in">
           <div class="flex items-center gap-2 mb-6">
             <span class="material-symbols-outlined text-[#ffde59]">bar_chart</span>
-            <h3 class="font-black text-white">Penggunaan per Fitur</h3>
+            <h3 class="font-black text-white">Top 10 Mapel Terpopuler</h3>
           </div>
-          <div id="barChart" class="flex items-end gap-3 h-44 border-b border-slate-700 pb-1"></div>
-          <div id="barLabels" class="flex gap-3 mt-3"></div>
+          <div id="mapelBarChart" class="flex items-end gap-3 h-44 border-b border-slate-700 pb-1"></div>
+          <div id="mapelBarLabels" class="flex gap-3 mt-3"></div>
         </div>
 
-        <!-- Pie Chart -->
+        <!-- Mapel Donut Chart -->
         <div class="glass rounded-3xl p-6 lg:col-span-2 fade-in flex flex-col items-center">
           <div class="flex items-center gap-2 mb-4 self-start">
             <span class="material-symbols-outlined text-[#ffde59]">donut_large</span>
-            <h3 class="font-black text-white">Role Pengguna</h3>
+            <h3 class="font-black text-white">Distribusi Top 10 Mapel</h3>
           </div>
-          <canvas id="pieCanvas" width="200" height="200"></canvas>
-          <div id="pieLegend" class="flex gap-4 mt-4 flex-wrap justify-center"></div>
+          <canvas id="mapelPieCanvas" width="200" height="200"></canvas>
+          <div id="mapelPieLegend" class="flex gap-3 mt-4 flex-wrap justify-center text-[10px]"></div>
         </div>
       </div>
 
@@ -192,9 +276,20 @@
             <span id="rowCount" class="px-2 py-0.5 bg-yellow-400/10 text-[#ffde59] text-xs font-black rounded-full border border-yellow-400/20"></span>
           </div>
           <div class="flex gap-2">
+            <select id="filterLimit" onchange="applyFilter()"
+              class="px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 outline-none focus:border-[#ffde59] transition-all">
+              <option value="10" selected>Tampilkan 10</option>
+              <option value="100">Tampilkan 100</option>
+              <option value="1000">Tampilkan 1000</option>
+              <option value="all">Tampilkan Semua</option>
+            </select>
             <select id="filterFitur" onchange="applyFilter()"
               class="px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 outline-none focus:border-[#ffde59] transition-all">
               <option value="">Semua Fitur</option>
+            </select>
+            <select id="filterKecamatan" onchange="applyFilter()"
+              class="px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 outline-none focus:border-[#ffde59] transition-all">
+              <option value="">Semua Kecamatan</option>
             </select>
             <select id="filterRole" onchange="applyFilter()"
               class="px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-xs font-bold text-slate-300 outline-none focus:border-[#ffde59] transition-all">
@@ -212,6 +307,7 @@
                 <th class="pb-3 text-left pr-4">Waktu</th>
                 <th class="pb-3 text-left pr-4">Nama</th>
                 <th class="pb-3 text-left pr-4">Role</th>
+                <th class="pb-3 text-left pr-4">Kecamatan</th>
                 <th class="pb-3 text-left pr-4">Kelas</th>
                 <th class="pb-3 text-left">Fitur Diakses</th>
               </tr>
@@ -303,8 +399,13 @@ function renderAll(data) {
   renderSummary(data);
   renderBarChart(data);
   renderPieChart(data);
+  renderRoleBarChart(data);
+  renderFeaturePieChart(data);
+  renderKecamatanCharts(data);
+  renderMapelStats(data);
+  renderMapelCharts(data);
   populateFilters(data);
-  renderTable(data);
+  applyFilter();
 }
 
 /* ----- SUMMARY CARDS ----- */
@@ -334,8 +435,17 @@ function renderSummary(data) {
 
 /* ----- BAR CHART ----- */
 function renderBarChart(data) {
-  var FITURS  = ['Fase A','Fase B','Fase C','Inklusi','AI','Media Digital'];
-  var COLORS  = {'Fase A':'#22c55e','Fase B':'#818cf8','Fase C':'#fb7185','Inklusi':'#f59e0b','AI':'#ec4899','Media Digital':'#06b6d4'};
+  var FITURS  = ['Fase A','Fase B','Fase C','Inklusi','AI','Media Digital','MP IFP','TES GB'];
+  var COLORS  = {
+    'Fase A':'#22c55e',
+    'Fase B':'#818cf8',
+    'Fase C':'#fb7185',
+    'Inklusi':'#f59e0b',
+    'AI':'#ec4899',
+    'Media Digital':'#06b6d4',
+    'MP IFP':'#3b82f6',
+    'TES GB':'#10b981'
+  };
   var counts  = {};
   FITURS.forEach(function(f){ counts[f] = 0; });
   data.forEach(function(d){ if (counts.hasOwnProperty(d.fitur)) counts[d.fitur]++; });
@@ -412,23 +522,495 @@ function renderPieChart(data) {
   }).join('');
 }
 
+/* ----- ROLE BAR CHART ----- */
+function renderRoleBarChart(data) {
+  var siswa = data.filter(function(d){ return d.role.toLowerCase() === 'siswa'; }).length;
+  var guru  = data.length - siswa;
+  var maxVal = Math.max(siswa, guru) || 1;
+
+  var barDiv = document.getElementById('roleBarChart');
+  var labelDiv = document.getElementById('roleBarLabels');
+  if (barDiv && labelDiv) {
+    barDiv.innerHTML = '';
+    labelDiv.innerHTML = '';
+
+    var items = [
+      { name: 'Siswa', count: siswa, color: '#ffde59' },
+      { name: 'Guru', count: guru, color: '#3b82f6' }
+    ];
+
+    items.forEach(function(item) {
+      var pct = Math.round(item.count / maxVal * 130);
+      var col = item.color;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'flex-1 flex flex-col items-center gap-1';
+      wrap.innerHTML =
+        '<span class="text-xs font-black text-[#ffde59]">'+item.count+'</span>'
+        +'<div class="bar-col w-20 rounded-t-md" style="height:'+Math.max(pct,6)+'px;background:'+col+';box-shadow:0 0 10px '+col+'44"></div>';
+      barDiv.appendChild(wrap);
+
+      var lbl = document.createElement('div');
+      lbl.className = 'flex-1 text-center';
+      lbl.innerHTML = '<span class="text-xs font-bold text-slate-400 block truncate">'+item.name+'</span>';
+      labelDiv.appendChild(lbl);
+    });
+  }
+}
+
+/* ----- KECAMATAN CHARTS ----- */
+
+/* ----- FEATURE PIE CHART ----- */
+function renderFeaturePieChart(data) {
+  var FITURS  = ['Fase A','Fase B','Fase C','Inklusi','AI','Media Digital','MP IFP','TES GB'];
+  var COLORS  = {
+    'Fase A':'#22c55e',
+    'Fase B':'#818cf8',
+    'Fase C':'#fb7185',
+    'Inklusi':'#f59e0b',
+    'AI':'#ec4899',
+    'Media Digital':'#06b6d4',
+    'MP IFP':'#3b82f6',
+    'TES GB':'#10b981'
+  };
+  var counts  = {};
+  FITURS.forEach(function(f){ counts[f] = 0; });
+  data.forEach(function(d){ if (counts.hasOwnProperty(d.fitur)) counts[d.fitur]++; });
+  
+  var total = data.length || 1;
+
+  var canvas = document.getElementById('featurePieCanvas');
+  var legendDiv = document.getElementById('featurePieLegend');
+  if (canvas && legendDiv) {
+    var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 200, 200);
+    legendDiv.innerHTML = '';
+
+    var angle = -Math.PI / 2;
+    FITURS.forEach(function(f) {
+      var val = counts[f];
+      var slice = 2 * Math.PI * (val / total);
+      if (slice === 0) return;
+
+      var col = COLORS[f] || '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(100, 100);
+      ctx.arc(100, 100, 88, angle, angle + slice);
+      ctx.fillStyle = col;
+      ctx.fill();
+      angle += slice;
+    });
+
+    // Donut hole
+    ctx.beginPath();
+    ctx.arc(100, 100, 52, 0, 2 * Math.PI);
+    ctx.fillStyle = '#1e2230';
+    ctx.fill();
+
+    // Center text
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 24px "Plus Jakarta Sans",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(total, 100, 107);
+    ctx.font = '600 10px "Plus Jakarta Sans",sans-serif';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('Total Akses', 100, 122);
+
+    // Legend
+    legendDiv.innerHTML = FITURS.map(function(f) {
+      var count = counts[f];
+      if (count === 0) return '';
+      var col = COLORS[f] || '#94a3b8';
+      return '<div class="flex items-center gap-1.5">'
+        +'<div class="w-2.5 h-2.5 rounded-full" style="background:'+col+'"></div>'
+        +'<span class="text-slate-300 font-semibold">'+f+' ('+count+')</span></div>';
+    }).join('');
+  }
+}
+
+/* ----- KECAMATAN CHARTS ----- */
+function renderKecamatanCharts(data) {
+  var counts = {};
+  data.forEach(function(d) {
+    var kec = d.kecamatan || "";
+    if (kec && kec !== "-" && kec.trim() !== "") {
+      var norm = kec.charAt(0).toUpperCase() + kec.slice(1).toLowerCase().trim();
+      counts[norm] = (counts[norm] || 0) + 1;
+    }
+  });
+
+  var kecList = Object.keys(counts).map(function(k) {
+    return { name: k, count: counts[k] };
+  }).sort(function(a, b) {
+    return b.count - a.count;
+  });
+
+  var top10 = kecList.slice(0, 10);
+
+  // RENDER KECAMATAN BAR CHART
+  var barDiv = document.getElementById('kecamatanBarChart');
+  var labelDiv = document.getElementById('kecamatanBarLabels');
+  if (barDiv && labelDiv) {
+    barDiv.innerHTML = '';
+    labelDiv.innerHTML = '';
+    
+    if (top10.length === 0) {
+      barDiv.innerHTML = '<div class="w-full text-center text-slate-500 italic text-sm self-center">Belum ada data kecamatan</div>';
+    } else {
+      var maxVal = Math.max.apply(null, top10.map(function(k){ return k.count; })) || 1;
+      var kecColors = ['#22c55e', '#818cf8', '#fb7185', '#f59e0b', '#ec4899', '#06b6d4', '#3b82f6', '#10b981', '#14b8a6', '#f43f5e'];
+      
+      top10.forEach(function(item, idx) {
+        var pct = Math.round(item.count / maxVal * 130);
+        var col = kecColors[idx % kecColors.length];
+        
+        var wrap = document.createElement('div');
+        wrap.className = 'flex-1 flex flex-col items-center gap-1 min-w-0';
+        wrap.innerHTML =
+          '<span class="text-[9px] font-black text-[#ffde59]">' + item.count + '</span>'
+          +'<div class="bar-col w-full rounded-t-md" style="height:' + Math.max(pct, 6) + 'px;background:' + col + ';box-shadow:0 0 10px ' + col + '44" title="' + item.name + '"></div>';
+        barDiv.appendChild(wrap);
+        
+        var lbl = document.createElement('div');
+        lbl.className = 'flex-1 text-center min-w-0';
+        lbl.innerHTML = '<span class="text-[8px] font-bold text-slate-400 block truncate" title="' + item.name + '">' + item.name + '</span>';
+        labelDiv.appendChild(lbl);
+      });
+    }
+  }
+
+  // RENDER KECAMATAN DONUT CHART
+  var canvas = document.getElementById('kecamatanPieCanvas');
+  var legendDiv = document.getElementById('kecamatanPieLegend');
+  if (canvas && legendDiv) {
+    var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 200, 200);
+    legendDiv.innerHTML = '';
+    
+    if (top10.length === 0) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'italic 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Belum ada data', 100, 100);
+    } else {
+      var total = top10.reduce(function(acc, item) { return acc + item.count; }, 0) || 1;
+      var kecColors = ['#22c55e', '#818cf8', '#fb7185', '#f59e0b', '#ec4899', '#06b6d4', '#3b82f6', '#10b981', '#14b8a6', '#f43f5e'];
+      
+      var angle = -Math.PI / 2;
+      top10.forEach(function(item, idx) {
+        var slice = 2 * Math.PI * (item.count / total);
+        var col = kecColors[idx % kecColors.length];
+        
+        ctx.beginPath();
+        ctx.moveTo(100, 100);
+        ctx.arc(100, 100, 88, angle, angle + slice);
+        ctx.fillStyle = col;
+        ctx.fill();
+        angle += slice;
+      });
+      
+      // Donut hole
+      ctx.beginPath();
+      ctx.arc(100, 100, 52, 0, 2 * Math.PI);
+      ctx.fillStyle = '#1e2230';
+      ctx.fill();
+      
+      // Center text
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px "Plus Jakarta Sans",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(total, 100, 105);
+      ctx.font = '600 9px "Plus Jakarta Sans",sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('Total Klik', 100, 120);
+      
+      // Legend
+      legendDiv.innerHTML = top10.map(function(item, idx) {
+        var col = kecColors[idx % kecColors.length];
+        return '<div class="flex items-center gap-1 truncate max-w-[90px]">'
+          +'<div class="w-2 h-2 rounded-full shrink-0" style="background:'+col+'"></div>'
+          +'<span class="text-slate-300 truncate font-semibold" title="' + item.name + '">' + item.name + ' (' + item.count + ')</span></div>';
+      }).join('');
+    }
+  }
+}
+
+/* ----- DETAIL MAPEL LEADERBOARD ----- */
+function renderMapelStats(data) {
+  var categories = {
+    'Fase A': {},
+    'Fase B': {},
+    'Fase C': {},
+    'Inklusi': {},
+    'AI': {},
+    'MP IFP': {},
+    'TES GB': {}
+  };
+
+  data.forEach(function(d) {
+    var hal = d.halaman || "";
+    var fit = d.fitur || "";
+    var rawNama = d.nama || "Anonim";
+    var rawRole = d.role || "-";
+    var rawKec = d.kecamatan || "-";
+    var userKey = rawNama + "||" + rawRole + "||" + rawKec;
+
+    function addClick(cat, item) {
+      if (!categories[cat][item]) {
+        categories[cat][item] = { count: 0, users: {} };
+      }
+      categories[cat][item].count++;
+      if (!categories[cat][item].users[userKey]) {
+        categories[cat][item].users[userKey] = {
+          nama: rawNama,
+          role: rawRole,
+          kecamatan: rawKec,
+          count: 0
+        };
+      }
+      categories[cat][item].users[userKey].count++;
+    }
+
+    if (fit === 'MP IFP') {
+      addClick('MP IFP', 'Media Pembelajaran IFP');
+    } else if (fit === 'TES GB') {
+      addClick('TES GB', 'Test Gaya Belajar');
+    } else {
+      for (var cat in categories) {
+        var prefix = cat + " - ";
+        if (hal.indexOf(prefix) === 0) {
+          var mapelName = hal.substring(prefix.length);
+          addClick(cat, mapelName);
+          break;
+        }
+      }
+    }
+  });
+
+  var container = document.getElementById('mapelStatsContainer');
+  if (!container) return;
+  container.innerHTML = '';
+
+  var catMeta = {
+    'Fase A': { color: 'border-green-500/20 text-green-400 bg-green-500/5' },
+    'Fase B': { color: 'border-indigo-500/20 text-indigo-400 bg-indigo-500/5' },
+    'Fase C': { color: 'border-rose-500/20 text-rose-400 bg-rose-500/5' },
+    'Inklusi': { color: 'border-amber-500/20 text-amber-400 bg-amber-500/5' },
+    'AI': { color: 'border-pink-500/20 text-pink-400 bg-pink-500/5' },
+    'MP IFP': { color: 'border-blue-500/20 text-blue-400 bg-blue-500/5' },
+    'TES GB': { color: 'border-emerald-500/20 text-emerald-400 bg-emerald-500/5' }
+  };
+
+  for (var cat in categories) {
+    var catCounts = categories[cat];
+    var sortedMapels = Object.keys(catCounts).sort(function(a, b) {
+      return catCounts[b].count - catCounts[a].count;
+    });
+
+    var meta = catMeta[cat];
+    var colHtml = '<div class="p-4 rounded-2xl border ' + meta.color + ' flex flex-col min-w-0">'
+      +'<h4 class="font-black text-xs mb-3 pb-2 border-b border-white/10 uppercase tracking-wider text-center">' + cat + '</h4>'
+      +'<div class="space-y-2 flex-1">';
+
+    if (sortedMapels.length === 0) {
+      colHtml += '<p class="text-[10px] text-slate-500 italic py-2 text-center">Belum ada data</p>';
+    } else {
+      sortedMapels.forEach(function(m) {
+        var itemData = catCounts[m];
+        var totalCount = itemData.count;
+        
+        var sortedUsers = Object.keys(itemData.users).map(function(k) {
+          return itemData.users[k];
+        }).sort(function(u1, u2) {
+          return u2.count - u1.count;
+        });
+
+        var userListHtml = sortedUsers.map(function(u) {
+          var displayRole = u.role.toLowerCase() === 'guru' ? 'Guru' : 'Siswa';
+          return '<div class="text-[9px] text-slate-400 py-0.5 border-b border-white/5 last:border-b-0">'
+            + '<span class="font-bold text-slate-200">' + u.nama + '</span> '
+            + '<span class="text-[8px] bg-white/5 px-1 py-0.2 rounded text-slate-400 uppercase">' + displayRole + '</span> '
+            + '<span class="text-slate-400 font-semibold">(' + u.kecamatan + ')</span>: '
+            + '<span class="font-extrabold text-[#ffde59]">' + u.count + 'x</span>'
+            + '</div>';
+        }).join('');
+
+        colHtml += '<div class="py-2 border-b border-white/5 last:border-b-0 flex flex-col min-w-0">'
+          + '<div class="flex items-center justify-between text-[11px]">'
+          + '<span class="text-slate-300 font-medium truncate pr-2" title="' + m + '">' + m + '</span>'
+          + '<span class="font-bold text-white px-1.5 py-0.5 rounded bg-white/10 shrink-0">' + totalCount + 'x</span>'
+          + '</div>'
+          + '<details class="mt-1 text-[10px] text-slate-400 cursor-pointer">'
+          + '<summary class="hover:text-amber-400 transition-colors font-medium outline-none">Lihat Pengguna (' + sortedUsers.length + ')</summary>'
+          + '<div class="mt-1 pl-2 border-l-2 border-amber-400/30 space-y-1 bg-slate-950/20 p-1 rounded max-h-32 overflow-y-auto">'
+          + userListHtml
+          + '</div>'
+          + '</details>'
+          + '</div>';
+      });
+    }
+
+    colHtml += '</div></div>';
+    container.innerHTML += colHtml;
+  }
+}
+
+/* ----- DETAIL MAPEL CHARTS ----- */
+function renderMapelCharts(data) {
+  var categories = ['Fase A', 'Fase B', 'Fase C', 'Inklusi', 'AI', 'MP IFP', 'TES GB'];
+  var counts = {};
+
+  data.forEach(function(d) {
+    var hal = d.halaman || "";
+    var fit = d.fitur || "";
+    
+    if (fit === 'MP IFP') {
+      var name = "Media Pembelajaran IFP";
+      counts[name] = (counts[name] || 0) + 1;
+    } else if (fit === 'TES GB') {
+      var name = "Test Gaya Belajar";
+      counts[name] = (counts[name] || 0) + 1;
+    } else {
+      for (var i = 0; i < categories.length; i++) {
+        var cat = categories[i];
+        var prefix = cat + " - ";
+        if (hal.indexOf(prefix) === 0) {
+          var mapelName = hal.substring(prefix.length);
+          counts[mapelName] = (counts[mapelName] || 0) + 1;
+          break;
+        }
+      }
+    }
+  });
+
+  var mapelList = Object.keys(counts).map(function(m) {
+    return { name: m, count: counts[m] };
+  }).sort(function(a, b) {
+    return b.count - a.count;
+  });
+
+  var top10 = mapelList.slice(0, 10);
+  
+  // RENDER MAPEL BAR CHART
+  var barDiv = document.getElementById('mapelBarChart');
+  var labelDiv = document.getElementById('mapelBarLabels');
+  if (barDiv && labelDiv) {
+    barDiv.innerHTML = '';
+    labelDiv.innerHTML = '';
+    
+    if (top10.length === 0) {
+      barDiv.innerHTML = '<div class="w-full text-center text-slate-500 italic text-sm self-center">Belum ada data mapel</div>';
+    } else {
+      var maxVal = Math.max.apply(null, top10.map(function(m){ return m.count; })) || 1;
+      var mapelColors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#818cf8', '#a855f7', '#fb7185', '#06b6d4', '#14b8a6', '#f43f5e'];
+      
+      top10.forEach(function(item, idx) {
+        var pct = Math.round(item.count / maxVal * 130);
+        var col = mapelColors[idx % mapelColors.length];
+        
+        var wrap = document.createElement('div');
+        wrap.className = 'flex-1 flex flex-col items-center gap-1 min-w-0';
+        wrap.innerHTML =
+          '<span class="text-[9px] font-black text-[#ffde59]">' + item.count + '</span>'
+          +'<div class="bar-col w-full rounded-t-md" style="height:' + Math.max(pct, 6) + 'px;background:' + col + ';box-shadow:0 0 10px ' + col + '44" title="' + item.name + '"></div>';
+        barDiv.appendChild(wrap);
+        
+        var lbl = document.createElement('div');
+        lbl.className = 'flex-1 text-center min-w-0';
+        lbl.innerHTML = '<span class="text-[8px] font-bold text-slate-400 block truncate" title="' + item.name + '">' + item.name + '</span>';
+        labelDiv.appendChild(lbl);
+      });
+    }
+  }
+
+  // RENDER MAPEL DONUT CHART
+  var canvas = document.getElementById('mapelPieCanvas');
+  var legendDiv = document.getElementById('mapelPieLegend');
+  if (canvas && legendDiv) {
+    var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 200, 200);
+    legendDiv.innerHTML = '';
+    
+    if (top10.length === 0) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'italic 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Belum ada data', 100, 100);
+    } else {
+      var total = top10.reduce(function(acc, item) { return acc + item.count; }, 0) || 1;
+      var mapelColors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#818cf8', '#a855f7', '#fb7185', '#06b6d4', '#14b8a6', '#f43f5e'];
+      
+      var angle = -Math.PI / 2;
+      top10.forEach(function(item, idx) {
+        var slice = 2 * Math.PI * (item.count / total);
+        var col = mapelColors[idx % mapelColors.length];
+        
+        ctx.beginPath();
+        ctx.moveTo(100, 100);
+        ctx.arc(100, 100, 88, angle, angle + slice);
+        ctx.fillStyle = col;
+        ctx.fill();
+        angle += slice;
+      });
+      
+      // Donut hole
+      ctx.beginPath();
+      ctx.arc(100, 100, 52, 0, 2 * Math.PI);
+      ctx.fillStyle = '#1e2230';
+      ctx.fill();
+      
+      // Center text
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px "Plus Jakarta Sans",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(total, 100, 105);
+      ctx.font = '600 9px "Plus Jakarta Sans",sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('Total Klik', 100, 120);
+      
+      // Legend
+      legendDiv.innerHTML = top10.map(function(item, idx) {
+        var col = mapelColors[idx % mapelColors.length];
+        return '<div class="flex items-center gap-1 truncate max-w-[90px]">'
+          +'<div class="w-2 h-2 rounded-full shrink-0" style="background:'+col+'"></div>'
+          +'<span class="text-slate-300 truncate font-semibold" title="'+item.name+'">'+item.name+' ('+item.count+')</span></div>';
+      }).join('');
+    }
+  }
+}
+
 /* ----- TABLE ----- */
-function renderTable(data) {
-  document.getElementById('rowCount').textContent = data.length + ' data';
+function renderTable(data, totalCount) {
+  var displayCountText = data.length + ' data';
+  if (typeof totalCount === 'number') {
+    displayCountText = data.length + ' / ' + totalCount + ' data';
+  }
+  document.getElementById('rowCount').textContent = displayCountText;
   var roleColors = {'siswa':'bg-yellow-400/10 text-yellow-400 border border-yellow-400/20','guru':'bg-blue-400/10 text-blue-400 border border-blue-400/20'};
-  var fiturColors = {'Fase A':'bg-green-500/10 text-green-400 border border-green-500/20','Fase B':'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20','Fase C':'bg-rose-500/10 text-rose-400 border border-rose-500/20','Inklusi':'bg-amber-500/10 text-amber-400 border border-amber-500/20','AI':'bg-pink-500/10 text-pink-400 border border-pink-500/20','Media Digital':'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'};
+  var fiturColors = {
+    'Fase A':'bg-green-500/10 text-green-400 border border-green-500/20',
+    'Fase B':'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20',
+    'Fase C':'bg-rose-500/10 text-rose-400 border border-rose-500/20',
+    'Inklusi':'bg-amber-500/10 text-amber-400 border border-amber-500/20',
+    'AI':'bg-pink-500/10 text-pink-400 border border-pink-500/20',
+    'Media Digital':'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20',
+    'MP IFP':'bg-blue-500/10 text-blue-400 border border-blue-500/20',
+    'TES GB':'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+  };
 
   document.getElementById('dataTable').innerHTML = data.length ? data.map(function(d, i){
     var rc = roleColors[d.role.toLowerCase()] || 'bg-slate-800 text-slate-400';
     var fc = fiturColors[d.fitur] || 'bg-slate-800 text-slate-400';
+    var kec = d.kecamatan || '-';
     return '<tr class="border-b border-slate-800/60 hover:bg-yellow-400/5 transition-colors">'
       +'<td class="py-3 pr-4 text-xs text-slate-500 whitespace-nowrap">'+d.waktu+'</td>'
       +'<td class="py-3 pr-4 font-bold text-slate-200 text-sm">'+d.nama+'</td>'
       +'<td class="py-3 pr-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase '+rc+'">'+d.role+'</span></td>'
+      +'<td class="py-3 pr-4 text-sm text-slate-300 font-semibold">'+kec+'</td>'
       +'<td class="py-3 pr-4 text-sm text-slate-400">'+d.kelas+'</td>'
       +'<td class="py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-black '+fc+'">'+d.fitur+'</span></td></tr>';
   }).join('')
-  : '<tr><td colspan="5" class="py-12 text-center text-slate-500 text-sm">Tidak ada data yang sesuai filter</td></tr>';
+  : '<tr><td colspan="6" class="py-12 text-center text-slate-500 text-sm">Tidak ada data yang sesuai filter</td></tr>';
 }
 
 /* ----- FILTER ----- */
@@ -437,15 +1019,43 @@ function populateFilters(data) {
   var sel = document.getElementById('filterFitur');
   sel.innerHTML = '<option value="">Semua Fitur</option>'
     + fiturs.map(function(f){ return '<option value="'+f+'">'+f+'</option>'; }).join('');
+
+  var kecamatans = [...new Set(data.map(function(d){
+    var k = d.kecamatan || "";
+    if (k && k !== "-" && k.trim() !== "") {
+      return k.charAt(0).toUpperCase() + k.slice(1).toLowerCase().trim();
+    }
+    return "";
+  }).filter(Boolean))].sort();
+  
+  var selKec = document.getElementById('filterKecamatan');
+  if (selKec) {
+    selKec.innerHTML = '<option value="">Semua Kecamatan</option>'
+      + kecamatans.map(function(k){ return '<option value="'+k+'">'+k+'</option>'; }).join('');
+  }
 }
 
 function applyFilter() {
   var fFitur = document.getElementById('filterFitur').value;
   var fRole  = document.getElementById('filterRole').value;
+  var fKec   = document.getElementById('filterKecamatan') ? document.getElementById('filterKecamatan').value : '';
+  var fLimit = document.getElementById('filterLimit').value;
   var filtered = allData.filter(function(d){
-    return (!fFitur || d.fitur === fFitur) && (!fRole || d.role.toLowerCase() === fRole.toLowerCase());
+    var matchKec = true;
+    if (fKec) {
+      var k = d.kecamatan || "";
+      var norm = k.charAt(0).toUpperCase() + k.slice(1).toLowerCase().trim();
+      matchKec = (norm === fKec);
+    }
+    return (!fFitur || d.fitur === fFitur) && (!fRole || d.role.toLowerCase() === fRole.toLowerCase()) && matchKec;
   });
-  renderTable(filtered);
+
+  var finalData = filtered;
+  if (fLimit !== 'all') {
+    var limitNum = parseInt(fLimit, 10) || 10;
+    finalData = filtered.slice(0, limitNum);
+  }
+  renderTable(finalData, filtered.length);
 }
 </script>
 </body>

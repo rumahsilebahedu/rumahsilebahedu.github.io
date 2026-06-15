@@ -454,6 +454,7 @@
       var rawNama = localStorage.getItem("user_nama_depan") || "Anonim";
       var rawRole = localStorage.getItem("user_role") || "siswa";
       var rawKelas = localStorage.getItem("user_kelas") || "-";
+      var rawKecamatan = localStorage.getItem("user_kecamatan") || "-";
       
       var data = {
         waktu: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
@@ -461,7 +462,8 @@
         role: rawRole.toLowerCase() === "guru" ? "Guru" : "Siswa",
         kelas: rawKelas,
         fitur: "AI",
-        halaman: window.location.pathname.split("/").pop()
+        halaman: window.location.pathname.split("/").pop(),
+        kecamatan: rawKecamatan
       };
 
       fetch(SCRIPT_URL, {
@@ -470,6 +472,48 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       }).catch(function(err) { console.warn("Tracking failed:", err); });
+
+      // Track clicks on AI cards
+      document.addEventListener('DOMContentLoaded', function() {
+        var cards = document.querySelectorAll('.ai-card');
+        cards.forEach(function(card) {
+          card.addEventListener('click', function(e) {
+            e.preventDefault();
+            var url = card.getAttribute('href');
+            var title = card.querySelector('.card-title') ? card.querySelector('.card-title').textContent.trim() : 'Mapel AI';
+            
+            // Clean title (remove "Mata Pelajaran ")
+            var displayTitle = title.replace('Mata Pelajaran ', '');
+            
+            var clickData = {
+              waktu: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+              nama: rawNama,
+              role: rawRole.toLowerCase() === "guru" ? "Guru" : "Siswa",
+              kelas: rawKelas,
+              fitur: "AI",
+              halaman: "AI - " + displayTitle,
+              kecamatan: rawKecamatan
+            };
+
+            // Show a simple loading style overlay
+            var overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,12,41,0.8);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;font-family:sans-serif;font-weight:bold;';
+            overlay.innerHTML = '<div style="font-size:1.2rem;margin-bottom:0.5rem;">Rumah SiLebah EDU</div><div style="font-size:0.9rem;opacity:0.8;">Memuat mapel, mohon tunggu...</div>';
+            document.body.appendChild(overlay);
+
+            fetch(SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(clickData)
+            }).then(function() {
+              window.location.href = url;
+            }).catch(function() {
+              window.location.href = url;
+            });
+          });
+        });
+      });
     })();
   </script>
 </body>

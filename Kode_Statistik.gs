@@ -40,11 +40,12 @@ function doPost(e) {
     // Buat sheet baru jika belum ada
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME);
-      sheet.appendRow(["Waktu", "Nama", "Role", "Kelas/Anak", "Fitur", "Halaman"]);
-      sheet.getRange(1, 1, 1, 6).setFontWeight("bold").setBackground("#ffde59").setFontColor("#1a1d24");
+      sheet.appendRow(["Waktu", "Nama", "Role", "Kelas/Anak", "Fitur", "Halaman", "Kecamatan"]);
+      sheet.getRange(1, 1, 1, 7).setFontWeight("bold").setBackground("#ffde59").setFontColor("#1a1d24");
       sheet.setColumnWidth(1, 200);
       sheet.setColumnWidth(2, 180);
       sheet.setColumnWidth(5, 150);
+      sheet.setColumnWidth(7, 150);
     }
 
     // Parse data JSON dari body request
@@ -59,8 +60,9 @@ function doPost(e) {
     var kelas     = data.kelas     || "-";
     var fitur     = data.fitur     || "-";
     var halaman   = data.halaman   || "-";
+    var kecamatan = data.kecamatan || "-";
 
-    sheet.appendRow([waktu, nama, role, kelas, fitur, halaman]);
+    sheet.appendRow([waktu, nama, role, kelas, fitur, halaman, kecamatan]);
 
     return ContentService.createTextOutput(JSON.stringify({ status: "success", message: "Data logged" }))
                          .setMimeType(ContentService.MimeType.JSON);
@@ -99,7 +101,8 @@ function doGet(e) {
         role: rows[i][2],
         kelas: rows[i][3],
         fitur: rows[i][4],
-        halaman: rows[i][5]
+        halaman: rows[i][5],
+        kecamatan: rows[i][6] || "-"
       });
     }
 

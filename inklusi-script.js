@@ -1,3 +1,43 @@
+// Pemetaan nama file mata pelajaran ke nama ramah pengguna untuk statistik
+var MAPEL_NAMES = {
+  // Fase A
+  'digitalkelas4pkn.html': 'Fase A - PKn',
+  'digitalkelas4bahasaindonesia.html': 'Fase A - Bahasa Indonesia',
+  'digitalkelas4matematika.html': 'Fase A - Matematika',
+  'digitalkelas4senirupa.html': 'Fase A - Seni Rupa',
+  'digitalisasifaseA-PAI.html': 'Fase A - Pendidikan Agama Islam',
+  'digitalisasifaseA-Kristen.html': 'Fase A - Pendidikan Agama Kristen',
+  'digitalisasifaseA-Katolik.html': 'Fase A - Pendidikan Agama Katolik',
+
+  // Fase B
+  'digitalkelas5pkn.html': 'Fase B - PKn',
+  'digitalkelas5bahasaindonesia.html': 'Fase B - Bahasa Indonesia',
+  'digitalkelas5ipas.html': 'Fase B - IPAS',
+  'digitalkelas5matematika.html': 'Fase B - Matematika',
+  'digitalkelas5mulok.html': 'Fase B - Muatan Lokal (Bahasa Jawa)',
+  'digitalkelas5informatika.html': 'Fase B - Informatika / TIK',
+  'digitalisasifaseB-PAI.html': 'Fase B - Pendidikan Agama Islam',
+  'digitalisasifaseB-Kristen.html': 'Fase B - Pendidikan Agama Kristen',
+  'digitalisasifaseB-Katolik.html': 'Fase B - Pendidikan Agama Katolik',
+
+  // Fase C
+  'digitalkelas6pkn.html': 'Fase C - PKn',
+  'digitalkelas6bahasaindonesia.html': 'Fase C - Bahasa Indonesia',
+  'digitalkelas6ipas.html': 'Fase C - IPAS',
+  'digitalkelas6matematika.html': 'Fase C - Matematika',
+  'digitalkelas6mulok.html': 'Fase C - Muatan Lokal (Bahasa Jawa)',
+  'digitalkelas6informatika.html': 'Fase C - Informatika / TIK',
+  'digitalisasiC-PAI.html': 'Fase C - Pendidikan Agama Islam',
+  'digitalisasifaseC-Kristen.html': 'Fase C - Pendidikan Agama Kristen',
+  'digitalisasifaseC-Katolik.html': 'Fase C - Pendidikan Agama Katolik',
+
+  // Inklusi
+  'digitalkelasilkusi-autisme-asd.html': 'Inklusi - Autisme (ASD)',
+  'digitalkelasilkusi-adhd.html': 'Inklusi - ADHD',
+  'digitalkelasilkusi-slow-learner.html': 'Inklusi - Slow Learner',
+  'digitalkelasilkusi-kesulitan-belajar-ld.html': 'Inklusi - Kesulitan Belajar'
+};
+
 // Fungsi untuk menampilkan dan menyembunyikan loading overlay
 function showLoading() {
   document.getElementById('loading-overlay').classList.remove('hidden');
@@ -9,11 +49,51 @@ function hideLoading() {
 }
 window.addEventListener('pageshow', function() { hideLoading(); });
 window.addEventListener('popstate', function() { hideLoading(); });
-// Fungsi helper untuk redirect dengan loading
+
+// Fungsi helper untuk redirect dengan loading dan pelacakan
 function redirectWithLoading(url) {
   showLoading();
-  window.location.href = url;
   console.log('redirectWithLoading called with URL:', url);
+
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxxSKi0WAqVK2345ad2zFzH0ZYjPkFwkiflsO2SsaNoYPaEoL4kwLpVQLS0DBmmUivG/exec";
+  var mapelName = MAPEL_NAMES[url];
+
+  if (mapelName) {
+    var rawNama = localStorage.getItem("user_nama_depan") || "Anonim";
+    var rawRole = localStorage.getItem("user_role") || "siswa";
+    var rawKelas = localStorage.getItem("user_kelas") || "-";
+    var rawKecamatan = localStorage.getItem("user_kecamatan") || "-";
+    
+    var cat = "Media Digital";
+    var curPage = window.location.pathname.split("/").pop();
+    if (curPage.includes("fasea")) cat = "Fase A";
+    else if (curPage.includes("faseb")) cat = "Fase B";
+    else if (curPage.includes("fasec")) cat = "Fase C";
+    else if (curPage.includes("inklusi")) cat = "Inklusi";
+
+    var data = {
+      waktu: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+      nama: rawNama,
+      role: rawRole.toLowerCase() === "guru" ? "Guru" : "Siswa",
+      kelas: rawKelas,
+      fitur: cat,
+      halaman: mapelName,
+      kecamatan: rawKecamatan
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function() {
+      window.location.href = url;
+    }).catch(function() {
+      window.location.href = url;
+    });
+  } else {
+    window.location.href = url;
+  }
 }
 function updateNotificationBadge() {
   const badge = document.getElementById('notification-badge');

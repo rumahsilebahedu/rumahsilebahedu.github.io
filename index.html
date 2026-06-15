@@ -803,4 +803,54 @@
     }
   });
 
+  // Pelacakan click kartu MP IFP dan TES GB
+  document.addEventListener('DOMContentLoaded', function () {
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxxSKi0WAqVK2345ad2zFzH0ZYjPkFwkiflsO2SsaNoYPaEoL4kwLpVQLS0DBmmUivG/exec";
+    
+    var ifpLink = document.querySelector('a[href="https://wampimadiun.netlify.app/"]');
+    if (ifpLink) {
+      ifpLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        trackAndRedirect("MP IFP", "https://wampimadiun.netlify.app/");
+      });
+    }
+    
+    var gbLink = document.querySelector('a[href="https://tegasoptimal.netlify.app/"]');
+    if (gbLink) {
+      gbLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        trackAndRedirect("TES GB", "https://tegasoptimal.netlify.app/");
+      });
+    }
+    
+    function trackAndRedirect(fiturName, url) {
+      var rawNama = localStorage.getItem("user_nama_depan") || "Anonim";
+      var rawRole = localStorage.getItem("user_role") || "siswa";
+      var rawKelas = localStorage.getItem("user_kelas") || "-";
+      var rawKecamatan = localStorage.getItem("user_kecamatan") || "-";
+      
+      var data = {
+        waktu: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        nama: rawNama,
+        role: rawRole.toLowerCase() === "guru" ? "Guru" : "Siswa",
+        kelas: rawKelas,
+        fitur: fiturName,
+        halaman: url,
+        kecamatan: rawKecamatan
+      };
+      
+      showLoading();
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      }).then(function() {
+        window.location.href = url;
+      }).catch(function() {
+        window.location.href = url;
+      });
+    }
+  });
+
 </script>
