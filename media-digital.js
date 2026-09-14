@@ -1376,6 +1376,1264 @@ const allDigitalMediaList = [
     bgColor: 'from-yellow-400 to-orange-500',
     tag: 'Fase C'
   },
+  // ===== FUDAK WINDUKO - SDN CANDIMULYO 01 =====
+  // --- KELAS 1: BAHASA INDONESIA (FASE A) ---
+  {
+    title: 'Bab 1: Bunyi Apa? (Kelas 1)',
+    subject: 'Bahasa Indonesia',
+    message: 'Mengenal berbagai bunyi dan suara di sekitar kita — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu/bunyi',
+    icon: 'volume_up',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Bab 2: Ayo Bermain! (Kelas 1)',
+    subject: 'Bahasa Indonesia',
+    message: 'Mengenal permainan dan beraktivitas secara menyenangkan — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu1/bermain',
+    icon: 'sports_esports',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Bab 3: Awas Kuman! (Kelas 1)',
+    subject: 'Bahasa Indonesia',
+    message: 'Belajar menjaga kebersihan diri dan waspada terhadap kuman — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu2/kuman',
+    icon: 'coronavirus',
+    bgColor: 'from-rose-400 to-red-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Bab 4: Aku Bisa! (Kelas 1)',
+    subject: 'Bahasa Indonesia',
+    message: 'Melatih kemandirian dan percaya diri dalam beraktivitas — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu3/akubisa',
+    icon: 'thumb_up',
+    bgColor: 'from-amber-400 to-orange-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Bab 5: Teman Baru (Kelas 1)',
+    subject: 'Bahasa Indonesia',
+    message: 'Belajar menyapa dan bersahabat dengan teman baru — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu4/akusapa',
+    icon: 'people',
+    bgColor: 'from-purple-400 to-violet-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Bab 6: Berbeda itu Indah (Kelas 1)',
+    subject: 'Bahasa Indonesia',
+    message: 'Menghargai perbedaan dan keberagaman di sekitar kita — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu6/berita',
+    icon: 'diversity_1',
+    bgColor: 'from-sky-400 to-blue-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Bab 7: Aku Ingin (Kelas 1)',
+    subject: 'Bahasa Indonesia',
+    message: 'Membedakan keinginan dan kebutuhan serta kata santun — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu7/5kata',
+    icon: 'shopping_bag',
+    bgColor: 'from-teal-400 to-cyan-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Bab 8: Di Sekitar Rumah (Kelas 1)',
+    subject: 'Bahasa Indonesia',
+    message: 'Mengenal arah, denah, dan lingkungan di sekitar rumah — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu8/serumah',
+    icon: 'home',
+    bgColor: 'from-indigo-400 to-blue-600',
+    tag: 'Fase A'
+  },
+
+  // --- KELAS 1: IPAS (FASE A) ---
+  {
+    title: 'IPAS Bab 1: Tubuhku (Kelas 1)',
+    subject: 'IPAS',
+    message: 'Mengenal bagian-bagian tubuh kita dan fungsinya — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahipas/tubuhku',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'IPAS Bab 2: Panca Indra (Kelas 1)',
+    subject: 'IPAS',
+    message: 'Mengenal 5 panca indra dan cara kerjanya secara interaktif — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahipas1/panci',
+    icon: 'visibility',
+    bgColor: 'from-teal-400 to-cyan-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'IPAS Bab 3: Hidup Sehat (Kelas 1)',
+    subject: 'IPAS',
+    message: 'Membiasakan pola hidup sehat, bersih, dan makan bergizi — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahipas2/hisap',
+    icon: 'health_and_safety',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'IPAS Bab 4: Siang dan Malam (Kelas 1)',
+    subject: 'IPAS',
+    message: 'Mengenal peristiwa siang dan malam serta perbedaannya — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahipas3/sima',
+    icon: 'wb_twilight',
+    bgColor: 'from-amber-400 to-indigo-600',
+    tag: 'Fase A'
+  },
+
+  // --- KELAS 4: AGAMA ISLAM (FASE B) ---
+  {
+    title: 'Bab 3: Akhlak (Kelas 4)',
+    subject: 'Agama Islam',
+    message: 'Mempelajari akhlak terpuji dalam kehidupan sehari-hari — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahedu5/akhlak',
+    icon: 'volunteer_activism',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+
+  // --- KELAS 3: PPKN (FASE B) ---
+  {
+    title: 'PPKN Bab 1: Aku Anak Indonesia (Kelas 3)',
+    subject: 'PPKn',
+    message: 'Mengenal identitas diri, keragaman, dan bangga sebagai anak Indonesia — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ppkn3bab1/akuani',
+    icon: 'person',
+    bgColor: 'from-red-400 to-rose-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'PPKN Bab 2: Aku Patuh Aturan (Kelas 3)',
+    subject: 'PPKn',
+    message: 'Memahami arti norma, tata tertib di rumah, dan aturan sekolah — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ppkn3bab2/akupatuh',
+    icon: 'gavel',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'PPKN Bab 3: Berbeda Itu Indah (Kelas 3)',
+    subject: 'PPKn',
+    message: 'Menghargai keragaman suku, agama, dan budaya sekitar — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ppkn3bab3/bedah',
+    icon: 'diversity_1',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'PPKN Bab 4: Ayo Mengenal Pancasila (Kelas 3)',
+    subject: 'PPKn',
+    message: 'Mengenal lambang, sila, dan pengamalan nilai-nilai Pancasila — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ppkn3bab4/pancasilaku',
+    icon: 'star',
+    bgColor: 'from-amber-400 to-yellow-500',
+    tag: 'Fase B'
+  },
+
+  // --- KELAS 3: MATEMATIKA (FASE B) ---
+  {
+    title: 'Matematika Bab 1: Bilangan Cacah 1.000 (Kelas 3)',
+    subject: 'Matematika',
+    message: 'Membaca, menulis, membandingkan bilangan cacah sampai 1.000 — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/matematika3bab1/bilcah1000',
+    icon: '123',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Matematika Bab 2: Kalimat Matematika (Kelas 3)',
+    subject: 'Matematika',
+    message: 'Memahami bentuk dan penyelesaian kalimat matematika — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/matematika3bab2/kalma',
+    icon: 'functions',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Matematika Bab 4: Bangun Datar (Kelas 3)',
+    subject: 'Matematika',
+    message: 'Mengenal sisi, sudut, dan titik sudut berbagai bangun datar — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/matematika3bab4/bangtar',
+    icon: 'category',
+    bgColor: 'from-purple-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Matematika Bab 5: Pecahan (Kelas 3)',
+    subject: 'Matematika',
+    message: 'Konsep dasar pecahan sederhana dan perbandingannya — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/matematika3bab5/pecahan',
+    icon: 'pie_chart',
+    bgColor: 'from-amber-400 to-orange-500',
+    tag: 'Fase B'
+  },
+
+  // --- KELAS 3: BAHASA INDONESIA (FASE B) ---
+  {
+    title: 'Bahasa Indonesia Bab 1: Ayo Main! (Kelas 3)',
+    subject: 'Bahasa Indonesia',
+    message: 'Membaca teks tentang permainan dan bermain bersama kawan — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/bhsindo3bab1/bermain',
+    icon: 'sports_esports',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Bahasa Indonesia Bab 2: Kawan Sejalan (Kelas 3)',
+    subject: 'Bahasa Indonesia',
+    message: 'Cerita tentang kerja sama, tolong-menolong, dan persahabatan — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/bhsindo3bab2/bermain',
+    icon: 'handshake',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Bahasa Indonesia Bab 3: Pengalaman Berkesan (Kelas 3)',
+    subject: 'Bahasa Indonesia',
+    message: 'Menceritakan dan mengekspresikan kembali pengalaman berkesan — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/bhsindo3bab3/bermain',
+    icon: 'auto_stories',
+    bgColor: 'from-amber-400 to-orange-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Bahasa Indonesia Bab 4: Lingkungan Sekitar (Kelas 3)',
+    subject: 'Bahasa Indonesia',
+    message: 'Membaca dan menyimak informasi seputar lingkungan sekitar — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/bhsindo3bab4/lingtar',
+    icon: 'explore',
+    bgColor: 'from-teal-400 to-cyan-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Bahasa Indonesia Bab 5: Menjaga Kesehatan (Kelas 3)',
+    subject: 'Bahasa Indonesia',
+    message: 'Membaca teks petunjuk seputar menjaga kesehatan tubuh — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/bhsindo3bab5/megah',
+    icon: 'favorite',
+    bgColor: 'from-rose-400 to-pink-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Bahasa Indonesia Bab 6: Pekerjaan & Cita-Cita (Kelas 3)',
+    subject: 'Bahasa Indonesia',
+    message: 'Mengenal ragam profesi pekerjaan dan meraih cita-cita — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/bhsindo3bab6/berbagi',
+    icon: 'work',
+    bgColor: 'from-purple-400 to-violet-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Bahasa Indonesia Bab 7: Aku dan Si Merah (Kelas 3)',
+    subject: 'Bahasa Indonesia',
+    message: 'Membaca cerita fiksi menarik dan menemukan pesan moral — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/bhsindo3bab7/simerah',
+    icon: 'menu_book',
+    bgColor: 'from-red-400 to-rose-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Bahasa Indonesia Bab 8: Sehat dan Kuat (Kelas 3)',
+    subject: 'Bahasa Indonesia',
+    message: 'Informasi tentang pentingnya olahraga teratur agar tubuh bugar — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/bhsindo3bab8/sehatkuat',
+    icon: 'fitness_center',
+    bgColor: 'from-green-400 to-emerald-500',
+    tag: 'Fase B'
+  },
+
+  // --- KELAS 3: IPAS (FASE B) ---
+  {
+    title: 'IPAS Bab 1: Kenali Hewan di Sekitar (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Mari kenali aneka hewan di sekitar kita dan habitatnya — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahipas4/sihewan',
+    icon: 'pets',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 2: Siklus Makhluk Hidup (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Mengenal tahapan pertumbuhan dan daur hidup makhluk hidup — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebah3ipas1/simadu',
+    icon: 'autorenew',
+    bgColor: 'from-green-400 to-emerald-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 3: Hidup Bersama Alam (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Mempelajari interaksi manusia dan ekosistem alam sekitar — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebahipas5/salam',
+    icon: 'park',
+    bgColor: 'from-green-400 to-teal-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 4: Berkenalan dengan Energi (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Mengenal bentuk dan ragam sumber energi di kehidupan kita — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebah3ipas4/energi',
+    icon: 'bolt',
+    bgColor: 'from-amber-400 to-yellow-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 4: Menjaga Lingkungan & SDA (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Upaya menjaga kelestarian lingkungan dan sumber daya alam — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebah3ipasbab4/li-sdm',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-green-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 5: Lingkungan Sekitarku (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Mengenal masyarakat dan bentang lingkungan sekitar — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebah3ipas5/lingkunganku',
+    icon: 'holiday_village',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 5: Wujud Benda & Perubahan (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Mengenal wujud zat padat, cair, gas serta perubahannya — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebah3ipasbab5/wujudbenda',
+    icon: 'science',
+    bgColor: 'from-cyan-400 to-blue-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 6: Energi Sekitar Kita (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Penggunaan dan manfaat ragam energi sehari-hari — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebah3ipas6/energi',
+    icon: 'lightbulb',
+    bgColor: 'from-orange-400 to-amber-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 7: Bumi & Perubahannya (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Karakteristik planet bumi, cuaca, dan perubahannya — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebah3ipas7/bumirubah',
+    icon: 'public',
+    bgColor: 'from-indigo-400 to-purple-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 8: Indonesia Negaraku (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Mengenal bentang alam kepulauan dan wilayah NKRI — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/silebah3ipas8/indonesiaku',
+    icon: 'flag',
+    bgColor: 'from-red-400 to-rose-500',
+    tag: 'Fase B'
+  },
+
+  // --- KELAS 4: IPAS (FASE B) ---
+  {
+    title: 'IPAS Bab 1: Tumbuhan Sumber Hidup (Kelas 4)',
+    subject: 'IPAS',
+    message: 'Peran vital tumbuhan dan fotosintesis bagi bumi — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ipas4bab1/tumbuhan',
+    icon: 'forest',
+    bgColor: 'from-emerald-400 to-green-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 2: Wujud Zat & Perubahan (Kelas 4)',
+    subject: 'IPAS',
+    message: 'Mempelajari karakteristik materi dan perubahan wujud zat — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ipas4bab2/wujudzat',
+    icon: 'water_drop',
+    bgColor: 'from-cyan-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 3: Gaya di Sekitar Kita (Kelas 4)',
+    subject: 'IPAS',
+    message: 'Eksplorasi macam-macam gaya: otot, gesek, gravitasi, magnet — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ipas4bab3/gayakita',
+    icon: 'fitness_center',
+    bgColor: 'from-purple-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 4: Transformasi Energi (Kelas 4)',
+    subject: 'IPAS',
+    message: 'Bagaimana energi berubah dari satu bentuk ke bentuk lain — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ipas4bab4/bentukenergi',
+    icon: 'electrical_services',
+    bgColor: 'from-amber-400 to-orange-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 5: Bumi & Angkasa (Kelas 4)',
+    subject: 'IPAS',
+    message: 'Mengenal struktur lapisan bumi, tata surya, dan benda langit — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ipas4bab5/bumiangkasa',
+    icon: 'rocket_launch',
+    bgColor: 'from-blue-400 to-indigo-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 6: Indonesia Kaya Budaya (Kelas 4)',
+    subject: 'IPAS',
+    message: 'Menghargai keragaman adat istiadat dan suku bangsa — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ipas4bab6/indonesiakabud',
+    icon: 'theater_comedy',
+    bgColor: 'from-rose-400 to-pink-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 7: Kearifan Lokal (Kelas 4)',
+    subject: 'IPAS',
+    message: 'Mengenal tradisi berharga dan kearifan lokal nusantara — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ipas4bab7/keraguan',
+    icon: 'local_library',
+    bgColor: 'from-teal-400 to-emerald-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'IPAS Bab 8: Pahlawan Lingkungan (Kelas 4)',
+    subject: 'IPAS',
+    message: 'Aksi nyata menjaga bumi: 3R, hemat energi, dan cegah polusi — FUDAK WINDUKO (SDN CANDIMULYO 01).',
+    url: 'https://sites.google.com/view/ipas4bab8/pahlawanlingkungan',
+    icon: 'recycling',
+    bgColor: 'from-green-400 to-emerald-600',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pertumbuhan & Perkembangan',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan & Perkembangan untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/pertemuan-dan-perkembangan/pertumbuhan-dan-perkembangan',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pecahan Dasar (Bagian 4)',
+    subject: 'Matematika',
+    message: 'Materi Pecahan Dasar (Bagian 4) untuk Matematika Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/agustineka/pecahan-4',
+    icon: 'pie_chart',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Organ Dan Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Organ Dan Tubuh untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualangan-organ-tubuh/petualangan-organ-dan-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Kesehatan',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Kesehatan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualangankesehatankelasku/petualangan-kesehatan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pertumbuhan',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/petualangan-pertumbuhan/pertumbuhan',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pertumbuhan',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualangan-pertumbuhan/pertumbuhan',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Lingkungan Kesehatan',
+    subject: 'IPAS',
+    message: 'Materi Lingkungan Kesehatan untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/view/petualangan-lingkungan-kelas-5/lingkungan-kesehatan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Petualangan Kerja Sama',
+    subject: 'Pendidikan Pancasila',
+    message: 'Materi Petualangan Kerja Sama untuk Pendidikan Pancasila Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/kerja-sama-ku/petualangan-kerja-sama_1',
+    icon: 'diversity_3',
+    bgColor: 'from-amber-400 to-yellow-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Matematika',
+    subject: 'Matematika',
+    message: 'Materi Petualangan Matematika untuk Matematika Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/petualangan-mtk-kls-3/halaman-muka/petualangan-matematika',
+    icon: 'calculate',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Aturan di Sekitar Kita',
+    subject: 'Pendidikan Pancasila',
+    message: 'Materi Aturan di Sekitar Kita untuk Pendidikan Pancasila Kelas 2 (Fase A).',
+    url: 'https://sites.google.com/view/aturan-/aturan',
+    icon: 'gavel',
+    bgColor: 'from-amber-400 to-yellow-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Lingkungan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/lingkungan-kebersihan/lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Sikat Gigi',
+    subject: 'IPAS',
+    message: 'Materi Sikat Gigi untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/sehat-gigiku/sikat-gigi',
+    icon: 'dentistry',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Bagian Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Bagian Tubuh untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/kebugaran-bagian-tubuh/bagian-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Perubahan Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Perubahan Lingkungan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/jejak-perubahan-lingkungan/perubahan-lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Teks Ekplanasi',
+    subject: 'Bahasa Indonesia',
+    message: 'Materi Petualangan Teks Ekplanasi untuk Bahasa Indonesia Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/darwati28/petualangan-teks-ekplanasi',
+    icon: 'menu_book',
+    bgColor: 'from-rose-400 to-pink-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Makhluk Hidup',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Makhluk Hidup untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualangan-makhluk-hidup/petualangan-makhluk-hidup',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Cuci Tangan',
+    subject: 'IPAS',
+    message: 'Materi Cuci Tangan untuk IPAS Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/cara-cuci-tangan-anggik/cuci-tangan',
+    icon: 'wash',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Petunjuk Cuci Tangan',
+    subject: 'Bahasa Indonesia',
+    message: 'Materi Petunjuk Cuci Tangan untuk Bahasa Indonesia Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/petunjukcucitangan/',
+    icon: 'clean_hands',
+    bgColor: 'from-rose-400 to-pink-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Lingkungan untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/view/materi-lingkungan-kelas-5/lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Percakapan Menyampaikan Perasaan',
+    subject: 'Bahasa Indonesia',
+    message: 'Materi Percakapan Menyampaikan Perasaan untuk Bahasa Indonesia Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/dyahwulan/halaman-muka/percakapan-menyampaikan-perasaan',
+    icon: 'forum',
+    bgColor: 'from-rose-400 to-pink-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Bilangan',
+    subject: 'Matematika',
+    message: 'Materi Petualangan Bilangan untuk Matematika Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualangan-bilanganku/petualangan-bilangan',
+    icon: 'calculate',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Lingkungan Dan Kesehatan',
+    subject: 'IPAS',
+    message: 'Materi Lingkungan Dan Kesehatan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/materi-lingkungan-kesehatan5/lingkungan-dan-kesehatan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Lingkungan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualangan-lingkungan-kelas-4/petualangan-lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Aku & Tubuhku',
+    subject: 'IPAS',
+    message: 'Materi Aku & Tubuhku untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/permainanakudantubuhku/akudantubuhku',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pola Hidup',
+    subject: 'IPAS',
+    message: 'Materi Pola Hidup untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/pola-hidup/pola-hidup',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Makhluk Hidup (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Materi Makhluk Hidup (Kelas 3) untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/fridha1234/makhluk-hidup-kelas-3',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Organ Manusia',
+    subject: 'IPAS',
+    message: 'Materi Organ Manusia untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/organ-tubuh-kita/organ-manusia',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Perkembangan Dan Pertumbuhan',
+    subject: 'IPAS',
+    message: 'Materi Perkembangan Dan Pertumbuhan untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/perkembangan/perkembangan-dan-pertumbuhan',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Mahkluk Hidup',
+    subject: 'IPAS',
+    message: 'Materi Mahkluk Hidup untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/mahkluk-hidup-kelas-3/mahkluk-hidup',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Hak Dan Kewajiban',
+    subject: 'Pendidikan Pancasila',
+    message: 'Materi Petualangan Hak Dan Kewajiban untuk Pendidikan Pancasila Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/hakdankerjasama/petualangan-hak-dan-kewajiban',
+    icon: 'diversity_3',
+    bgColor: 'from-amber-400 to-yellow-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Perubahan Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Perubahan Lingkungan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualanganperubahanlingkungan/perubahan-lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Lingkungan Sehat',
+    subject: 'IPAS',
+    message: 'Materi Lingkungan Sehat untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/eco-squad/lingkungan-sehat',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Kesehatan Manusia',
+    subject: 'IPAS',
+    message: 'Materi Kesehatan Manusia untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/kesehatantubuhmanusia/kesehatan-manusia',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pertumbuhan',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/juli/pertumbuhan',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Nutri Quest',
+    subject: 'IPAS',
+    message: 'Materi Nutri Quest untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/nutri-quest/nutri-quest',
+    icon: 'restaurant',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Sistem Organ',
+    subject: 'IPAS',
+    message: 'Materi Sistem Organ untuk IPAS Kelas 6 (Fase C).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/sistemorganmanusiakls6/sistem-organ',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Lingkungan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/lingkungan/lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pertumbuhan Dan Pubertas',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan Dan Pubertas untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/pubertas-anak2/pertumbuhan-dan-pubertas',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Makanan',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Makanan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/petualangan-makanan-mariadyah/petualangan-makanan',
+    icon: 'restaurant',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Kerja Sama',
+    subject: 'Pendidikan Pancasila',
+    message: 'Materi Kerja Sama untuk Pendidikan Pancasila Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/permainan-kerja-sama/kerja-sama',
+    icon: 'diversity_3',
+    bgColor: 'from-amber-400 to-yellow-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Menghitung Buah',
+    subject: 'Matematika',
+    message: 'Materi Menghitung Buah untuk Matematika Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/view/belajar-menghitung-buah/menghitung-buah',
+    icon: 'nutrition',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Petualangan Persentase',
+    subject: 'Matematika',
+    message: 'Materi Petualangan Persentase untuk Matematika Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualangan-persentase/petualangan-persentase',
+    icon: 'percent',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Kebersihan Dan Kesehatan Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Kebersihan Dan Kesehatan Lingkungan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/lingkunganku-sehat/kebersihan-dan-kesehatan-lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pertumbuhan Manusia',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan Manusia untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/pertumbuhan-manusia/pertumbuhan-manusia',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Sistem Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Sistem Tubuh untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/kontendigital5/petualangan-sistem-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Pertumbuhan',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/pertumbuhan-/pertumbuhan',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Sikat Gigi',
+    subject: 'IPAS',
+    message: 'Materi Sikat Gigi untuk IPAS Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/view/prosedur-sikat-gigi/sikat-gigi',
+    icon: 'dentistry',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Sistem Organ',
+    subject: 'IPAS',
+    message: 'Materi Sistem Organ untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/sistemorgan/sistem-organ',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Petualangan Makanan (Nasi)',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Makanan (Nasi) untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/nasinasi/nasi',
+    icon: 'restaurant',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Sistem Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Sistem Tubuh untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/view/sistemtubuhmanusiakelas5/sistem-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Kesehatan Manusia',
+    subject: 'IPAS',
+    message: 'Materi Kesehatan Manusia untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/kesehatan-manusia-kelas-5/kesehatan-manusia',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Permainan Makanan',
+    subject: 'IPAS',
+    message: 'Materi Permainan Makanan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/permainan-makanan/halaman-muka',
+    icon: 'restaurant',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Makanan',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Makanan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/petualanganmakanansehatkelas4/halaman-muka/petualangan-makanan',
+    icon: 'restaurant',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Waktu Sehari',
+    subject: 'Matematika',
+    message: 'Materi Waktu Sehari untuk Matematika Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.smp.belajar.id/petualanganwaktuajaib/waktu-sehari',
+    icon: 'schedule',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Gerak & Permainan Sehat',
+    subject: 'IPAS',
+    message: 'Materi Gerak & Permainan Sehat untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/gerakdanpermainan/gerakdanpermaianan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Organ Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Organ Tubuh untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/rahma123/organ-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Dampak Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Dampak Lingkungan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/dampak-lingkungan/dampak-lingkungan/dampak-lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Organ Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Organ Tubuh untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/organtubuhibre/organ-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Prajurit Sehat Kuat',
+    subject: 'IPAS',
+    message: 'Materi Prajurit Sehat Kuat untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/prajuritsehatkuat/versibeta',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Lingkungan Sekitarku',
+    subject: 'IPAS',
+    message: 'Materi Lingkungan Sekitarku untuk IPAS Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/view/lingkungan-kelas-1ipasku/lingkungan-sekitarku',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Lingkungan',
+    subject: 'IPAS',
+    message: 'Materi Lingkungan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/lingkunganku/lingkungan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Sikat Gigi',
+    subject: 'IPAS',
+    message: 'Materi Sikat Gigi untuk IPAS Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/sikat-gigi/sikat-gigi',
+    icon: 'dentistry',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Petualangan Kesehatan',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Kesehatan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/petualangan-kesehatan/petualangan-kesehatan',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Sikat Gigi',
+    subject: 'IPAS',
+    message: 'Materi Sikat Gigi untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/petualangankusikatgigi/sikat-gigi',
+    icon: 'dentistry',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Ayo Cuci Tangan',
+    subject: 'IPAS',
+    message: 'Materi Ayo Cuci Tangan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/cucitangankelas4/cucitangan',
+    icon: 'wash',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Pertumbuhan',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Pertumbuhan untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/petualanganpertumbuhan/petualanganpertumbuhan',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Ayo Sikat Gigi',
+    subject: 'IPAS',
+    message: 'Materi Ayo Sikat Gigi untuk IPAS Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/ayo-sikat-gigi/ayo-sikat-gigi',
+    icon: 'dentistry',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Aku',
+    subject: 'IPAS',
+    message: 'Materi Aku untuk IPAS Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/view/aku-dan-tubuhku-kelas-1/aku',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Panca Indra',
+    subject: 'IPAS',
+    message: 'Materi Panca Indra untuk IPAS Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/view/pancaindra-kita/panca-indra',
+    icon: 'visibility',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Sistem Organ Tubuh Kita',
+    subject: 'IPAS',
+    message: 'Materi Sistem Organ Tubuh Kita untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/view/sistemorganku/sistem-organ-kita',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Petualangan Teks Prosedur',
+    subject: 'Bahasa Indonesia',
+    message: 'Materi Petualangan Teks Prosedur untuk Bahasa Indonesia Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/petualanganteksprosedur/petualangan-teks-prosedur',
+    icon: 'receipt_long',
+    bgColor: 'from-rose-400 to-pink-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Organ Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Organ Tubuh untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/dinas.belajar.id/organ-tubuh-w6/organ-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Petualangan Sistem Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Petualangan Sistem Tubuh untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/view/sistem-tubuh/aplikasi-petualangan-sistem-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Makhluk Hidup',
+    subject: 'IPAS',
+    message: 'Materi Makhluk Hidup untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/makhlukhidupkuh/makhluk-hidup',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pertumbuhan Manusia',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan Manusia untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/yudi-pertumbuhan-manusia/pertumbuhan-manusia',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Sistem Tubuh Manusia (Kelas 5)',
+    subject: 'IPAS',
+    message: 'Materi Sistem Tubuh Manusia (Kelas 5) untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/view/sistem-tubuh-manusia-kelas-5/sistem-tubuh-manusia-kls-5',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Petualang Makanan',
+    subject: 'IPAS',
+    message: 'Materi Petualang Makanan untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/petualangmakanan-4/petualang-makanan',
+    icon: 'restaurant',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Sistem Organ',
+    subject: 'IPAS',
+    message: 'Materi Sistem Organ untuk IPAS Kelas 5 (Fase C).',
+    url: 'https://sites.google.com/view/yullinovitasari/sistem-organ',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase C'
+  },
+  {
+    title: 'Makanan Sehat',
+    subject: 'IPAS',
+    message: 'Materi Makanan Sehat untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/permainanmakanansehat/makanan-sehat',
+    icon: 'restaurant',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Permainan Hidup Sehat',
+    subject: 'IPAS',
+    message: 'Materi Permainan Hidup Sehat untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/permainan-hidup-sehat/halaman-muka',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Menjaga Kesehatan Organ',
+    subject: 'IPAS',
+    message: 'Materi Menjaga Kesehatan Organ untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/menjaga-kesehatan-organ/menjaga-kesehatan-organ',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Jelajah Lingkungan Pintar',
+    subject: 'IPAS',
+    message: 'Materi Jelajah Lingkungan Pintar untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/jelajah-lingkungan-pintar/jelajah-lingkungan-pintar',
+    icon: 'eco',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pertumbuhan Manusia (Kelas 3)',
+    subject: 'IPAS',
+    message: 'Materi Pertumbuhan Manusia (Kelas 3) untuk IPAS Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/view/pertumbuhan-manusia-kelas-3/pertumbuhan-manusia-kelas-3',
+    icon: 'spa',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pecahan Buah-buahan',
+    subject: 'Matematika',
+    message: 'Materi Pecahan Buah-buahan untuk Matematika Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/pecahanbuah-buahan/home',
+    icon: 'nutrition',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Waktu Kegiatan Sehari',
+    subject: 'Matematika',
+    message: 'Materi Waktu Kegiatan Sehari untuk Matematika Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.smp.belajar.id/petualanganwaktuajaib/waktu-kegiatan-sehari',
+    icon: 'schedule',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Pranumerasi',
+    subject: 'Matematika',
+    message: 'Materi Pranumerasi untuk Matematika Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/view/jawarapranumersi-nono/pranumerasi',
+    icon: 'pin',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Pra Numerasi',
+    subject: 'Matematika',
+    message: 'Materi Pra Numerasi untuk Matematika Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/view/pra-numerasi/pra-numerasi',
+    icon: 'pin',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Pra Numerasi 2',
+    subject: 'Matematika',
+    message: 'Materi Pra Numerasi 2 untuk Matematika Kelas 1 (Fase A).',
+    url: 'https://sites.google.com/view/pra-numerasi-2/pra-numerasi-2',
+    icon: 'pin',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase A'
+  },
+  {
+    title: 'Pasang Angka Matematika',
+    subject: 'Matematika',
+    message: 'Materi Pasang Angka Matematika untuk Matematika Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/guru.sd.belajar.id/pasang/home',
+    icon: 'pin',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Numerasi Ceria 0-9',
+    subject: 'Matematika',
+    message: 'Materi Numerasi Ceria 0-9 untuk Matematika Kelas 3 (Fase B).',
+    url: 'https://sites.google.com/dinas.belajar.id/numerasi09/numerasi09',
+    icon: 'pin',
+    bgColor: 'from-blue-400 to-indigo-500',
+    tag: 'Fase B'
+  },
+  {
+    title: 'Kesehatan Tubuh',
+    subject: 'IPAS',
+    message: 'Materi Kesehatan Tubuh untuk IPAS Kelas 4 (Fase B).',
+    url: 'https://sites.google.com/view/kesehatantubuhku/kesehatan-tubuh',
+    icon: 'accessibility_new',
+    bgColor: 'from-emerald-400 to-teal-500',
+    tag: 'Fase B'
+  }
 ];
 
 function openMediaDigitalAndLogActivity(kelas, title, url) {

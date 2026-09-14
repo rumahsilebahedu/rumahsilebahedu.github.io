@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Digital IPAS - Fase A (Kelas 1 Dan Kelas 2)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    html {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .size-20 {
+      width: 5rem;
+      height: 5rem;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+  <div class="flex-grow w-full max-w-screen-xl mx-auto min-h-full bg-gradient-to-br from-green-400 via-blue-400 to-purple-500">
+    <!-- Header: tinggi TETAP, tidak berubah saat search dibuka -->
+    <header class="sticky top-0 z-20 bg-white/50 px-4 py-2 backdrop-blur-sm" style="height:52px; overflow:visible;">
+      <div class="flex items-center justify-between gap-2 h-full">
+        <button class="rounded-full p-2 hover:bg-gray-100 flex-shrink-0" onclick="redirectWithLoading('pilih-mapel-fasea.html')">
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h1 id="header-title" class="text-base md:text-xl font-bold text-gray-800 flex-1 truncate transition-all duration-200">Media Digital IPAS - Fase A (Kelas 1 Dan Kelas 2)</h1>
+        <button id="search-toggle" onclick="toggleSearch()" class="rounded-full p-2 hover:bg-emerald-100 transition-colors flex-shrink-0" title="Cari aplikasi">
+          <span id="search-icon" class="material-symbols-outlined text-2xl text-emerald-600">search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div id="search-bar"
+      class="hidden sticky z-10 bg-white/80 backdrop-blur-md border-b border-emerald-100 shadow-md px-4 py-2"
+      style="top:52px;">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 text-xl">search</span>
+        <input id="search-input" type="text" placeholder="Cari materi IPAS Fase A..."
+          oninput="filterKartu(this.value)"
+          class="w-full pl-10 pr-10 py-2 rounded-xl border-2 border-emerald-200 bg-white text-sm font-medium focus:outline-none focus:border-emerald-500 transition-colors shadow-sm"/>
+        <button onclick="clearSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <p id="search-count" class="text-xs text-emerald-600 font-semibold mt-1 ml-1 hidden"></p>
+    </div>
+    
+    <div class="p-6">
+      <!-- Pesan tidak ditemukan -->
+      <div id="not-found" class="hidden mb-6 text-center py-12">
+        <span class="material-symbols-outlined text-5xl text-white/60">search_off</span>
+        <p class="text-white font-bold text-lg mt-2">Aplikasi tidak ditemukan</p>
+        <p class="text-white/70 text-sm">Coba kata kunci lain</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5 mb-8" id="kartu-grid">
+
+        <!-- Bab 1: Tubuhku -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-emerald-400 cursor-pointer" data-name="Bab 1 Tubuhku IPAS Kelas 1 Fudak Winduko SDN Candimulyo 01" data-desc="ipas sains kelas 1 bab 1 tubuhku anggota tubuh panca indra" onclick="openMediaWithLoading('https://sites.google.com/view/silebahipas/tubuhku')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">accessibility_new</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Bab 1: Tubuhku</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Mengenal bagian-bagian tubuh kita dan fungsinya — FUDAK WINDUKO (SDN CANDIMULYO 01).</p>
+          </div>
+        </div>
+
+        <!-- Bab 2: Panca Indra -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-teal-400 cursor-pointer" data-name="Bab 2 Panca Indra IPAS Kelas 1 Fudak Winduko SDN Candimulyo 01" data-desc="ipas sains kelas 1 bab 2 panca indra mata telinga hidung lidah kulit" onclick="openMediaWithLoading('https://sites.google.com/view/silebahipas1/panci')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">visibility</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-teal-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Bab 2: Panca Indra</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Mengenal 5 panca indra dan cara kerjanya secara interaktif — FUDAK WINDUKO (SDN CANDIMULYO 01).</p>
+          </div>
+        </div>
+
+        <!-- Bab 3: Hidup Sehat -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-blue-400 cursor-pointer" data-name="Bab 3 Hidup Sehat IPAS Kelas 1 Fudak Winduko SDN Candimulyo 01" data-desc="ipas sains kelas 1 bab 3 hidup sehat kebersihan makanan sehat" onclick="openMediaWithLoading('https://sites.google.com/view/silebahipas2/hisap')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">health_and_safety</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-blue-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Bab 3: Hidup Sehat</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Membiasakan pola hidup sehat, bersih, dan makan bergizi — FUDAK WINDUKO (SDN CANDIMULYO 01).</p>
+          </div>
+        </div>
+
+        <!-- Bab 4: Siang dan Malam -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-amber-400 cursor-pointer" data-name="Bab 4 Siang dan Malam IPAS Kelas 1 Fudak Winduko SDN Candimulyo 01" data-desc="ipas sains kelas 1 bab 4 siang dan malam matahari bulan benda langit" onclick="openMediaWithLoading('https://sites.google.com/view/silebahipas3/sima')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-amber-400 to-indigo-600 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">wb_twilight</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-amber-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Bab 4: Siang dan Malam</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Mengenal fenomena peristiwa siang dan malam serta perbedaannya — FUDAK WINDUKO (SDN CANDIMULYO 01).</p>
+          </div>
+        </div>
+        <!-- ==================== APLIKASI DIGITAL BARU (7 APLIKASI) ==================== -->
+        <!-- Cuci Tangan -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-emerald-400 cursor-pointer" data-name="Cuci Tangan IPAS Kelas 1" data-desc="cuci tangan ipas kelas 1 fase a materi literasi-numerasi/kebiasaan kesehatan dasar" onclick="openMediaWithLoading('https://sites.google.com/guru.sd.belajar.id/cara-cuci-tangan-anggik/cuci-tangan')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">wash</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Cuci Tangan</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif materi Cuci Tangan untuk IPAS Kelas 1 (Fase A).</p>
+          </div>
+        </div>
+
+        <!-- Sikat Gigi -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-emerald-400 cursor-pointer" data-name="Sikat Gigi IPAS Kelas 1" data-desc="sikat gigi ipas kelas 1 fase a materi literasi-numerasi/kebiasaan kesehatan dasar" onclick="openMediaWithLoading('https://sites.google.com/view/prosedur-sikat-gigi/sikat-gigi')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">dentistry</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Sikat Gigi</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif materi Sikat Gigi untuk IPAS Kelas 1 (Fase A).</p>
+          </div>
+        </div>
+
+        <!-- Lingkungan Sekitarku -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-emerald-400 cursor-pointer" data-name="Lingkungan Sekitarku IPAS Kelas 1" data-desc="lingkungan sekitarku ipas kelas 1 fase a eksplisit pada nama/url" onclick="openMediaWithLoading('https://sites.google.com/view/lingkungan-kelas-1ipasku/lingkungan-sekitarku')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">eco</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Lingkungan Sekitarku</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif materi Lingkungan Sekitarku untuk IPAS Kelas 1 (Fase A).</p>
+          </div>
+        </div>
+
+        <!-- Sikat Gigi -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-emerald-400 cursor-pointer" data-name="Sikat Gigi IPAS Kelas 1" data-desc="sikat gigi ipas kelas 1 fase a materi literasi-numerasi/kebiasaan kesehatan dasar" onclick="openMediaWithLoading('https://sites.google.com/guru.sd.belajar.id/sikat-gigi/sikat-gigi')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">dentistry</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Sikat Gigi</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif materi Sikat Gigi untuk IPAS Kelas 1 (Fase A).</p>
+          </div>
+        </div>
+
+        <!-- Ayo Sikat Gigi -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-emerald-400 cursor-pointer" data-name="Ayo Sikat Gigi IPAS Kelas 1" data-desc="ayo sikat gigi ipas kelas 1 fase a materi literasi-numerasi/kebiasaan kesehatan dasar" onclick="openMediaWithLoading('https://sites.google.com/guru.sd.belajar.id/ayo-sikat-gigi/ayo-sikat-gigi')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">dentistry</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Ayo Sikat Gigi</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif materi Ayo Sikat Gigi untuk IPAS Kelas 1 (Fase A).</p>
+          </div>
+        </div>
+
+        <!-- Aku -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-emerald-400 cursor-pointer" data-name="Aku IPAS Kelas 1" data-desc="aku ipas kelas 1 fase a eksplisit pada nama/url" onclick="openMediaWithLoading('https://sites.google.com/view/aku-dan-tubuhku-kelas-1/aku')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">accessibility_new</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Aku</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif materi Aku untuk IPAS Kelas 1 (Fase A).</p>
+          </div>
+        </div>
+
+        <!-- Panca Indra -->
+        <div class="kartu-item group flex flex-col overflow-hidden rounded-xl bg-white/60 shadow-lg backdrop-blur-lg transition-all hover:shadow-2xl hover:-translate-y-2 transform duration-300 ease-in-out border-2 border-white hover:border-emerald-400 cursor-pointer" data-name="Panca Indra IPAS Kelas 1" data-desc="panca indra ipas kelas 1 fase a materi pengenalan diri/tubuh/lingkungan awal" onclick="openMediaWithLoading('https://sites.google.com/view/pancaindra-kita/panca-indra')">
+          <div class="relative aspect-video">
+            <div class="h-full w-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+              <span class="material-symbols-outlined text-6xl text-white">visibility</span>
+            </div>
+            <div class="absolute top-2 right-2 inline-block bg-emerald-500 rounded-full px-3 py-1 text-xs font-semibold text-white">Kelas 1</div>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="text-lg font-bold leading-tight text-gray-800 mb-2">Panca Indra</h3>
+            <p class="text-sm text-gray-600 mb-3">IPAS · Kelas 1</p>
+            <p class="text-xs text-gray-500">Media pembelajaran interaktif materi Panca Indra untuk IPAS Kelas 1 (Fase A).</p>
+          </div>
+        </div>
+
+        <!-- ==================== AKHIR APLIKASI DIGITAL BARU ==================== -->
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay Robot -->
+  <div id="loading-overlay" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-80 z-[9999] hidden">
+    <div class="flex flex-col items-center">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate-bounce">
+        <circle cx="50" cy="50" r="45" fill="#3b82f6"/>
+        <rect x="30" y="60" width="40" height="20" rx="8" fill="#2563eb"/>
+        <rect x="35" y="30" width="30" height="30" rx="15" fill="#fff"/>
+        <circle cx="43" cy="45" r="5" fill="#3b82f6"/>
+        <circle cx="57" cy="45" r="5" fill="#3b82f6"/>
+        <rect x="45" y="55" width="10" height="4" rx="2" fill="#3b82f6"/>
+        <rect x="47" y="18" width="6" height="12" rx="3" fill="#2563eb"/>
+        <rect x="22" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+        <rect x="72" y="40" width="6" height="16" rx="3" fill="#2563eb"/>
+      </svg>
+      <p class="mt-4 text-xl font-extrabold text-blue-600 drop-shadow">Rumah SiLebah EDU</p>
+      <p class="text-sm text-gray-500 mt-1 animate-pulse">Sedang memuat fitur, mohon tunggu...</p>
+    </div>
+  </div>
+
+  <script>
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      const inp = document.getElementById('search-input');
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        setTimeout(() => inp.focus(), 100);
+      } else {
+        bar.classList.add('hidden');
+        clearSearch();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      filterKartu('');
+    }
+
+    function filterKartu(query) {
+      const q = query.trim().toLowerCase();
+      const kartu = document.querySelectorAll('.kartu-item');
+      let found = 0;
+
+      kartu.forEach(k => {
+        const name = k.getAttribute('data-name').toLowerCase();
+        const desc = k.getAttribute('data-desc').toLowerCase();
+        const isMatch = name.includes(q) || desc.includes(q);
+        
+        k.style.display = isMatch ? 'flex' : 'none';
+        if (isMatch) found++;
+      });
+
+      const nf = document.getElementById('not-found');
+      const ct = document.getElementById('search-count');
+      const gr = document.getElementById('kartu-grid');
+
+      if (q === '') {
+        ct.classList.add('hidden');
+        nf.classList.add('hidden');
+        gr.classList.remove('hidden');
+      } else {
+        ct.textContent = `Menampilkan ${found} dari ${kartu.length} materi`;
+        ct.classList.remove('hidden');
+        if (found === 0) {
+          nf.classList.remove('hidden');
+          gr.classList.add('hidden');
+        } else {
+          nf.classList.add('hidden');
+          gr.classList.remove('hidden');
+        }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const bar = document.getElementById('search-bar');
+        if (!bar.classList.contains('hidden')) {
+          bar.classList.add('hidden');
+          clearSearch();
+        }
+      }
+    });
+
+    function showLoading() { document.getElementById('loading-overlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+    window.addEventListener('pageshow', function() { hideLoading(); });
+    window.addEventListener('popstate', function() { hideLoading(); });
+    function redirectWithLoading(url) { showLoading(); window.location.href = url; }
+    function openMediaWithLoading(url) {
+      showLoading();
+      try {
+        const card = document.querySelector(`[onclick*="${url}"]`);
+        let appName = 'Media Pembelajaran';
+        if (card) { const t = card.querySelector('h3'); if (t) appName = t.innerText; }
+        const h1El = document.querySelector('h1');
+        const subjectAndPhase = h1El ? h1El.innerText.replace('Media Digital ', '') : document.title;
+        const activityHistory = JSON.parse(localStorage.getItem('activity_history')) || [];
+        const timestamp = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        activityHistory.unshift({ timestamp, type: 'media_digital', description: `Membuka Media: ${appName} (${subjectAndPhase})`, xp: 5 });
+        if (activityHistory.length > 10) activityHistory.pop();
+        localStorage.setItem('activity_history', JSON.stringify(activityHistory));
+      } catch (e) { console.error('Error logging activity:', e); }
+      setTimeout(() => { window.open(url, '_blank'); hideLoading(); }, 800);
+    }
+  </script>
+  <script src="tracking-patch.js"></script>
+</body>
+</html>

@@ -5,6 +5,7 @@ var MAPEL_NAMES = {
   'digitalkelas4bahasaindonesia.html': 'Fase A - Bahasa Indonesia',
   'digitalkelas4matematika.html': 'Fase A - Matematika',
   'digitalkelas4senirupa.html': 'Fase A - Seni Rupa',
+  'digitalkelas4ipas.html': 'Fase A - IPAS',
   'digitalisasifaseA-PAI.html': 'Fase A - Pendidikan Agama Islam',
   'digitalisasifaseA-Kristen.html': 'Fase A - Pendidikan Agama Kristen',
   'digitalisasifaseA-Katolik.html': 'Fase A - Pendidikan Agama Katolik',
